@@ -1,7 +1,7 @@
 import { Routes, Route } from '@angular/router';
 
-import { AuthenticationGuard } from '@app/auth';
 import { ShellComponent } from './shell.component';
+import { AuthGuard } from '@app/auth/authentication.guard';
 
 /**
  * Provides helper methods to create routes.
@@ -17,7 +17,7 @@ export class Shell {
       path: '',
       component: ShellComponent,
       children: routes,
-      canActivate: [AuthenticationGuard],
+      canActivate: [AuthGuard],
       // Reuse ShellComponent instance when navigating between child views
       data: { reuse: true },
     };

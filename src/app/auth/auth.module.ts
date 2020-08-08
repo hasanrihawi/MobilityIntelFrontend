@@ -8,9 +8,11 @@ import { I18nModule } from '@app/i18n';
 import { AuthRoutingModule } from './auth-routing.module';
 import { LoginComponent } from './login.component';
 import { SignInComponent } from './signIn.component';
+import { AuthService } from './auth.service';
 
 @NgModule({
   imports: [CommonModule, ReactiveFormsModule, TranslateModule, NgbModule, I18nModule, AuthRoutingModule],
   declarations: [LoginComponent, SignInComponent],
+  providers: [AuthService],
 })
 export class AuthModule {}

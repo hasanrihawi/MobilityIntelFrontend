@@ -6,27 +6,44 @@ import {
   RouterStateSnapshot,
   UrlTree,
   ActivatedRoute,
+  CanActivateChild,
 } from '@angular/router';
 
 import { Logger } from '@core';
 import { CredentialsService } from './credentials.service';
 import { AuthService } from './auth.service';
 import { Observable, iif, of } from 'rxjs';
-import { tap, map, concatMap } from 'rxjs/operators';
+import { tap, map, concatMap, switchMap, filter, take } from 'rxjs/operators';
 
 const log = new Logger('AuthenticationGuard');
 
 @Injectable({
   providedIn: 'root',
 })
-export class AuthenticationGuard implements CanActivate {
-  constructor(private authService: AuthService, private route: ActivatedRoute) {}
+export class AuthGuard implements CanActivate {
+  constructor(private auth: AuthService) {}
 
-  canActivate(next: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean> {
-    return this.authService.isAuthenticated$.pipe(
-      concatMap((_) => this.authService.handleAuthCallback()),
-      concatMap((result) =>
-        iif(() => result.loggedIn, of(true), this.authService.login(state.url).pipe(map((_) => false)))
+  waitForHandleAuthCallbackToComplete(): Observable<boolean> {
+    return this.auth.handleAuthCallbackComplete$.pipe(
+      filter((complete) => complete),
+      take(1)
+    );
+  }
+
+  canActivate(
+    next: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot
+  ): Observable<boolean> | Promise<boolean | UrlTree> | boolean {
+    debugger;
+    return this.waitForHandleAuthCallbackToComplete().pipe(
+      switchMap(() =>
+        this.auth.isAuthenticated$.pipe(
+          tap((loggedIn) => {
+            if (!loggedIn) {
+              this.auth.login(state.url);
+            }
+          })
+        )
       )
     );
   }

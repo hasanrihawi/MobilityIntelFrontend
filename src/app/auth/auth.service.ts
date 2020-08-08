@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import createAuth0Client from '@auth0/auth0-spa-js';
+import createAuth0Client, { GetTokenSilentlyOptions, GetUserOptions } from '@auth0/auth0-spa-js';
 import Auth0Client from '@auth0/auth0-spa-js/dist/typings/Auth0Client';
-import { from, of, Observable, BehaviorSubject, combineLatest, throwError, iif } from 'rxjs';
-import { tap, catchError, concatMap, shareReplay, map, take } from 'rxjs/operators';
+import { from, of, Observable, BehaviorSubject, combineLatest, throwError } from 'rxjs';
+import { tap, catchError, concatMap, shareReplay } from 'rxjs/operators';
 import { Router } from '@angular/router';
 
 @Injectable({
@@ -15,6 +15,7 @@ export class AuthService {
       domain: 'mobilityintel.us.auth0.com',
       client_id: 'qUVlv2ilFJvp0QHK772T62deijy5xc0f',
       redirect_uri: `${window.location.origin}`,
+      audience: 'https://mobilityintel.com',
     })
   ) as Observable<Auth0Client>).pipe(
     shareReplay(1), // Every subscription receives the same shared value
@@ -31,11 +32,8 @@ export class AuthService {
   handleRedirectCallback$ = this.auth0Client$.pipe(
     concatMap((client: Auth0Client) => from(client.handleRedirectCallback()))
   );
-
   // Create subject and public observable of user profile data
   private userProfileSubject$ = new BehaviorSubject<any>(null);
-
-  private TokenSubject$ = new BehaviorSubject<any>(null);
   userProfile$ = this.userProfileSubject$.asObservable();
   // Create a local property for login status
   loggedIn: boolean = null;
@@ -50,18 +48,17 @@ export class AuthService {
 
   // When calling, options can be passed if desired
   // https://auth0.github.io/auth0-spa-js/classes/auth0client.html#getuser
-  getUser$(options?: any): Observable<any> {
+  getUser$(options?: GetUserOptions): Observable<any> {
     return this.auth0Client$.pipe(
       concatMap((client: Auth0Client) => from(client.getUser(options))),
       tap((user) => this.userProfileSubject$.next(user))
     );
   }
 
-  getToken$(options?: any): Observable<any> {
-    return this.auth0Client$.pipe(
-      concatMap((client: Auth0Client) => from(client.getTokenSilently(options))),
-      tap((token) => this.TokenSubject$.next(token))
-    );
+  // When calling, options can be passed if desired
+  // https://auth0.github.io/auth0-spa-js/classes/auth0client.html#gettokensilently
+  getTokenSilently$(options?: GetTokenSilentlyOptions): Observable<string> {
+    return this.auth0Client$.pipe(concatMap((client: Auth0Client) => from(client.getTokenSilently(options))));
   }
 
   private localAuthSetup() {
@@ -81,41 +78,50 @@ export class AuthService {
     checkAuth$.subscribe();
   }
 
-  login(redirectPath: string = '/home'): Observable<void> {
+  login(redirectPath: string = '/') {
     debugger;
-    return this.auth0Client$.pipe(
-      concatMap((client: Auth0Client) =>
-        client.loginWithRedirect({
-          redirect_uri: `${window.location.origin}`,
-          appState: { target: redirectPath },
-        })
-      )
-    );
+    // A desired redirect path can be passed to login method
+    // (e.g., from a route guard)
+    // Ensure Auth0 client instance exists
+    this.auth0Client$.subscribe((client: Auth0Client) => {
+      // Call method to log in
+      client.loginWithRedirect({
+        redirect_uri: `${window.location.origin}`,
+        appState: { target: redirectPath },
+      });
+    });
   }
 
-  handleAuthCallback(): Observable<{ loggedIn: boolean; targetUrl: string }> {
-    return of(window.location.search).pipe(
-      concatMap((params) =>
-        iif(
-          () => params.includes('code=') && params.includes('state='),
-          this.handleRedirectCallback$.pipe(
-            concatMap((cbRes) =>
-              this.isAuthenticated$.pipe(
-                take(1),
-                map((loggedIn) => ({
-                  loggedIn,
-                  targetUrl: cbRes.appState && cbRes.appState.target ? cbRes.appState.target : '/',
-                }))
-              )
-            )
-          ),
-          this.isAuthenticated$.pipe(
-            take(1),
-            map((loggedIn) => ({ loggedIn, targetUrl: null }))
-          )
-        )
-      )
-    );
+  // Create subject and public observable for handleAuthCallback status
+  private handleAuthCallbackCompleteSubject$ = new BehaviorSubject<boolean>(false);
+  handleAuthCallbackComplete$ = this.handleAuthCallbackCompleteSubject$.asObservable();
+
+  private handleAuthCallback() {
+    // Call when app reloads after user logs in with Auth0
+    const params = window.location.search;
+    if (params.includes('code=') && params.includes('state=')) {
+      let targetRoute: string; // Path to redirect to after login processed
+      const authComplete$ = this.handleRedirectCallback$.pipe(
+        // Have client, now call method to handle auth callback redirect
+        tap((cbRes) => {
+          // Get and set target redirect route from callback results
+          targetRoute = cbRes.appState && cbRes.appState.target ? cbRes.appState.target : '/';
+        }),
+        concatMap(() => {
+          // Redirect callback complete; get user and login status
+          return combineLatest([this.getUser$(), this.isAuthenticated$]);
+        })
+      );
+      // Subscribe to authentication completion observable
+      // Response will be an array of user and login status
+      authComplete$.subscribe(([user, loggedIn]) => {
+        this.handleAuthCallbackCompleteSubject$.next(true);
+        // Redirect to target route after callback processing
+        this.router.navigate([targetRoute]);
+      });
+    } else {
+      this.handleAuthCallbackCompleteSubject$.next(true);
+    }
   }
 
   logout() {
@@ -124,7 +130,7 @@ export class AuthService {
       // Call method to log out
       client.logout({
         client_id: 'qUVlv2ilFJvp0QHK772T62deijy5xc0f',
-        returnTo: `${window.location.origin}/login`,
+        returnTo: window.location.origin,
       });
     });
   }
