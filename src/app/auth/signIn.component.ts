@@ -19,7 +19,6 @@ export class SignInComponent implements OnInit, OnDestroy {
   ngOnInit() {
     console.log(this.router);
     console.log(this.route);
-    debugger;
   }
 
   ngOnDestroy() {}

@@ -4,6 +4,8 @@ import Auth0Client from '@auth0/auth0-spa-js/dist/typings/Auth0Client';
 import { from, of, Observable, BehaviorSubject, combineLatest, throwError } from 'rxjs';
 import { tap, catchError, concatMap, shareReplay } from 'rxjs/operators';
 import { Router } from '@angular/router';
+import { CookieService } from 'ngx-cookie-service';
+import { TokenDetails } from './token.model';
 
 @Injectable({
   providedIn: 'root',
@@ -38,7 +40,7 @@ export class AuthService {
   // Create a local property for login status
   loggedIn: boolean = null;
 
-  constructor(private router: Router) {
+  constructor(private router: Router, private cookieService: CookieService) {
     // On initial load, check authentication state with authorization server
     // Set up local auth streams if user is already authenticated
     this.localAuthSetup();
@@ -60,7 +62,26 @@ export class AuthService {
   getTokenSilently$(options?: GetTokenSilentlyOptions): Observable<string> {
     return this.auth0Client$.pipe(concatMap((client: Auth0Client) => from(client.getTokenSilently(options))));
   }
-
+  getUserDetailsFromToken(): Observable<TokenDetails> {
+    return this.getTokenSilently$().pipe(
+      concatMap((token: string) => {
+        var tokenParameters = this.parseJwt(token);
+        var tokenDetails = new TokenDetails();
+        tokenDetails.id = tokenParameters['https://mobilityintel.com/id'];
+        tokenDetails.referenceId = tokenParameters['https://mobilityintel.com/referenceId'];
+        tokenDetails.externalReferenceId = tokenParameters['https://mobilityintel.com/externalReferenceId'];
+        tokenDetails.iss = tokenParameters['iss'];
+        tokenDetails.sub = tokenParameters['sub'];
+        tokenDetails.iat = tokenParameters['iat'];
+        tokenDetails.exp = tokenParameters['exp'];
+        tokenDetails.scope = tokenParameters['scope'];
+        tokenDetails.permissions = tokenParameters['permissions'];
+        tokenDetails.aud = tokenParameters['aud'];
+        // If not authenticated, return stream that emits 'false'
+        return of(tokenDetails);
+      })
+    );
+  }
   private localAuthSetup() {
     // This should only be called on app initialization
     // Set up local authentication streams
@@ -79,7 +100,6 @@ export class AuthService {
   }
 
   login(redirectPath: string = '/') {
-    debugger;
     // A desired redirect path can be passed to login method
     // (e.g., from a route guard)
     // Ensure Auth0 client instance exists
@@ -109,13 +129,23 @@ export class AuthService {
         }),
         concatMap(() => {
           // Redirect callback complete; get user and login status
-          return combineLatest([this.getUser$(), this.isAuthenticated$]);
+          return combineLatest([this.getUser$(), this.isAuthenticated$, this.getTokenSilently$()]);
         })
       );
       // Subscribe to authentication completion observable
       // Response will be an array of user and login status
-      authComplete$.subscribe(([user, loggedIn]) => {
+      authComplete$.subscribe(([user, loggedIn, token]) => {
         this.handleAuthCallbackCompleteSubject$.next(true);
+        // this.getTokenSilently$().subscribe(s=>
+
+        //   this.router.navigate(['/completeRegistration'])
+        //   );
+        // var tokenParameters = this.parseJwt(token);
+        // this.cookieService.set("userInfo", JSON.stringify(tokenParameters));
+        // if (!tokenParameters["https://mobilityintel.com/businessName"]) {
+        //   this.router.navigate(['/completeRegistration']);
+        // }
+
         // Redirect to target route after callback processing
         this.router.navigate([targetRoute]);
       });
@@ -123,7 +153,20 @@ export class AuthService {
       this.handleAuthCallbackCompleteSubject$.next(true);
     }
   }
+  parseJwt(token: string) {
+    var base64Url = token.split('.')[1];
+    var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    var jsonPayload = decodeURIComponent(
+      atob(base64)
+        .split('')
+        .map(function (c) {
+          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        })
+        .join('')
+    );
 
+    return JSON.parse(jsonPayload);
+  }
   logout() {
     // Ensure Auth0 client instance exists
     this.auth0Client$.subscribe((client: Auth0Client) => {

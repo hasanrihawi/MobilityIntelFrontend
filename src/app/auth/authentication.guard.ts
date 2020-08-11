@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, ɵbypassSanitizationTrustResourceUrl } from '@angular/core';
 import {
   Router,
   CanActivate,
@@ -21,7 +21,7 @@ const log = new Logger('AuthenticationGuard');
   providedIn: 'root',
 })
 export class AuthGuard implements CanActivate {
-  constructor(private auth: AuthService) {}
+  constructor(private router: Router, private auth: AuthService) {}
 
   waitForHandleAuthCallbackToComplete(): Observable<boolean> {
     return this.auth.handleAuthCallbackComplete$.pipe(
@@ -34,17 +34,28 @@ export class AuthGuard implements CanActivate {
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): Observable<boolean> | Promise<boolean | UrlTree> | boolean {
-    debugger;
     return this.waitForHandleAuthCallbackToComplete().pipe(
       switchMap(() =>
         this.auth.isAuthenticated$.pipe(
           tap((loggedIn) => {
             if (!loggedIn) {
               this.auth.login(state.url);
+            } else {
+              this.checkUserStatus(this.auth.getTokenSilently$());
             }
           })
         )
       )
     );
+  }
+
+  checkUserStatus(token: Observable<string>) {
+    token.subscribe((f) => {
+      var tokenParameters = this.auth.parseJwt(f);
+      // this.cookieService.set("userInfo", JSON.stringify(tokenParameters));
+      if (!tokenParameters['https://mobilityintel.com/businessName']) {
+        this.router.navigate(['/completeRegistration']);
+      }
+    });
   }
 }

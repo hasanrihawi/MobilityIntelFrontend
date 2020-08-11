@@ -1,27 +1,166 @@
-<div class="padding">
+<div class="page-hero page-container" id="page-hero">
+  <div class="padding d-flex">
+    <div class="page-title">
+      <h2 class="text-md text-highlight">Dashboard</h2>
+      <small *ngIf="auth.userProfile$ | async as profile" class="text-muted"
+        >Welcome onboard,
+        <strong>{{ profile.name }}</strong>
+      </small>
+    </div>
+    <div class="flex"></div>
+  </div>
+</div>
+<div class="padding" style="padding-top: 0px;">
+  <div class="row">
+    <div class="col-12">
+      <ngb-alert class="alert alert-info alert-dismissible fade show p-4 mb-4" [type]="'success'" (close)="close()">
+        <div class="d-flex">
+          <span class="w-40 avatar circle gd-info"><i data-feather="award"></i></span>
+          <div class="d-sm-flex">
+            <div class="mx-3 align-self-start">
+              <h6 *ngIf="auth.userProfile$ | async as profile">Hello Mr. {{ profile.name }},</h6>
+              <small
+                >Seems it's the first time you use Mobility Intel Panel, Would you like to take a tour in the
+                website?</small
+              >
+            </div>
+            <div class="mx-3">
+              <a href="#" class="btn btn-sm btn-rounded btn-outline-info my-2">Start now</a>
+            </div>
+          </div>
+        </div></ngb-alert
+      >
+    </div>
+  </div>
+
   <div class="row row-sm sr">
     <div class="col-md-12 col-lg-8">
       <div class="row row-sm">
         <div class="col-md-8">
           <div class="row row-sm">
             <div class="col-12">
-              <div [ngsReveal]="{ reset: false }" class="card">
-                <div class="card-body">
-                  <div class="row row-sm">
-                    <div class="col-4">
-                      <small class="text-muted">Your status</small>
-                      <div class="mt-2 font-weight-500"><span class="text-info">Pro</span> user</div>
+              <div [ngsReveal]="{ reset: false }" class="card pb-3">
+                <div class="p-3-4">
+                  <div class="d-flex">
+                    <div>
+                      <div>Watch List</div>
                     </div>
-                    <div class="col-4">
-                      <small class="text-muted">Your balance</small>
-                      <div class="text-highlight mt-2 font-weight-500">$3,500</div>
-                    </div>
-                    <div class="col-4">
-                      <small class="text-muted">Next payment</small>
-                      <div class="mt-2 font-weight-500">15 Nov</div>
+                    <span class="flex"></span>
+                    <div>
+                      <a href="#" class="btn btn-sm btn-white">More</a>
                     </div>
                   </div>
                 </div>
+                <table class="table table-theme v-middle m-0">
+                  <tbody>
+                    <tr>
+                      <td style="min-width: 30px; text-align: center;">
+                        <div>
+                          <label class="ui-check m-0 ui-check-rounded ui-check-md">
+                            <input type="checkbox" name="id" value="16" />
+                            <i></i>
+                          </label>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="flex">
+                          <span class="item-title text-color h-1x">iPhone 6 16GB</span>
+                          <div class="item-except text-sm h-1x">
+                            <span class="text-info"> Apple</span> / <span class="text-warning">Phone</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="flex">
+                        <span class="item-company ajax h-1x text-highlight font-weight-500">
+                          $756.22
+                        </span>
+                        <div class="item-except text-success text-sm h-1x">
+                          +4.17 1.15%
+                        </div>
+                      </td>
+                      <td>
+                        <span class="text-success h-1x">
+                          <strong style="font-weight: bolder;">^</strong>
+                        </span>
+                      </td>
+                      <td>
+                        <div class="item-action dropdown">
+                          <a href="#" data-toggle="dropdown" class="text-muted">
+                            <i data-feather="more-vertical"></i>
+                          </a>
+                          <div class="dropdown-menu dropdown-menu-right bg-black" role="menu">
+                            <a class="dropdown-item" href="#">
+                              See detail
+                            </a>
+                            <a class="dropdown-item download">
+                              Download
+                            </a>
+                            <a class="dropdown-item edit">
+                              Edit
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item trash">
+                              Delete item
+                            </a>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="min-width: 30px; text-align: center;">
+                        <div>
+                          <label class="ui-check m-0 ui-check-rounded ui-check-md">
+                            <input type="checkbox" name="id" value="16" />
+                            <i></i>
+                          </label>
+                        </div>
+                      </td>
+                      <td>
+                        <div class="flex">
+                          <span class="item-title text-color h-1x">iPhone 6 16GB</span>
+                          <div class="item-except text-sm h-1x">
+                            <span class="text-info"> Apple</span> / <span class="text-warning">Phone</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="flex">
+                        <span class="item-company ajax h-1x text-highlight font-weight-500">
+                          $756.22
+                        </span>
+                        <div class="item-except text-success text-sm h-1x">
+                          +4.17 1.15%
+                        </div>
+                      </td>
+                      <td>
+                        <span class="text-success h-1x">
+                          <strong style="font-weight: bolder;">^</strong>
+                        </span>
+                      </td>
+                      <td>
+                        <div class="item-action dropdown">
+                          <a href="#" data-toggle="dropdown" class="text-muted">
+                            <i data-feather="more-vertical"></i>
+                          </a>
+                          <div class="dropdown-menu dropdown-menu-right bg-black" role="menu">
+                            <a class="dropdown-item" href="#">
+                              See detail
+                            </a>
+                            <a class="dropdown-item download">
+                              Download
+                            </a>
+                            <a class="dropdown-item edit">
+                              Edit
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item trash">
+                              Delete item
+                            </a>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>

@@ -15,6 +15,8 @@ import { ShellModule } from './shell/shell.module';
 import { AboutModule } from './about/about.module';
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
+import { PagesModule } from './pages/pages.module';
+import { CookieService } from 'ngx-cookie-service';
 
 @NgModule({
   imports: [
@@ -27,6 +29,7 @@ import { AppRoutingModule } from './app-routing.module';
     CoreModule,
     SharedModule,
     ShellModule,
+    PagesModule,
     HomeModule,
     AboutModule,
     NgsRevealModule,
@@ -34,7 +37,7 @@ import { AppRoutingModule } from './app-routing.module';
     AppRoutingModule, // must be imported as the last module as it contains the fallback route
   ],
   declarations: [AppComponent],
-  providers: [NgsRevealConfig],
+  providers: [NgsRevealConfig, CookieService],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

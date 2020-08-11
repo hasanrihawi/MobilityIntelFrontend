@@ -13,6 +13,6 @@ import { AuthService } from './auth.service';
 @NgModule({
   imports: [CommonModule, ReactiveFormsModule, TranslateModule, NgbModule, I18nModule, AuthRoutingModule],
   declarations: [LoginComponent, SignInComponent],
-  providers: [AuthService],
+  providers: [],
 })
 export class AuthModule {}

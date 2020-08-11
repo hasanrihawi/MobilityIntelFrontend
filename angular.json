@@ -30,7 +30,7 @@
               "src/manifest.json",
               "src/assets"
             ],
-            "styles": ["src/main.scss", "src/assets/theme.css", "src/assets/style.css"],
+            "styles": ["src/assets/theme.css", "src/main.scss", "src/assets/style.css"],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",
               "node_modules/scrollreveal/dist/scrollreveal.js",
