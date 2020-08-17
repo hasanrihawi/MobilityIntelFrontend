@@ -1,25 +1,83 @@
-<div class="layout-row bg-body">
-  <div class="layout-column flex">
-    <div id="content" class="flex">
-      <div class="page-hero page-container" id="page-hero">
-        <div class="padding d-flex">
-          <div class="page-title">
-            <h2 class="text-md text-highlight">Complete Registration</h2>
-            <small class=""
-              >Welcome on Mobility Intel panel, it's just a few minutes to complete your registration</small
-            >
+<div>
+  <div style="position: absolute; min-height: 100%; min-width: 100%;" class="layout-row bg-body">
+    <div class="layout-column mh-100 flex">
+      <div id="header" class="page-header" data-class="bg-body">
+        <div class="navbar navbar-expand-lg">
+          <!-- Navbar collapse -->
+          <div class="collapse navbar-collapse order-2 order-lg-1" id="navbarToggler">
+            <div class="input-group m-2 my-lg-0">
+              <div class="input-group-prepend"></div>
+              <div class="navbar">
+                <!-- brand -->
+                <a href="index.html" class="navbar-brand">
+                  <!-- <img src="../assets/img/logo.png" alt="..."> -->
+                  <span class="hidden-folded d-inline l-s-n-1x">MobilityIntel</span>
+                </a>
+                <!-- / brand -->
+              </div>
+            </div>
+            <ul class="nav sideDropdown navbar-menu order-1 order-lg-2">
+              <!-- User dropdown menu -->
+              <li ngbDropdown class="nav-item dropdown">
+                <a
+                  ngbDropdownToggle
+                  id="navbarDropdown2"
+                  role="button"
+                  class="nav-link d-flex align-items-center px-2 text-color"
+                >
+                  <span class="avatar w-24" style="margin: -2px;"><img [src]="userPic()" alt="..." /></span>
+                </a>
+                <div
+                  ngbDropdownMenu
+                  aria-labelledby="navbarDropdown2"
+                  class="dropdown-menu dropdown-menu-right w mt-3 animate fadeIn"
+                >
+                  <span class="dropdown-item">
+                    <span>{{ username }}</span>
+                  </span>
+                  <div class="dropdown-divider"></div>
+                  <a ngbDropdownItem class="dropdown-item" href="page.faq.html">Need help?</a>
+                  <div class="dropdown-divider"></div>
+                  <a ngbDropdownItem class="dropdown-item" (click)="logout()">Sign out</a>
+                </div>
+              </li>
+              <!-- Navarbar toggle btn -->
+              <li class="nav-item d-lg-none">
+                <a href="#" class="nav-link px-2" data-toggle="collapse" data-toggle-class data-target="#navbarToggler">
+                  <i data-feather="search"></i>
+                </a>
+              </li>
+              <li class="nav-item d-lg-none">
+                <a class="nav-link px-1" data-toggle="modal" data-target="#aside">
+                  <i data-feather="menu"></i>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
-      <div class="page-content page-container" id="page-content">
-        <div class="padding">
+      <div id="content" class="flex bg-body">
+        <div class="page-hero page-container" id="page-hero">
+          <div class="padding d-flex">
+            <div class="page-title">
+              <h2 class="text-md text-highlight">Welcome to Mobility Intel</h2>
+              <small class="">
+                It's just a few seconds to complete your registration, please fill the required information to
+                start</small
+              >
+            </div>
+          </div>
+        </div>
+        <div class="page-content page-container" id="page-content ">
           <div *ngIf="!personalInfo" class="row">
             <div class="col-sm-3"></div>
             <div class="col-sm-6">
               <form [formGroup]="personalRegisterForm" (ngSubmit)="onSubmit()">
                 <div [ngsReveal]="{ reset: false }" class="card">
+                  <ngx-spinner [fullScreen]="false" bdColor="rgba(2, 4, 3, 0.21)" type="ball-grid-pulse" size="default">
+                    <p style="margin-top: 30px; color: white;">Loading...</p>
+                  </ngx-spinner>
                   <div class="card-body">
-                    <p class="text-muted">Please fill the information to continue</p>
                     <div class="form-row">
                       <div class="form-group col-sm-12">
                         <label>Full Name</label>
@@ -42,15 +100,16 @@
                         class="form-control"
                         [ngClass]="{ 'is-invalid': submitted && f.phone.errors }"
                         formControlName="phone"
-                        placeholder="XXX XXXX XXX"
+                        placeholder="+1 (XXX) XXX XXXX"
                       />
                       <div *ngIf="submitted && f.phone.errors" class="invalid-feedback">
                         <div *ngIf="f.phone.errors.required">Phone Number is required</div>
                       </div>
                     </div>
-
                     <div class="text-right">
-                      <button class="btn btn-primary">Next</button>
+                      <button class="btn btn-primary">
+                        Next
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -64,9 +123,16 @@
               <form [formGroup]="businessRegisterForm" (ngSubmit)="onSubmitBusinessInfo()">
                 <div [ngsReveal]="{ reset: false }" class="card">
                   <div class="card-body">
-                    <p class="text-muted">Please fill the information to continue</p>
+                    <ngx-spinner
+                      [fullScreen]="false"
+                      bdColor="rgba(2, 4, 3, 0.21)"
+                      type="ball-grid-pulse"
+                      size="default"
+                    >
+                      <p style="margin-top: -30px; color: white;">Loading...</p>
+                    </ngx-spinner>
                     <div class="form-row">
-                      <div class="form-group col-sm-12">
+                      <div class="form-group col-sm-6">
                         <label>Business Name*</label>
                         <input
                           type="text"
@@ -79,9 +145,7 @@
                           <div *ngIf="b.businessName.errors.required">Business Name is required</div>
                         </div>
                       </div>
-                    </div>
-                    <div class="form-row">
-                      <div class="form-group col-sm-12">
+                      <div class="form-group col-sm-6">
                         <label>Website*</label>
                         <input
                           type="text"
@@ -95,6 +159,7 @@
                         </div>
                       </div>
                     </div>
+
                     <div class="form-row">
                       <div class="form-group col-sm-6">
                         <label>Established year* </label>

@@ -17,7 +17,7 @@ const log = new Logger('ErrorHandlerInterceptor');
 export class ErrorHandlerInterceptor implements HttpInterceptor {
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     return next.handle(request).pipe(
-      retryWhen((errors) => errors.pipe(delay(1000), take(5))),
+      retryWhen((errors) => errors.pipe(delay(1000), take(60))),
       catchError((error) => this.errorHandler(error))
     );
   }

@@ -141,7 +141,8 @@ export class AuthService {
         //   this.router.navigate(['/completeRegistration'])
         //   );
         // var tokenParameters = this.parseJwt(token);
-        // this.cookieService.set("userInfo", JSON.stringify(tokenParameters));
+        this.cookieService.set('pic', user.picture);
+        this.cookieService.set('name', user.name);
         // if (!tokenParameters["https://mobilityintel.com/businessName"]) {
         //   this.router.navigate(['/completeRegistration']);
         // }
@@ -173,7 +174,7 @@ export class AuthService {
       // Call method to log out
       client.logout({
         client_id: 'qUVlv2ilFJvp0QHK772T62deijy5xc0f',
-        returnTo: window.location.origin,
+        returnTo: window.location.origin + '/loggedout',
       });
     });
   }

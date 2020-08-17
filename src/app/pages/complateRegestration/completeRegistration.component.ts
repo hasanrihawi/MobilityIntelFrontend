@@ -5,6 +5,8 @@ import { CompleteRegistrationService } from './completeRegistration.service';
 import { PersonalInfo, BusinessInfo } from './CompleteRegistration.Model';
 import { AuthService } from '@app/auth/auth.service';
 import { Router } from '@angular/router';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { CookieService } from 'ngx-cookie-service';
 
 @Component({
   selector: 'complete-Registration',
@@ -21,7 +23,9 @@ export class CompleteRegistrationComponent implements OnInit {
     private formBuilder: FormBuilder,
     private completeRegistrationService: CompleteRegistrationService,
     private authService: AuthService,
-    private router: Router
+    private spinner: NgxSpinnerService,
+    private router: Router,
+    private cookieService: CookieService
   ) {
     revealConfig.duration = 500;
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
@@ -57,11 +61,25 @@ export class CompleteRegistrationComponent implements OnInit {
   get b() {
     return this.businessRegisterForm.controls;
   }
+  logout() {
+    this.authService.logout();
+  }
+  get username(): string | null {
+    return this.cookieService.get('name');
+  }
+
+  userPic() {
+    return this.cookieService.get('pic');
+  }
+
   onSubmit() {
+    this.spinner.show();
+
     this.submitted = true;
 
     // stop here if form is invalid
     if (this.personalRegisterForm.invalid) {
+      this.spinner.hide();
       return;
     }
 
@@ -71,10 +89,12 @@ export class CompleteRegistrationComponent implements OnInit {
 
     this.completeRegistrationService.postPersonalInfo$(person).subscribe(
       (result) => {
+        this.spinner.hide();
         this.submitted = false;
         this.personalInfo = true;
       },
       (error) => {
+        this.spinner.hide();
         this.submitted = false;
         this.personalInfo = false;
         ///TODO: send alert
@@ -84,9 +104,11 @@ export class CompleteRegistrationComponent implements OnInit {
   }
 
   onSubmitBusinessInfo() {
+    this.spinner.show();
     this.submitted = true;
     // stop here if form is invalid
     if (this.businessRegisterForm.invalid) {
+      this.spinner.hide();
       return;
     }
 
@@ -100,9 +122,11 @@ export class CompleteRegistrationComponent implements OnInit {
 
     this.completeRegistrationService.postBusinessInfo$(business).subscribe(
       (result) => {
+        this.spinner.hide();
         this.router.navigate(['/home']);
       },
       (error) => {
+        this.spinner.hide();
         this.submitted = false;
         this.personalInfo = false;
         ///TODO: send alert

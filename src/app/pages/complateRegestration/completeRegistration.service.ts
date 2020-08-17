@@ -21,17 +21,13 @@ export class CompleteRegistrationService {
 
   postPersonalInfo$(personalInfo: PersonalInfo): Observable<any> {
     return this.http
-      .patch<PersonalInfo>(
-        environment.serverUrl + this.userServiceRoute,
-        JSON.stringify(personalInfo),
-        this.httpOptions
-      )
+      .put<PersonalInfo>(environment.serverUrl + this.userServiceRoute, JSON.stringify(personalInfo), this.httpOptions)
       .pipe(catchError(() => of('Error, could not post to api')));
   }
 
   postBusinessInfo$(businessInfo: BusinessInfo): Observable<any> {
     return this.http
-      .put<BusinessInfo>(
+      .post<BusinessInfo>(
         environment.serverUrl + this.businessServiceRoute,
         JSON.stringify(businessInfo),
         this.httpOptions

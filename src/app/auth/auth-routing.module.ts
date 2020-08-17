@@ -3,11 +3,11 @@ import { Routes, RouterModule } from '@angular/router';
 
 import { extract } from '@app/i18n';
 import { LoginComponent } from './login.component';
-import { SignInComponent } from './signIn.component';
+import { LoggedOut } from './logedOutPage/loggedout.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent, data: { title: extract('Login') } },
-  { path: 'signin', component: SignInComponent, data: { title: extract('Signin') } },
+  { path: 'loggedout', component: LoggedOut },
 ];
 
 @NgModule({

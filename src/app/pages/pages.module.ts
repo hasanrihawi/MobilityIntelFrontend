@@ -6,9 +6,20 @@ import { CompleteRegistrationComponent } from './complateRegestration/completeRe
 import { NgsRevealModule, NgsRevealConfig } from 'ngx-scrollreveal';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CompleteRegistrationService } from './complateRegestration/completeRegistration.service';
-
+import { NgxSpinnerModule } from 'ngx-spinner';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
 @NgModule({
-  imports: [CommonModule, TranslateModule, PagesRoutingModule, NgsRevealModule, ReactiveFormsModule],
+  imports: [
+    CommonModule,
+    TranslateModule,
+    PagesRoutingModule,
+    NgsRevealModule,
+    ReactiveFormsModule,
+    NgxSpinnerModule,
+    BrowserAnimationsModule,
+    NgbDropdownModule,
+  ],
   declarations: [CompleteRegistrationComponent],
   providers: [NgsRevealConfig, CompleteRegistrationService],
 })

@@ -15,3 +15,7 @@
 
 // Theme customization
 @import "theme/theme";
+// @import "~ldbutton/dist/ldbtn.css";
+.sideDropdown .dropdown-toggle::after {
+  display: none;
+}

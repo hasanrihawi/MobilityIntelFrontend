@@ -16,16 +16,16 @@
           <span class="text-muted">Main</span>
         </li>
         <li>
-          <a href="dashboard.html">
-            <span class="nav-icon text-primary"><i data-feather="home"></i></span>
-            <span class="nav-text">Dashboard</span>
+          <a [routerLink]="['/home']">
+            <span class="nav-icon text-primary"><i class="fas fa-home"></i></span>
+            <span class="nav-text">Home</span>
           </a>
         </li>
         <li class="nav-header hidden-folded">
           <span class="text-muted">Applications</span>
         </li>
         <li>
-          <a href="app.calendar.html">
+          <a [routerLink]="['/completeRegistration']">
             <span class="nav-icon text-info"><i data-feather="calendar"></i></span>
             <span class="nav-text">Calendar</span>
             <span class="nav-badge"><b class="badge-circle xs text-danger"></b></span>

@@ -10,7 +10,7 @@
 
   $(document).on('pjaxSend', function () {
     // close the aside on mobile
-    $('#aside').modal('hide');
+    // $('#aside').modal('hide');
     $('body').removeClass('modal-open').find('.modal-backdrop').remove();
     // remove the tags created by plugins
     $('.jqvmap-label, .note-popover, .dz-hidden-input').remove();
