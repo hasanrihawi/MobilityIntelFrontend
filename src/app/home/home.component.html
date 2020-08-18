@@ -61,27 +61,61 @@
                       <div class="text-white text-md text-highlight">Watch List</div>
                     </div>
                     <span class="flex"></span>
-
-                    <div
-                      *ngIf="!showUpdateWatchList"
-                      class="btn-group sideDropdown ml-2"
-                      ngbDropdown
-                      container="body"
-                      role="group"
-                      aria-label="Button group with nested dropdown"
-                    >
-                      <a ngbDropdownToggle><i class="fas fa-ellipsis-h"></i></a>
-                      <div class="dropdown-menu" ngbDropdownMenu>
-                        <button (click)="editWatchList()" ngbDropdownItem>Edit / Sort</button>
+                    <div *ngIf="watchListitems.length > 0">
+                      <div
+                        *ngIf="!showUpdateWatchList"
+                        class="btn-group sideDropdown ml-2"
+                        ngbDropdown
+                        container="body"
+                        role="group"
+                        aria-label="Button group with nested dropdown"
+                      >
+                        <a ngbDropdownToggle><i class="fas fa-ellipsis-h"></i></a>
+                        <div class="dropdown-menu" ngbDropdownMenu>
+                          <button (click)="editWatchList()" ngbDropdownItem>Edit / Sort</button>
+                        </div>
                       </div>
-                    </div>
-                    <div *ngIf="showUpdateWatchList">
-                      <a (click)="saveWatchListUpdate()" class="btn btn-sm btn-white">Save</a>
+                      <div *ngIf="showUpdateWatchList">
+                        <a (click)="saveWatchListUpdate()" class="btn btn-sm btn-white">Save</a>
+                      </div>
                     </div>
                   </div>
                 </div>
-                <div *ngIf="!showUpdateWatchList" style="margin-bottom: 0px;" class="row row-sm ml-2">
-                  <div *ngIf="watchListitems.length > 0" class="col-4">
+                <div *ngIf="!showUpdateWatchList" style="margin-bottom: 0px;" class="row row-sm">
+                  <div *ngIf="watchListCatActive" class="col">
+                    <div class="row">
+                      <div class="col-12">
+                        <div>
+                          <ul style="list-style: none;">
+                            <li
+                              class="btn-group btn-group-toggle mx-1"
+                              data-toggle="buttons"
+                              *ngFor="let item of watchListCat; let i = index"
+                            >
+                              <label class="btn badge badge-sm badge-pill" ngbButtonLabel>
+                                <input type="checkbox" ngbButton (change)="watchlistCatFilter($event, item)" />
+                                {{ item }}
+                              </label>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- <div *ngIf="watchListCatActive" class="col-8 text-right pr-3">
+                    <div class="btn-group btn-group-toggle mb-3" data-toggle="buttons">
+                      <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="slideConfig" >
+                        <div ngxSlickItem *ngFor="let item of watchListCat; let i = index" class="slide">
+                          <label  class="btn" ngbButtonLabel>
+                            <input type="checkbox" ngbButton (change)="watchlistCatFilter($event, item)" /> {{ item }}
+                          </label>
+                        </div>
+                      </ngx-slick-carousel>
+                    </div>
+                  </div> -->
+                </div>
+                <div style="margin-top: 0px;" class="row ml-1 mr-1">
+                  <div *ngIf="watchListitems.length > 0" class="col">
                     <div class="input-group flex bg-light rounded">
                       <input
                         [(ngModel)]="searchTermWatchList"
@@ -95,16 +129,8 @@
                       </span>
                     </div>
                   </div>
-                  <div *ngIf="watchListCatActive" class="col-8 text-right pr-3">
-                    <div class="btn-group btn-group-toggle mb-3" data-toggle="buttons">
-                      <label *ngFor="let item of watchListCat; let i = index" class="btn" ngbButtonLabel>
-                        <input type="checkbox" ngbButton (change)="watchlistCatFilter($event, item)" /> {{ item }}
-                      </label>
-                    </div>
-                  </div>
                 </div>
-
-                <div *ngIf="showEmptyValue" style="margin-bottom: 0px;" class="row row-sm ml-2 text-muted">
+                <div *ngIf="showEmptyValue" class="row row-sm ml-2 mt-4 text-muted">
                   <div class="col">
                     <div *ngIf="watchListitems.length == 0 || watchListUIItems.length == 0" class="row row-sm">
                       <div class="col flex text-center">
@@ -128,66 +154,68 @@
                 </div>
                 <div class="row row-sm pb-5">
                   <div class="col">
-                    <table class="table table-theme v-middle m-0">
-                      <tbody>
-                        <tr *ngFor="let item of watchListUIItems; let i = index">
-                          <td *ngIf="showUpdateWatchList" style="width: 15px; text-align: center;">
-                            <div>
-                              <label class="ui-check m-0 ui-check-rounded ui-check-md">
-                                <input type="checkbox" name="id" value="{{ item.referenceId }}" />
-                                <i></i>
-                              </label>
-                            </div>
-                          </td>
-                          <td>
-                            <div class="flex">
-                              <span class="item-title text-color h-1x">{{ item.name }}</span>
-                              <div class="item-except text-sm h-1x">
-                                <span class="text-info"> {{ item.brandName }}</span> /
-                                <span class="text-warning">{{ item.categoryName }}</span>
+                    <perfect-scrollbar style="max-height: 350px;">
+                      <table class="table table-theme v-middle m-0">
+                        <tbody>
+                          <tr *ngFor="let item of watchListUIItems; let i = index">
+                            <td *ngIf="showUpdateWatchList" style="width: 15px; text-align: center;">
+                              <div>
+                                <label class="ui-check m-0 ui-check-rounded ui-check-md">
+                                  <input type="checkbox" name="id" value="{{ item.referenceId }}" />
+                                  <i></i>
+                                </label>
                               </div>
-                            </div>
-                          </td>
-                          <td class="flex">
-                            <span class="item-company ajax h-1x text-highlight font-weight-500">
-                              $ {{ item.currentAverage }}
-                            </span>
-                            <div
-                              [ngClass]="{ 'text-success': item.ratio >= 0, 'text-danger': item.ratio < 0 }"
-                              class="item-except text-sm h-1x"
-                            >
-                              +4.17 {{ item.ratio }}%
-                            </div>
-                          </td>
-                          <td>
-                            <span
-                              [ngClass]="{ 'text-success': item.ratio >= 0, 'text-danger': item.ratio < 0 }"
-                              class="h-1x"
-                            >
-                              <strong style="font-weight: bolder; font-size: larger;">
-                                <i *ngIf="item.ratio >= 0" class="fas fa-chevron-up"></i>
-                                <i *ngIf="item.ratio < 0" class="fas fa-chevron-down"></i>
-                              </strong>
-                            </span>
-                          </td>
-                          <td>
-                            <div
-                              class="btn-group sideDropdown"
-                              ngbDropdown
-                              container="body"
-                              role="group"
-                              aria-label="Button group with nested dropdown"
-                            >
-                              <a ngbDropdownToggle><i class="fas small fa-ellipsis-v"></i></a>
-                              <div class="dropdown-menu" ngbDropdownMenu>
-                                <button ngbDropdownItem>See in chart</button>
-                                <button ngbDropdownItem>Remove from List</button>
+                            </td>
+                            <td>
+                              <div class="flex">
+                                <span class="item-title text-color h-1x">{{ item.name }}</span>
+                                <div class="item-except text-sm h-1x">
+                                  <span class="text-info"> {{ item.brandName }}</span> /
+                                  <span class="text-warning">{{ item.categoryName }}</span>
+                                </div>
                               </div>
-                            </div>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
+                            </td>
+                            <td class="flex">
+                              <span class="item-company ajax h-1x text-highlight font-weight-500">
+                                $ {{ item.currentAverage }}
+                              </span>
+                              <div
+                                [ngClass]="{ 'text-success': item.ratio >= 0, 'text-danger': item.ratio < 0 }"
+                                class="item-except text-sm h-1x"
+                              >
+                                +4.17 {{ item.ratio }}%
+                              </div>
+                            </td>
+                            <td>
+                              <span
+                                [ngClass]="{ 'text-success': item.ratio >= 0, 'text-danger': item.ratio < 0 }"
+                                class="h-1x"
+                              >
+                                <strong style="font-weight: bolder; font-size: larger;">
+                                  <i *ngIf="item.ratio >= 0" class="fas fa-chevron-up"></i>
+                                  <i *ngIf="item.ratio < 0" class="fas fa-chevron-down"></i>
+                                </strong>
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="btn-group sideDropdown"
+                                ngbDropdown
+                                container="body"
+                                role="group"
+                                aria-label="Button group with nested dropdown"
+                              >
+                                <a ngbDropdownToggle><i class="fas small fa-ellipsis-v"></i></a>
+                                <div class="dropdown-menu" ngbDropdownMenu>
+                                  <button ngbDropdownItem>See in chart</button>
+                                  <button ngbDropdownItem>Remove from List</button>
+                                </div>
+                              </div>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </perfect-scrollbar>
                   </div>
                 </div>
                 <div class="p-2 mt-2" style="position: fixed; bottom: 0px; width: 100%; background-color: #283561;">

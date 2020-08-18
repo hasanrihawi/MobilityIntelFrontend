@@ -98,3 +98,14 @@
     transform: rotate(359deg);
   }
 }
+
+.ui-check input:checked + i {
+  background-color: #1ed300;
+}
+.ui-check input + i {
+  background-color: #fff;
+}
+
+perfect-scrollbar > .ps.ps--active-y > .ps__rail-y {
+  background-color: transparent !important;
+}

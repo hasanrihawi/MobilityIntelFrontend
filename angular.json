@@ -30,9 +30,15 @@
               "src/manifest.json",
               "src/assets"
             ],
-            "styles": ["src/main.scss", "src/assets/style.css"],
+            "styles": [
+              "src/main.scss",
+              "src/assets/style.css",
+              "node_modules/slick-carousel/slick/slick.scss",
+              "node_modules/slick-carousel/slick/slick-theme.scss"
+            ],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",
+              "node_modules/slick-carousel/slick/slick.min.js",
               "node_modules/scrollreveal/dist/scrollreveal.js",
               "src/assets/js/lib/popper.js/dist/umd/popper.min.js",
               "src/assets/js/lib/pjax/pjax.min.js",

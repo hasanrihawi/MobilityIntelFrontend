@@ -12,6 +12,14 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { DashboardService } from './dashboard.service';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { FormsModule } from '@angular/forms';
+import { SlickCarouselModule } from 'ngx-slick-carousel';
+import { ProductsComponent } from './products/products.component';
+import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
+import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
+  suppressScrollX: true,
+};
 @NgModule({
   imports: [
     CommonModule,
@@ -23,8 +31,16 @@ import { FormsModule } from '@angular/forms';
     NgbModule,
     NgxSpinnerModule,
     FormsModule,
+    SlickCarouselModule,
+    PerfectScrollbarModule,
   ],
-  declarations: [HomeComponent],
-  providers: [DashboardService],
+  declarations: [HomeComponent, ProductsComponent],
+  providers: [
+    DashboardService,
+    {
+      provide: PERFECT_SCROLLBAR_CONFIG,
+      useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG,
+    },
+  ],
 })
 export class HomeModule {}
