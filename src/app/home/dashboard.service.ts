@@ -3,7 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 import { retry, catchError, retryWhen, take, delay, concatMap, map } from 'rxjs/operators';
 import { environment } from '@env/environment';
-import { WatchList, WatchListItem } from './models/watchList.model';
+import { WatchListItem } from './models/watchList.model';
 
 @Injectable({
   providedIn: 'root',

@@ -5,8 +5,8 @@ import { QuoteService } from './quote.service';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
 import { AuthService } from '@app/auth/auth.service';
 import { DashboardService } from './dashboard.service';
-import { WatchListItem, WatchList } from './models/watchList.model';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { WatchListItem } from './models/watchList.model';
 interface Alert {
   type: string;
   message: string;
