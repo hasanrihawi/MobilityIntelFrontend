@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, of, throwError } from 'rxjs';
-import { retry, catchError, retryWhen, take, delay, concatMap, map } from 'rxjs/operators';
+import { Observable, of, throwError, timer } from 'rxjs';
+import { retry, catchError, retryWhen, take, delay, concatMap, map, takeUntil, shareReplay } from 'rxjs/operators';
 import { environment } from '@env/environment';
 import { WatchListItem } from './models/watchList.model';
 
@@ -20,6 +20,7 @@ export class DashboardService {
   getWatchList$(): Observable<any> {
     return this.http.get<WatchListItem[]>(environment.serverUrl + this.watchListServiceRoute).pipe(
       map((body: any) => body.result[0].editions),
+      shareReplay(1),
       catchError(() => of('Error, could not load watchlist from api'))
     );
   }

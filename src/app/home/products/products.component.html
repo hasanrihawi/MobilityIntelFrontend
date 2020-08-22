@@ -14,82 +14,25 @@
         <div class="col-12">
           <div class="row row-sm">
             <div class="col-12">
-              <div [ngsReveal]="{ reset: false }" class="card p-3-4 pb-3">
-                <div class="mb-2 ml-2 row row-sm">
-                  <div class="col">
-                    <div class="d-flex">
-                      <div
-                        style="font-size: 16px; font-style: normal; font-weight: normal; line-height: 23px;"
-                        class="text-white text-md"
-                      >
-                        Brands
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="row mb-2 ml-2">
-                  <div class="col-10">
-                    <div class="input-group flex bg-light rounded">
-                      <input
-                        type="text"
-                        class="form-control form-control-sm no-bg no-border no-shadow search"
-                        placeholder="Filter"
-                      />
-                      <span class="input-group-append">
-                        <span class="btn no-bg no-shadow"><i class="fas fa-search small text-fade"></i></span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div class="pl-4 row row-sm">
-                  <div class="col-10">
-                    <perfect-scrollbar style="max-height: 200px;">
-                      <div class="checkbox-list-group">
-                        <div class="mb-2">
-                          <label class="ui-check ui-check-md">
-                            <input type="checkbox" checked="" />
-                            <i class="white"></i>
-                            Apple
-                          </label>
-                        </div>
-                        <div class="mb-2">
-                          <label class="ui-check ui-check-md">
-                            <input type="checkbox" />
-                            <i class="white"></i>
-                            Samsung
-                          </label>
-                        </div>
-                        <div class="mb-2">
-                          <label class="ui-check ui-check-md">
-                            <input type="checkbox" />
-                            <i class="white"></i>
-                            HTC
-                          </label>
-                        </div>
-                        <div class="mb-2">
-                          <label class="ui-check ui-check-md">
-                            <input type="checkbox" />
-                            <i class="white"></i>
-                            HTC
-                          </label>
-                        </div>
-                        <div class="mb-2">
-                          <label class="ui-check ui-check-md">
-                            <input type="checkbox" />
-                            <i class="white"></i>
-                            HTC
-                          </label>
-                        </div>
-                        <div class="mb-2">
-                          <label class="ui-check ui-check-md">
-                            <input type="checkbox" />
-                            <i class="white"></i>
-                            HTC
-                          </label>
-                        </div>
-                      </div>
-                    </perfect-scrollbar>
-                  </div>
+              <div class="card ml-3 pt-3 pb-3">
+                <attribute-list
+                  (selectedItemsEvent)="selectedItems('Brands', $event)"
+                  [items]="brands"
+                  [title]="'Brands'"
+                >
+                </attribute-list>
+                <attribute-list
+                  (selectedItemsEvent)="selectedItems('Category', $event)"
+                  [items]="category"
+                  [title]="'Category'"
+                ></attribute-list>
+                <div *ngFor="let s of dependanciesUi; let i = index; first as isFirst">
+                  <attribute-list
+                    (selectedItemsEvent)="selectedItems(s.name, $event)"
+                    [items]="s.items"
+                    [title]="s.name"
+                    [isCollapsed]="!isFirst"
+                  ></attribute-list>
                 </div>
               </div>
             </div>

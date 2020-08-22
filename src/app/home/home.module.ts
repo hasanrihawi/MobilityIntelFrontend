@@ -17,6 +17,8 @@ import { ProductsComponent } from './products/products.component';
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { AttributesListComponent } from './products/attribute/attributes.component';
+import { ProductsService } from './products/products.service';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -34,9 +36,10 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     SlickCarouselModule,
     PerfectScrollbarModule,
   ],
-  declarations: [HomeComponent, ProductsComponent],
+  declarations: [HomeComponent, ProductsComponent, AttributesListComponent],
   providers: [
     DashboardService,
+    ProductsService,
     {
       provide: PERFECT_SCROLLBAR_CONFIG,
       useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG,

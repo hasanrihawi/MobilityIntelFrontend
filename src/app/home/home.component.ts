@@ -67,16 +67,10 @@ export class HomeComponent implements OnInit {
       )
       .subscribe((result: WatchListItem[]) => {
         if (this.watchListCat.length > 1) this.watchListCatActive = true;
-
         this.watchListUIItems = this.watchListitems = result;
       });
   }
-  slides = [
-    { img: 'http://placehold.it/350x150/000000' },
-    { img: 'http://placehold.it/350x150/111111' },
-    { img: 'http://placehold.it/350x150/333333' },
-    { img: 'http://placehold.it/350x150/666666' },
-  ];
+
   watchlistCatFilter(event: any, itemvalue: string) {
     var that = this;
     this.searchTermWatchList = '';
@@ -93,7 +87,6 @@ export class HomeComponent implements OnInit {
     });
   }
 
-  slideConfig = { slidesToShow: 4, slidesToScroll: 1 };
   searchWatchlist(): void {
     let term = this.searchTermWatchList.toLowerCase();
     var filterSide;

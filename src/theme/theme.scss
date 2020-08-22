@@ -107,5 +107,10 @@
 }
 
 perfect-scrollbar > .ps.ps--active-y > .ps__rail-y {
-  background-color: transparent !important;
+  background-color: #101423 !important;
+}
+
+.ps__thumb-x,
+.ps__thumb-y {
+  background-color: #364374 !important;
 }
