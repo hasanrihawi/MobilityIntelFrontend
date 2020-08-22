@@ -67,21 +67,6 @@ export class AttributesListComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit() {
-    this._items
-      ?.pipe(
-        tap(() => (this.loaded = true)),
-        finalize(() => {
-          this.loaded = true;
-        })
-      )
-      .subscribe(
-        (g) => {
-          this.itemsToWatch = g;
-        },
-        () => {},
-        () => {
-          this.loaded = true;
-        }
-      );
+    this._items.subscribe(() => (this.loaded = true));
   }
 }
