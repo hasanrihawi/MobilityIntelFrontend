@@ -114,3 +114,76 @@ perfect-scrollbar > .ps.ps--active-y > .ps__rail-y {
 .ps__thumb-y {
   background-color: #364374 !important;
 }
+.bold {
+  font-weight: bold;
+}
+.small-green-font {
+  color: #79de4a;
+  font-size: 10px;
+}
+.small-font {
+  font-size: 12px;
+}
+.font12 {
+  font-size: 12px;
+}
+
+.big-font {
+  font-size: 20px;
+}
+
+#datatable_filter input {
+  background: transparent !important;
+  color: #b9c0d3;
+  border: 1px solid #374164;
+}
+#datatable_info {
+  color: #b9c0d3 !important;
+}
+#datatable_paginate a:hover {
+  background-color: #79de4a !important;
+  color: #374164 !important;
+
+  background: none;
+}
+#datatable_paginate a {
+  color: #b9c0d3 !important;
+}
+#datatable_paginate a.current {
+  background-color: #79de4a !important;
+  color: #374164 !important;
+  background: none;
+}
+#datatable_paginate a.disabled:hover {
+  background-color: transparent !important;
+  background: none;
+  color: #b9c0d3 !important;
+}
+
+#datatable_length {
+  display: none;
+}
+
+table.dataTable thead th,
+table.dataTable thead td {
+  border-bottom: none !important;
+}
+table.dataTable.no-footer {
+  border-bottom: none !important;
+}
+
+.bg-dark .btn-white,
+.bg-dark .card,
+.bg-dark .block,
+.bg-dark .list-group,
+.bg-dark .ui-switch i:before,
+.bg-dark .table-theme tbody td {
+  background-color: #161d33;
+}
+.webGreen {
+  background-color: #2bd282;
+}
+
+table.dataTable tbody tr {
+  background-color: transparent !important;
+}

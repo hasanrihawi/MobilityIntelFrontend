@@ -27,6 +27,7 @@ export class PriceBoxComponent implements OnInit {
   @Input() title: string;
   @Input() isCollapsed: boolean = false;
   @Output() selectedPrice = new EventEmitter<IPriceRange>();
+  @Output() searchEvent = new EventEmitter();
 
   constructor(revealConfig: NgsRevealConfig, private spinner: NgxSpinnerService) {
     revealConfig.duration = 5000;
@@ -42,6 +43,13 @@ export class PriceBoxComponent implements OnInit {
       return false;
     }
     return true;
+  }
+
+  changeprice() {
+    this.selectedPrice.emit(this.priceRange);
+  }
+  searchClick() {
+    this.searchEvent.emit();
   }
   ngOnInit() {}
 }

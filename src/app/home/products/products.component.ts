@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation, ChangeDetectionStrategy, ViewChild } from '@angular/core';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
 import { ProductsService } from './products.service';
 import { map, tap, finalize } from 'rxjs/operators';
@@ -10,19 +10,51 @@ import {
   IDependencyItem,
 } from '../models/attributes.model';
 import { from, Subject, of } from 'rxjs';
+import { DataTableDirective } from 'angular-datatables';
+import { IProduct } from '../models/search.model';
+import { ISearchCriteria, IAttributeCriteria } from '../models/searchCriteria.model';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { IPriceRange } from '../models/priceRange.model';
 
 @Component({
   selector: 'app-shell',
   templateUrl: './products.component.html',
+  styleUrls: ['./products.component.scss'],
   providers: [NgsRevealConfig],
 })
 export class ProductsComponent implements OnInit {
-  constructor(revealConfig: NgsRevealConfig, private productsService: ProductsService) {
+  @ViewChild(DataTableDirective, { static: false })
+  datatableElement: DataTableDirective;
+
+  constructor(
+    revealConfig: NgsRevealConfig,
+    private productsService: ProductsService,
+    private spinner: NgxSpinnerService
+  ) {
     revealConfig.duration = 5000;
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
   }
+
+  ngOnInit() {
+    this.searchCriteria.attributeCriteria = [];
+    this.searchCriteria.take = this.selectedPageLength;
+    this.initiateDatatable();
+  }
+
+  /* UI Variables */
+  isCollapsed = false;
+  dependanciesUi: IDependencyItem[] = [];
+  selectedDependancies: Set<string> = new Set<string>();
+  loadingDone: boolean = false;
+  searchResults: IProduct[] = [];
+  pageLength: number[] = [1, 2, 3];
+  selectedPageLength: number = 1;
+
+  dtOptions: DataTables.Settings;
+  searchCriteria: ISearchCriteria = new ISearchCriteria();
   dependancies: ICatigoryDependencies[] = [];
   filterBoxes: IAttributeValue[] = [];
+
   brands = this.productsService.getBrands$().pipe(
     map((body: INamedAttribute[]) => {
       return body.map((t) => t.name);
@@ -50,12 +82,22 @@ export class ProductsComponent implements OnInit {
     finalize(() => {})
   );
 
-  /* UI Variables */
-  isCollapsed = false;
-  dependanciesUi: IDependencyItem[] = [];
-  selectedDependancies: Set<string> = new Set<string>();
+  changePrice(price: IPriceRange) {
+    this.searchCriteria.minPrice = price.min;
+    this.searchCriteria.maxPrice = price.max;
+  }
+  changePageLength() {
+    this.searchCriteria.take = this.selectedPageLength;
+    this.dtOptions.pageLength = this.selectedPageLength;
+    this.search();
+  }
   selectedItems(type: string, values: Set<string>) {
+    if (type === 'Brands') {
+      this.searchCriteria.brandName = [...values];
+      return;
+    }
     if (type === 'Category' && values.size != 0) {
+      this.searchCriteria.categoryName = [...values];
       this.selectedDependancies.clear();
       values.forEach((element) => {
         var dep = this.dependancies.find((a) => a.name == element).values;
@@ -67,14 +109,26 @@ export class ProductsComponent implements OnInit {
       });
       this.initiateDependenciesFilters();
     } else if (type === 'Category' && values.size == 0) {
+      this.searchCriteria.categoryName = [...values];
       this.dependanciesUi = [];
+    } else {
+      var attr = this.searchCriteria.attributeCriteria.find((f) => f.attributeKey == type);
+      if (attr) {
+        attr.attributeValues = [...values];
+      } else {
+        let attrToAdd: IAttributeCriteria = {
+          attributeKey: type,
+          attributeValues: [...values],
+        };
+        this.searchCriteria.attributeCriteria.push(attrToAdd);
+      }
     }
   }
+
   initiateDependenciesFilters() {
     this.dependanciesUi = this.dependanciesUi.filter((t) => this.selectedDependancies.has(t.name));
     this.selectedDependancies.forEach((element) => {
       if (this.dependanciesUi.find((d) => d.name == element)) return;
-      var tt = this.filterBoxes.find((g) => g.name == element).values;
       var er = this.filterBoxes
         .filter((t) => t.name === element)
         .map((j) => {
@@ -87,10 +141,61 @@ export class ProductsComponent implements OnInit {
       this.dependanciesUi.push(itemToAdd);
     });
   }
-  ngOnInit() {}
+
+  initiateDatatable() {
+    const that = this;
+    this.dtOptions = {
+      ordering: false,
+      pagingType: 'full_numbers',
+      pageLength: that.selectedPageLength,
+      search: false,
+      searching: false,
+      preDrawCallback: (settings) => {
+        settings._iDisplayLength = that.selectedPageLength;
+      },
+      ajax: (dataTablesParameters: any, callback) => {
+        console.log(dataTablesParameters);
+        that.searchCriteria.skip = Number.parseInt(dataTablesParameters.start);
+        this.searchCriteria.take = dataTablesParameters.length;
+        this.loadingDone = false;
+        this.spinner.show();
+        this.productsService.search$(this.searchCriteria).subscribe((resp) => {
+          that.searchResults = resp.result;
+          this.spinner.hide();
+          this.loadingDone = true;
+          callback({
+            recordsTotal: resp.totalCount,
+            recordsFiltered: resp.result.length,
+            data: [],
+          });
+        });
+      },
+      serverSide: true,
+      processing: false,
+    };
+  }
+
   addIfNotExist(item: string, array: string[]) {
     const found = array.some((el) => el === item);
     if (!found) array.push(item);
     return array;
+  }
+
+  search() {
+    this.datatableElement.dtInstance.then((dtInstance: DataTables.Api) => {
+      // this.datatableElement.dtInstance.then((dtInstance: DataTables.Api) => {
+      //   dtInstance.columns().every(function () {
+      //     const that = this;
+      //     $('input', this.header()).on('keyup change', function () {
+      //       if (that.search() !== this['value']) {
+      //         that
+      //           .search(this['value'])
+      //           .draw();
+      //       }
+      //     });
+      //   });
+      // });
+      dtInstance.draw();
+    });
   }
 }

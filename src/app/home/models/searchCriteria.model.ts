@@ -1,21 +1,21 @@
 export class ISearchCriteria {
-  take: string;
-  skip: string;
-  brandName: string;
+  take: number;
+  skip: number;
+  brandName: string[];
   referenceId: string;
-  categoryName: string;
+  categoryName: string[];
   productName: string;
   editionName: string;
   userName: string;
   email: string;
   businessName: string;
   externalReferenceId: string;
-  minPrice: string;
-  maxPrice: string;
+  minPrice: number;
+  maxPrice: number;
   attributeCriteria: IAttributeCriteria[];
 }
 
 export class IAttributeCriteria {
-  AttributeKey: string;
-  AttributeValues: string[];
+  attributeKey: string;
+  attributeValues: string[];
 }

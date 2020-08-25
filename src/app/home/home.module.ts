@@ -20,6 +20,7 @@ import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
 import { AttributesListComponent } from './products/attribute/attributes.component';
 import { ProductsService } from './products/products.service';
 import { PriceBoxComponent } from './products/priceBox/priceBox.component';
+import { DataTablesModule } from 'angular-datatables';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -36,6 +37,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     FormsModule,
     SlickCarouselModule,
     PerfectScrollbarModule,
+    DataTablesModule,
   ],
   declarations: [HomeComponent, ProductsComponent, AttributesListComponent, PriceBoxComponent],
   providers: [
