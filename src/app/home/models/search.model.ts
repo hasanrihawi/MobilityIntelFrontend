@@ -9,6 +9,8 @@ export class IProduct {
   highest: number;
   lowest: number;
   ratio: number;
+  currentAverage: number;
+  watchlistExist: boolean;
   brandName: string;
   categoryName: string;
   productName: string;

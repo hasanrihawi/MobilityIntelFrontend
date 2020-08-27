@@ -25,7 +25,9 @@ import { NgModel } from '@angular/forms';
 export class AttributesListComponent implements OnInit, AfterViewInit {
   // @ViewChild (NgModel) filterInput : NgModel;
   @Input() title: string;
+
   @Input() isCollapsed: boolean = false;
+  @Input() disableFilter: boolean = false;
   @Input() set items(value: Observable<string[]>) {
     this.loaded = false;
     this._items = value;
@@ -37,22 +39,28 @@ export class AttributesListComponent implements OnInit, AfterViewInit {
     revealConfig.duration = 5000;
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
   }
+  selectedItems: Set<string> = new Set<string>();
+
   ngAfterViewInit(): void {
     // this.filterInput.valueChanges.subscribe(()=>this.performFilter(this.filterItem));
   }
-  selectedItems: Set<string> = new Set<string>();
+  ngOnInit() {
+    this._items.subscribe(() => (this.loaded = true));
+  }
+
   onSelect(event: any, value: string) {
     if (!event.currentTarget.checked) {
       this.selectedItems.delete(value);
     } else this.selectedItems.add(value);
     this.selectedItemsEvent.emit(this.selectedItems);
   }
+
   performFilter(filterBy?: string): void {
-    //   if (filterBy) {
-    //     this.filteredProducts = this.products.filter((product: IProduct) =>
-    //         product.productName.toLocaleLowerCase().indexOf(filterBy.toLocaleLowerCase()) !== -1);
+    // if (filterBy) {
+    //   this.filteredProducts = this.products.filter((product: IProduct) =>
+    //     product.productName.toLocaleLowerCase().indexOf(filterBy.toLocaleLowerCase()) !== -1);
     // } else {
-    //     this.filteredProducts = this.products;
+    //   this.filteredProducts = this.products;
     // }
   }
   loaded: boolean = false;
@@ -64,9 +72,5 @@ export class AttributesListComponent implements OnInit, AfterViewInit {
         this.loaded = true;
       })
     );
-  }
-
-  ngOnInit() {
-    this._items.subscribe(() => (this.loaded = true));
   }
 }

@@ -1,0 +1,73 @@
+<td style="width: 60px;">
+  <div class="row">
+    <div class="col-12 mb-2">
+      <span
+        style="font-size: 10px; height: 25px; width: 100%; padding-top: 6px;"
+        class="badge badge-success text-uppercase"
+      >
+        {{ product.categoryName }}
+      </span>
+    </div>
+    <div class="col-12 col-sm-12">
+      <span
+        style="font-size: 10px; height: 25px; width: 100%; padding-top: 6px;"
+        class="badge badge-light text-uppercase"
+      >
+        {{ product.brandName }}
+      </span>
+    </div>
+  </div>
+</td>
+<td class="flex" style="max-width: 120px;">
+  <span class="item-title text-white bold"> {{ product.productName }}</span>
+</td>
+<td style="max-width: 200px;">
+  <div class="row row-sm">
+    <div *ngFor="let attr of product.attributes" class="col-6">
+      <div class="row row-sm">
+        <div class="col-3">
+          <span class="bold small-green-font"> {{ attr.attributeName }}</span>
+        </div>
+        <div class="col-9">
+          <span class="bold small-font text-white"> {{ attr.attributeValue }} </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</td>
+<td>
+  <span style="color: #79de4a;" class="bold font12"> Price:</span
+  ><span class="big-font bold text-white"> ${{ product.currentAverage }} </span>
+</td>
+
+<td style="max-width: 40px;">
+  <div class="row row-sm">
+    <div *ngIf="loader" class="col-12 centeredLoading">
+      <div class="loading"></div>
+    </div>
+    <div *ngIf="!product.watchlistExist && !loader" class="col-12 center">
+      <a (click)="addToWatchList(product.referenceId)" style="color: #ed5fd6; font-size: 10px;" class="bold text-sm">
+        <div class="row row-sm">
+          <div class="col-12 text-center" style="font-size: 12px;">Add to</div>
+        </div>
+        <div class="row row-sm">
+          <div class="col-12 text-center">Watchlist</div>
+        </div>
+      </a>
+    </div>
+    <div *ngIf="product.watchlistExist && !loader" class="col-12 center">
+      <a
+        (click)="removeFromWatchList(product.referenceId)"
+        style="color: #d2d2d2; font-size: 10px;"
+        class="bold text-sm"
+      >
+        <div class="row row-sm">
+          <div class="col-12 text-center" style="font-size: 12px;">Remove from</div>
+        </div>
+        <div class="row row-sm">
+          <div class="col-12 text-center">Watchlist</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</td>

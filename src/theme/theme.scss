@@ -146,14 +146,17 @@ perfect-scrollbar > .ps.ps--active-y > .ps__rail-y {
 
   background: none;
 }
+
 #datatable_paginate a {
   color: #b9c0d3 !important;
 }
+
 #datatable_paginate a.current {
   background-color: #79de4a !important;
   color: #374164 !important;
   background: none;
 }
+
 #datatable_paginate a.disabled:hover {
   background-color: transparent !important;
   background: none;
@@ -168,22 +171,28 @@ table.dataTable thead th,
 table.dataTable thead td {
   border-bottom: none !important;
 }
+
 table.dataTable.no-footer {
   border-bottom: none !important;
 }
 
-.bg-dark .btn-white,
-.bg-dark .card,
-.bg-dark .block,
-.bg-dark .list-group,
-.bg-dark .ui-switch i:before,
-.bg-dark .table-theme tbody td {
-  background-color: #161d33;
-}
+// .bg-dark .btn-white,
+// .bg-dark .card,
+// .bg-dark .block,
+// .bg-dark .list-group,
+// .bg-dark .ui-switch i:before,
+// .bg-dark .table-theme tbody td {
+//   background-color: #161d33;
+// }
 .webGreen {
   background-color: #2bd282;
 }
 
 table.dataTable tbody tr {
   background-color: transparent !important;
+}
+
+.centeredLoading {
+  position: relative;
+  left: 25px;
 }

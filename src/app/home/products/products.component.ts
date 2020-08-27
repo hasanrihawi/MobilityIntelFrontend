@@ -12,7 +12,12 @@ import {
 import { from, Subject, of } from 'rxjs';
 import { DataTableDirective } from 'angular-datatables';
 import { IProduct } from '../models/search.model';
-import { ISearchCriteria, IAttributeCriteria } from '../models/searchCriteria.model';
+import {
+  ISearchCriteria,
+  IAttributeCriteria,
+  IOrderByCriteria,
+  orderByCriteriaElements,
+} from '../models/searchCriteria.model';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { IPriceRange } from '../models/priceRange.model';
 
@@ -34,13 +39,6 @@ export class ProductsComponent implements OnInit {
     revealConfig.duration = 5000;
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
   }
-
-  ngOnInit() {
-    this.searchCriteria.attributeCriteria = [];
-    this.searchCriteria.take = this.selectedPageLength;
-    this.initiateDatatable();
-  }
-
   /* UI Variables */
   isCollapsed = false;
   dependanciesUi: IDependencyItem[] = [];
@@ -48,12 +46,22 @@ export class ProductsComponent implements OnInit {
   loadingDone: boolean = false;
   searchResults: IProduct[] = [];
   pageLength: number[] = [1, 2, 3];
+  sortByTypes: string[] = orderByCriteriaElements.map((g) => g.name);
   selectedPageLength: number = 1;
+  selectedSortBy: string;
 
   dtOptions: DataTables.Settings;
   searchCriteria: ISearchCriteria = new ISearchCriteria();
   dependancies: ICatigoryDependencies[] = [];
   filterBoxes: IAttributeValue[] = [];
+
+  ngOnInit() {
+    this.searchCriteria.attributeCriteria = [];
+    this.searchCriteria.take = this.selectedPageLength;
+    this.searchCriteria.orderByCriteria = new IOrderByCriteria();
+    this.selectedSortBy = this.sortByTypes[0];
+    this.initiateDatatable();
+  }
 
   brands = this.productsService.getBrands$().pipe(
     map((body: INamedAttribute[]) => {
@@ -89,6 +97,13 @@ export class ProductsComponent implements OnInit {
   changePageLength() {
     this.searchCriteria.take = this.selectedPageLength;
     this.dtOptions.pageLength = this.selectedPageLength;
+    this.search();
+  }
+  changeSortBy() {
+    this.searchCriteria.orderByCriteria = new IOrderByCriteria();
+    let sortbyElement = orderByCriteriaElements.find((f) => f.name == this.selectedSortBy);
+    this.searchCriteria.orderByCriteria.keyword = sortbyElement.value;
+    this.searchCriteria.orderByCriteria.sortType = sortbyElement.type;
     this.search();
   }
   selectedItems(type: string, values: Set<string>) {
@@ -146,6 +161,7 @@ export class ProductsComponent implements OnInit {
     const that = this;
     this.dtOptions = {
       ordering: false,
+      responsive: true,
       pagingType: 'full_numbers',
       pageLength: that.selectedPageLength,
       search: false,
@@ -158,10 +174,10 @@ export class ProductsComponent implements OnInit {
         that.searchCriteria.skip = Number.parseInt(dataTablesParameters.start);
         this.searchCriteria.take = dataTablesParameters.length;
         this.loadingDone = false;
-        this.spinner.show();
+        this.spinner.show('searchArea');
         this.productsService.search$(this.searchCriteria).subscribe((resp) => {
           that.searchResults = resp.result;
-          this.spinner.hide();
+          this.spinner.hide('searchArea');
           this.loadingDone = true;
           callback({
             recordsTotal: resp.totalCount,

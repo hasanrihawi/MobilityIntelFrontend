@@ -21,6 +21,8 @@ import { AttributesListComponent } from './products/attribute/attributes.compone
 import { ProductsService } from './products/products.service';
 import { PriceBoxComponent } from './products/priceBox/priceBox.component';
 import { DataTablesModule } from 'angular-datatables';
+import { ProductRowComponent } from './products/productRow/productRow.component';
+import { FilterByPipe } from './products/attribute/filter.pipe';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -39,7 +41,14 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     PerfectScrollbarModule,
     DataTablesModule,
   ],
-  declarations: [HomeComponent, ProductsComponent, AttributesListComponent, PriceBoxComponent],
+  declarations: [
+    HomeComponent,
+    ProductsComponent,
+    AttributesListComponent,
+    PriceBoxComponent,
+    ProductRowComponent,
+    FilterByPipe,
+  ],
   providers: [
     DashboardService,
     ProductsService,

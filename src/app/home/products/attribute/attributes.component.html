@@ -26,7 +26,7 @@
     </div>
   </div>
   <div id="collapseExample" [ngbCollapse]="isCollapsed">
-    <div *ngIf="loaded" style="margin-left: 30px;" class="row mb-2">
+    <div *ngIf="loaded && !disableFilter" style="margin-left: 30px;" class="row mb-2">
       <div class="col-10">
         <div class="input-group flex bg-light rounded">
           <input
@@ -46,7 +46,7 @@
       <div class="col-11">
         <perfect-scrollbar style="max-height: 200px;">
           <div class="checkbox-list-group">
-            <div *ngFor="let item of items | async; let i = index" class="mb-2">
+            <div *ngFor="let item of items | async | filterByPipe: filterItem; let i = index" class="mb-2">
               <label class="ui-check ui-check-md">
                 <input type="checkbox" (change)="onSelect($event, item)" />
                 <i class="white"></i>

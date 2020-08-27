@@ -33,8 +33,7 @@ export class HomeComponent implements OnInit {
   watchListCatSelectedValues: string[] = [];
 
   constructor(
-    private quoteService: QuoteService,
-    revealConfig: NgsRevealConfig,
+    private revealConfig: NgsRevealConfig,
     private dashboardService: DashboardService,
     private spinner: NgxSpinnerService,
     public auth: AuthService

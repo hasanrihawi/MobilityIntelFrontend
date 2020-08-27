@@ -17,11 +17,13 @@
               <div class="card ml-3 pt-3 pb-3">
                 <attribute-list
                   (selectedItemsEvent)="selectedItems('Brands', $event)"
+                  [disableFilter]="true"
                   [items]="brands"
                   [title]="'Brands'"
                 >
                 </attribute-list>
                 <attribute-list
+                  [disableFilter]="true"
                   (selectedItemsEvent)="selectedItems('Category', $event)"
                   [items]="category"
                   [title]="'Category'"
@@ -59,8 +61,14 @@
       <div class="row row-sm">
         <div class="col-12">
           <div class="row row-sm">
-            <ngx-spinner [fullScreen]="false" bdColor="rgba(2, 4, 3, 0.21)" type="ball-grid-pulse" size="default">
-              <p style="margin-top: 45px; color: white;">Loading...</p>
+            <ngx-spinner
+              name="searchArea"
+              [fullScreen]="false"
+              bdColor="rgba(2, 4, 3, 0.21)"
+              type="ball-grid-pulse"
+              size="default"
+            >
+              <p style="margin-top: 60px; color: white;">Loading...</p>
             </ngx-spinner>
             <div class="col-12">
               <div class="">
@@ -76,7 +84,18 @@
                       <option *ngFor="let c of pageLength" [ngValue]="c">{{ c }}</option>
                     </select>
                   </div>
-                  <div class="col-10">
+                  <div class="col-3">
+                    <select
+                      (change)="changeSortBy()"
+                      [(ngModel)]="selectedSortBy"
+                      class="form-control form-control-sm select2-hidden-accessible"
+                      data-minimum-results-for-search="Infinity"
+                      aria-hidden="true"
+                    >
+                      <option *ngFor="let c of sortByTypes" [ngValue]="c">{{ c }}</option>
+                    </select>
+                  </div>
+                  <div class="col-7">
                     <div class="input-group flex bg-light rounded">
                       <input
                         type="text"
@@ -95,7 +114,7 @@
                     </button>
                   </div>
                 </div>
-                <div class="table-responsive">
+                <div>
                   <table
                     datatable
                     #datatable
@@ -114,313 +133,7 @@
                       </tr>
                     </thead>
                     <tbody *ngIf="searchResults?.length != 0">
-                      <tr *ngFor="let product of searchResults">
-                        <td style="width: 60px;">
-                          <div class="row">
-                            <div class="col-12 mb-2">
-                              <span
-                                style="font-size: 10px; height: 25px; width: 100%; padding-top: 6px;"
-                                class="badge badge-success text-uppercase"
-                              >
-                                {{ product.categoryName }}
-                              </span>
-                            </div>
-                            <div class="col-12 col-sm-12">
-                              <span
-                                style="font-size: 10px; height: 25px; width: 100%; padding-top: 6px;"
-                                class="badge badge-light text-uppercase"
-                              >
-                                {{ product.brandName }}
-                              </span>
-                            </div>
-                          </div>
-                        </td>
-                        <td class="flex" style="max-width: 120px;">
-                          <span class="item-title text-white bold"> {{ product.productName }}</span>
-                        </td>
-                        <td style="max-width: 200px;">
-                          <div class="row row-sm">
-                            <div *ngFor="let attr of product.attributes" class="col-6">
-                              <div class="row row-sm">
-                                <div class="col-3">
-                                  <span class="bold small-green-font"> {{ attr.attributeName }}</span>
-                                </div>
-                                <div class="col-9">
-                                  <span class="bold small-font text-white"> {{ attr.attributeValue }} </span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </td>
-                        <td>
-                          <span style="color: #79de4a;" class="bold font12"> Price:</span
-                          ><span class="big-font bold text-white"> ${{ product.currentAverage }} </span>
-                        </td>
-
-                        <td style="max-width: 60px; text-align: center;">
-                          <a style="color: #ed5fd6; font-size: small;" class="bold text-sm"> Add To Watchlist </a>
-                        </td>
-                      </tr>
-                      <!-- <tr>
-                                                <td style="width: 60px;">
-                                                    <div class="row  ">
-                                                        <div class="col-12    mb-2">
-                                                            <span
-                                                                style="font-size: 10px;height: 25px; width:100%;padding-top: 6px;"
-                                                                class=" badge badge-success  text-uppercase">
-                                                                Phone
-                                                            </span>
-                                                        </div>
-                                                        <div class="col-12 col-sm-12">
-                                                            <span
-                                                                style="font-size: 10px;height: 25px;width:100%;padding-top: 6px;"
-                                                                class="badge badge-light  text-uppercase">
-                                                                Apple
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td class="flex" style="max-width: 120px;">
-                                                    <span class="item-title text-white bold">IPhone XS Max</span>
-                                                </td>
-                                                <td style="max-width: 200px;">
-                                                    <div class="row row-sm">
-                                                        <div class="col-6">
-                                                            <span class="bold small-green-font">
-                                                                Capacity:</span><span
-                                                                class="bold small-font text-white">
-                                                                32GB </span>
-                                                        </div>
-
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <span style="color:#79DE4A;" class="bold font12"> Price:</span><span
-                                                        class="big-font bold text-white"> $435 </span>
-                                                </td>
-
-                                                <td style="max-width: 60px;text-align: center; ">
-                                                    <a style="color:#ED5FD6; font-size: small;" class=" bold  text-sm">
-                                                        Add To Watchlist </a>
-                                                </td>
-
-                                            </tr>
-                                            <tr>
-                                                <td style="width: 60px;">
-                                                    <div class="row  ">
-                                                        <div class="col-12    mb-2">
-                                                            <span
-                                                                style="font-size: 10px;height: 25px; width:100%;padding-top: 6px;"
-                                                                class=" badge badge-success  text-uppercase">
-                                                                Laptop
-                                                            </span>
-                                                        </div>
-                                                        <div class="col-12 col-sm-12">
-                                                            <span
-                                                                style="font-size: 10px;height: 25px;width:100%;padding-top: 6px;"
-                                                                class="badge badge-light  text-uppercase">
-                                                                Lenovo
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td class="flex" style="max-width: 120px;">
-                                                    <span class="item-title text-white bold">ThinkPad PS434 </span>
-                                                </td>
-                                                <td style="max-width: 200px;">
-                                                    <div class="row row-sm">
-                                                        <div class="col-6">
-                                                            <span class="bold small-green-font">
-                                                                CPU:</span><span class="bold small-font text-white">
-                                                                Core i7 </span>
-                                                        </div>
-                                                        <div class="col-6">
-                                                            <span class="bold small-green-font">
-                                                                GEN:</span><span class="bold small-font text-white"> 10
-                                                            </span>
-                                                        </div>
-                                                        <div class="col-6">
-                                                            <span class=" bold small-green-font">
-                                                                HDD:</span><span class="bold small-font text-white"> 1TB
-                                                            </span>
-                                                        </div>
-                                                        <div class="col-6">
-                                                            <span class="bold small-green-font">
-                                                                Screen:</span><span class="bold small-font text-white">
-                                                                15 inch </span>
-                                                        </div>
-                                                        <div class="col-6">
-                                                            <span class="bold small-green-font">
-                                                                Memory:</span><span class="bold small-font text-white">
-                                                                32GB </span>
-                                                        </div>
-                                                        <div class="col-6">
-                                                            <span class="bold small-green-font">
-                                                                Graphic:</span><span class="bold small-font text-white">
-                                                                1TB </span>
-                                                        </div>
-                                                        <div class="col-6">
-                                                            <span class="bold small-green-font">
-                                                                Touch Screen:</span><span
-                                                                class="bold small-font text-white"> Yes </span>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <span style="color:#79DE4A;" class="bold font12"> Price:</span><span
-                                                        class="big-font bold text-white"> $435 </span>
-                                                </td>
-
-                                                <td style="max-width: 60px;text-align: center; ">
-                                                    <a style="color:#ED5FD6; font-size: small;" class=" bold  text-sm">
-                                                        Add To Watchlist </a>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td style="width: 60px;">
-                                                    <div class="row  ">
-                                                        <div class="col-12    mb-2">
-                                                            <span
-                                                                style="font-size: 10px;height: 25px; width:100%;padding-top: 6px;"
-                                                                class=" badge badge-success  text-uppercase">
-                                                                Game Console
-                                                            </span>
-                                                        </div>
-                                                        <div class="col-12 col-sm-12">
-                                                            <span
-                                                                style="font-size: 10px;height: 25px;width:100%;padding-top: 6px;"
-                                                                class="badge badge-light  text-uppercase">
-                                                                Lenovo
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td class="flex" style="max-width: 120px;">
-                                                    <span class="item-title text-white bold">XBox slim</span>
-                                                </td>
-                                                <td style="max-width: 200px;">
-                                                    <div class="row row-sm">
-                                                        <div class="col-6">
-                                                            <span class="bold small-green-font">
-                                                                GEN:</span><span class="bold small-font text-white"> 10
-                                                            </span>
-                                                        </div>
-                                                        <div class="col-6">
-                                                            <span class=" bold small-green-font">
-                                                                HDD:</span><span class="bold small-font text-white"> 1TB
-                                                            </span>
-                                                        </div>
-                                                        <div class="col-6">
-                                                            <span class="bold small-green-font">
-                                                                Memory:</span><span class="bold small-font text-white">
-                                                                32GB </span>
-                                                        </div>
-                                                        <div class="col-6">
-                                                            <span class="bold small-green-font">
-                                                                Graphic:</span><span class="bold small-font text-white">
-                                                                1TB </span>
-                                                        </div>
-
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <span style="color:#79DE4A;" class="bold font12"> Price:</span><span
-                                                        class="big-font bold text-white"> $435 </span>
-                                                </td>
-
-                                                <td style="max-width: 60px;text-align: center; ">
-                                                    <a style="color:#ED5FD6; font-size: small;" class=" bold  text-sm">
-                                                        Add To Watchlist </a>
-                                                </td>
-
-                                            </tr>
-                                            <tr>
-                                                <td style="width: 60px;">
-                                                    <div class="row  ">
-                                                        <div class="col-12    mb-2">
-                                                            <span
-                                                                style="font-size: 10px;height: 25px; width:100%;padding-top: 6px;"
-                                                                class=" badge badge-success  text-uppercase">
-                                                                Phone
-                                                            </span>
-                                                        </div>
-                                                        <div class="col-12 col-sm-12">
-                                                            <span
-                                                                style="font-size: 10px;height: 25px;width:100%;padding-top: 6px;"
-                                                                class="badge badge-light  text-uppercase">
-                                                                Apple
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td class="flex" style="max-width: 120px;">
-                                                    <span class="item-title text-white bold">IPhone XS Max</span>
-                                                </td>
-                                                <td style="max-width: 200px;">
-                                                    <div class="row row-sm">
-                                                        <div class="col-6">
-                                                            <span class="bold small-green-font">
-                                                                Capacity:</span><span
-                                                                class="bold small-font text-white">
-                                                                64GB </span>
-                                                        </div>
-
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <span style="color:#79DE4A;" class="bold font12"> Price:</span><span
-                                                        class="big-font bold text-white"> $435 </span>
-                                                </td>
-
-                                                <td style="max-width: 60px;text-align: center; ">
-                                                    <a style="color:#ED5FD6; font-size: small;" class=" bold  text-sm">
-                                                        Add To Watchlist </a>
-                                                </td>
-
-                                            </tr>
-                                            <tr>
-                                                <td style="width: 60px;">
-                                                    <div class="row  ">
-                                                        <div class="col-12    mb-2">
-                                                            <span
-                                                                style="font-size: 10px;height: 25px; width:100%;padding-top: 6px;"
-                                                                class=" badge badge-success  text-uppercase">
-                                                                Phone
-                                                            </span>
-                                                        </div>
-                                                        <div class="col-12 col-sm-12">
-                                                            <span
-                                                                style="font-size: 10px;height: 25px;width:100%;padding-top: 6px;"
-                                                                class="badge badge-light  text-uppercase">
-                                                                Apple
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td class="flex" style="max-width: 120px;">
-                                                    <span class="item-title text-white bold">IPhone XS Max</span>
-                                                </td>
-                                                <td style="max-width: 200px;">
-                                                    <div class="row row-sm">
-                                                        <div class="col-6">
-                                                            <span class="bold small-green-font">
-                                                                Capacity:</span><span
-                                                                class="bold small-font text-white">
-                                                                32GB </span>
-                                                        </div>
-
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <span style="color:#79DE4A;" class="bold font12"> Price:</span><span
-                                                        class="big-font bold text-white"> $435 </span>
-                                                </td>
-
-                                                <td style="max-width: 60px;text-align: center; ">
-                                                    <a style="color:#ED5FD6; font-size: small;" class=" bold  text-sm">
-                                                        Add To Watchlist </a>
-                                                </td>
-                                            </tr> -->
+                      <tr *ngFor="let product of searchResults; let i = index" product-tr [product]="product"></tr>
                     </tbody>
                     <tbody style="min-height: 100px; display: block;" *ngIf="searchResults?.length == 0">
                       <tr *ngIf="searchResults?.length == 0 && loadingDone">

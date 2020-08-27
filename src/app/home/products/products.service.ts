@@ -6,6 +6,7 @@ import { environment } from '@env/environment';
 import { IAttribute, INamedAttribute } from '../models/attributes.model';
 import { ISearchResponse } from '../models/search.model';
 import { ISearchCriteria } from '../models/searchCriteria.model';
+import { WatchList } from '../models/watchList.model';
 
 @Injectable({
   providedIn: 'root',
@@ -15,6 +16,7 @@ export class ProductsService {
   brandsServiceRoute = '/Brands';
   categoriesServiceRoute = '/Categories';
   editionsServiceRoute = '/Editions';
+  watchListServiceRoute = '/WatchList';
   httpOptions = {
     headers: new HttpHeaders({
       'Content-Type': 'application/json',
@@ -26,7 +28,7 @@ export class ProductsService {
     return this.http.get<IAttribute[]>(environment.serverUrl + this.brandsServiceRoute, this.httpOptions).pipe(
       map((body: any) => body.result),
       shareReplay(10),
-      catchError(() => of('Error, could not load watchlist from api'))
+      catchError(() => of('Error, could not load brands from api'))
     );
   }
 
@@ -34,7 +36,7 @@ export class ProductsService {
     return this.http.get<INamedAttribute[]>(environment.serverUrl + this.categoriesServiceRoute, this.httpOptions).pipe(
       map((body: any) => body.result),
       shareReplay(10),
-      catchError(() => of('Error, could not load watchlist from api'))
+      catchError(() => of('Error, could not load categories from api'))
     );
   }
 
@@ -43,6 +45,14 @@ export class ProductsService {
       .post<ISearchResponse>(environment.serverUrl + this.editionsServiceRoute, searchCriteria, this.httpOptions)
       .pipe(
         map((body: any) => body),
+        catchError(() => of('Error, could not search from api'))
+      );
+  }
+  addToWatchList$(editionReferenceId: string): Observable<WatchList> {
+    return this.http
+      .post<WatchList>(environment.serverUrl + this.watchListServiceRoute, editionReferenceId, this.httpOptions)
+      .pipe(
+        map((body: any) => body.result[0].editions),
         catchError(() => of('Error, could not load watchlist from api'))
       );
   }
