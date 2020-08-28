@@ -45,9 +45,9 @@ export class ProductsComponent implements OnInit {
   selectedDependancies: Set<string> = new Set<string>();
   loadingDone: boolean = false;
   searchResults: IProduct[] = [];
-  pageLength: number[] = [20, 50, 100];
+  pageLength: number[] = [1, 2, 3];
   sortByTypes: string[] = orderByCriteriaElements.map((g) => g.name);
-  selectedPageLength: number = 20;
+  selectedPageLength: number = 1;
   selectedSortBy: string;
 
   dtOptions: DataTables.Settings;
@@ -108,11 +108,11 @@ export class ProductsComponent implements OnInit {
   }
   selectedItems(type: string, values: Set<string>) {
     if (type === 'Brands') {
-      this.searchCriteria.brandName = [...values];
+      this.searchCriteria.brandNames = [...values];
       return;
     }
     if (type === 'Category' && values.size != 0) {
-      this.searchCriteria.categoryName = [...values];
+      this.searchCriteria.categoryNames = [...values];
       this.selectedDependancies.clear();
       values.forEach((element) => {
         var dep = this.dependancies.find((a) => a.name == element).values;
@@ -124,7 +124,7 @@ export class ProductsComponent implements OnInit {
       });
       this.initiateDependenciesFilters();
     } else if (type === 'Category' && values.size == 0) {
-      this.searchCriteria.categoryName = [...values];
+      this.searchCriteria.categoryNames = [...values];
       this.dependanciesUi = [];
     } else {
       var attr = this.searchCriteria.attributeCriteria.find((f) => f.attributeKey == type);
@@ -181,7 +181,7 @@ export class ProductsComponent implements OnInit {
           this.loadingDone = true;
           callback({
             recordsTotal: resp.totalCount,
-            recordsFiltered: resp.result.length,
+            recordsFiltered: resp.totalCount,
             data: [],
           });
         });

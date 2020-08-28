@@ -23,8 +23,9 @@ import { PriceBoxComponent } from './products/priceBox/priceBox.component';
 import { DataTablesModule } from 'angular-datatables';
 import { ProductRowComponent } from './products/productRow/productRow.component';
 import { FilterByPipe } from './products/attribute/filter.pipe';
-import { ChartistModule } from 'ng-chartist';
+import { NgApexchartsModule } from 'ng-apexcharts';
 import { WatchListComponent } from './watchList/watchList.component';
+import { ComparisonChartComponent } from './comparisonChart/comparisonChart.component';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -42,6 +43,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     SlickCarouselModule,
     PerfectScrollbarModule,
     DataTablesModule,
+    NgApexchartsModule,
   ],
   declarations: [
     HomeComponent,
@@ -51,6 +53,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     ProductRowComponent,
     FilterByPipe,
     WatchListComponent,
+    ComparisonChartComponent,
   ],
   providers: [
     DashboardService,

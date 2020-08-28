@@ -72,7 +72,7 @@
             </ngx-spinner>
             <div class="col-12">
               <div class="">
-                <div *ngIf="searchResults?.length != 0" class="row row-sm">
+                <div class="row row-sm">
                   <div class="col-1">
                     <select
                       (change)="changePageLength()"
@@ -135,13 +135,17 @@
                     <tbody *ngIf="searchResults?.length != 0">
                       <tr *ngFor="let product of searchResults; let i = index" product-tr [product]="product"></tr>
                     </tbody>
-                    <tbody style="min-height: 100px; display: block;" *ngIf="searchResults?.length == 0">
+                    <tbody *ngIf="searchResults?.length == 0">
                       <tr *ngIf="searchResults?.length == 0 && loadingDone">
-                        <td colspan="5" class="no-data-available">No data!</td>
+                        <td colspan="5" class="no-data-available text-center">
+                          <span>There is no data matched with your filter</span>
+                        </td>
                       </tr>
                     </tbody>
-
-                    <tbody></tbody>
+                    <tbody
+                      style="min-height: 100px; display: block;"
+                      *ngIf="searchResults?.length == 0 && !loadingDone"
+                    ></tbody>
                   </table>
                 </div>
               </div>

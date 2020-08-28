@@ -25,7 +25,7 @@ export class HeaderComponent implements OnInit {
   toggleMenu() {
     this.menuHidden = !this.menuHidden;
   }
-
+  setDefaultPic() {}
   logout() {
     this.authenticationService.logout();
   }

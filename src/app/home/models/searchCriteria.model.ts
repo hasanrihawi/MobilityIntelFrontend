@@ -1,9 +1,9 @@
 export class ISearchCriteria {
   take: number;
   skip: number;
-  brandName: string[];
+  brandNames: string[];
   referenceId: string;
-  categoryName: string[];
+  categoryNames: string[];
   productName: string;
   editionName: string;
   userName: string;

@@ -56,4 +56,15 @@ export class ProductsService {
         catchError(() => of('Error, could not load watchlist from api'))
       );
   }
+  removeFromWatchList$(editionReferenceId: string): Observable<WatchList> {
+    return this.http
+      .delete<WatchList>(
+        environment.serverUrl + this.watchListServiceRoute + '/' + editionReferenceId,
+        this.httpOptions
+      )
+      .pipe(
+        map((body: any) => body.result[0].editions),
+        catchError(() => of('Error, could not load watchlist from api'))
+      );
+  }
 }

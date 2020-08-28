@@ -14,7 +14,7 @@ export const environment = {
   production: false,
   hmr: true,
   version: env.npm_package_version + '-dev',
-  serverUrl: 'https://localhost:3001/api',
+  serverUrl: 'http://mobilityintelexpapi-env.eba-kntrye5q.us-east-2.elasticbeanstalk.com/api',
   defaultLanguage: 'en-US',
   supportedLanguages: ['en-US', 'fr-FR'],
 };

@@ -36,7 +36,8 @@
               "src/assets/style.css",
               "node_modules/slick-carousel/slick/slick.scss",
               "node_modules/slick-carousel/slick/slick-theme.scss",
-              "node_modules/datatables.net-dt/css/jquery.dataTables.css"
+              "node_modules/datatables.net-dt/css/jquery.dataTables.css",
+              "node_modules/apexcharts/dist/apexcharts.min.js"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",

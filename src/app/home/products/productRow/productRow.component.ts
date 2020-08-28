@@ -40,14 +40,14 @@ export class ProductRowComponent implements OnInit {
   addToWatchList(referenceId: string) {
     this.loader = true;
     this.productsService.addToWatchList$(referenceId).subscribe((g) => {
-      this.product.watchlistExist = true;
+      this.product.isExistInWatchList = true;
       this.loader = false;
     });
   }
   removeFromWatchList(referenceId: string) {
     this.loader = true;
-    this.productsService.addToWatchList$(referenceId).subscribe((g) => {
-      this.product.watchlistExist = false;
+    this.productsService.removeFromWatchList$(referenceId).subscribe((g) => {
+      this.product.isExistInWatchList = false;
       this.loader = false;
     });
   }
