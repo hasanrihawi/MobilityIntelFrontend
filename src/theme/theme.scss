@@ -106,12 +106,12 @@
   background-color: #fff;
 }
 
-perfect-scrollbar > .ps.ps--active-y > .ps__rail-y {
+.bg-dark perfect-scrollbar > .ps.ps--active-y > .ps__rail-y {
   background-color: #101423 !important;
 }
 
-.ps__thumb-x,
-.ps__thumb-y {
+.bg-dark .ps__thumb-x,
+.bg-dark .ps__thumb-y {
   background-color: #364374 !important;
 }
 .bold {

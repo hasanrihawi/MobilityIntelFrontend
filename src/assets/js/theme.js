@@ -14,7 +14,7 @@
       stickyAside: true,
       foldedAside: false,
       hideAside: false,
-      bg: '',
+      bg: 'bg-dark',
       header: 'bg-body',
       aside: 'bg-light',
     },

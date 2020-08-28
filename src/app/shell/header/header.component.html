@@ -53,16 +53,14 @@
         role="button"
         class="nav-link d-flex align-items-center px-2 text-color"
       >
-        <span class="avatar w-24" style="margin: -2px;"><img [src]="userPic()" alt="..." /></span>
+        <span class="avatar w-24" style="margin: -2px; margin-right: 5px;"><img [src]="userPic()" alt="..." /></span
+        ><span>{{ username }}</span>
       </a>
       <div
         ngbDropdownMenu
         aria-labelledby="navbarDropdown2"
         class="dropdown-menu dropdown-menu-right w mt-3 animate fadeIn"
       >
-        <span class="dropdown-item">
-          <span>{{ username }}</span>
-        </span>
         <a ngbDropdownItem class="dropdown-item" href="page.price.html">
           <span class="badge bg-success text-uppercase">Upgrade</span>
           <span>to Pro</span>

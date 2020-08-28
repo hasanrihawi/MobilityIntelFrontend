@@ -15,7 +15,7 @@
         <li class="nav-header hidden-folded">
           <span class="text-muted">Main</span>
         </li>
-        <li>
+        <li [routerLinkActive]="['active']">
           <a [routerLink]="['/home']">
             <span class="nav-icon text-primary"><i class="fas fa-home"></i></span>
             <span class="nav-text">Home</span>
@@ -24,13 +24,13 @@
         <li class="nav-header hidden-folded">
           <span class="text-muted"></span>
         </li>
-        <li>
+        <li [routerLinkActive]="['active']">
           <a [routerLink]="['/products']">
             <span class="nav-icon text-info"><i class="fas fa-search-dollar"></i></span>
             <span class="nav-text">Discover Products Prices</span>
           </a>
         </li>
-        <li>
+        <li [routerLinkActive]="['active']">
           <a [routerLink]="['/completeRegistration']">
             <span class="nav-icon text-info"><i class="fas fa-user-alt"></i></span>
             <span class="nav-text">Profile Information</span>
