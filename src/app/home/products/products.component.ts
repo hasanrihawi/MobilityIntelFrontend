@@ -45,9 +45,9 @@ export class ProductsComponent implements OnInit {
   selectedDependancies: Set<string> = new Set<string>();
   loadingDone: boolean = false;
   searchResults: IProduct[] = [];
-  pageLength: number[] = [1, 2, 3];
+  pageLength: number[] = [20, 50, 100];
   sortByTypes: string[] = orderByCriteriaElements.map((g) => g.name);
-  selectedPageLength: number = 1;
+  selectedPageLength: number = 20;
   selectedSortBy: string;
 
   dtOptions: DataTables.Settings;

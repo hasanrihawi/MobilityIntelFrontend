@@ -9,7 +9,7 @@ import { ProductsComponent } from './products/products.component';
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   Shell.childRoutes([{ path: 'home', component: HomeComponent, data: { title: extract('Home') } }]),
-  Shell.childRoutes([{ path: 'products', component: ProductsComponent, data: { title: extract('Products') } }]),
+  Shell.childRoutes([{ path: 'products', component: ProductsComponent, data: { title: extract('Product List') } }]),
 ];
 
 @NgModule({

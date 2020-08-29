@@ -10,7 +10,7 @@ const proxyConfig = [
   {
     context: '/api',
     pathRewrite: { '^/api': '' },
-    target: 'http://mobilityintelexpapi-env.eba-kntrye5q.us-east-2.elasticbeanstalk.com/api',
+    target: 'https://mobilityintel.mocklab.io/api',
     changeOrigin: true,
     secure: false,
   },

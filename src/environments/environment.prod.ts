@@ -10,7 +10,7 @@ export const environment = {
   production: true,
   hmr: false,
   version: env.npm_package_version,
-  serverUrl: 'http://mobilityintelexpapi-env.eba-kntrye5q.us-east-2.elasticbeanstalk.com/api',
+  serverUrl: 'https://mobilityintel.mocklab.io/api',
   defaultLanguage: 'en-US',
   supportedLanguages: ['en-US', 'fr-FR'],
 };

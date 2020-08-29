@@ -14,6 +14,7 @@ import { CredentialsService } from './credentials.service';
 import { AuthService } from './auth.service';
 import { Observable, iif, of } from 'rxjs';
 import { tap, map, concatMap, switchMap, filter, take } from 'rxjs/operators';
+import { UserService } from '@app/user/userService.service';
 
 const log = new Logger('AuthenticationGuard');
 
@@ -21,7 +22,7 @@ const log = new Logger('AuthenticationGuard');
   providedIn: 'root',
 })
 export class AuthGuard implements CanActivate {
-  constructor(private router: Router, private auth: AuthService) {}
+  constructor(private router: Router, private auth: AuthService, userService: UserService) {}
 
   waitForHandleAuthCallbackToComplete(): Observable<boolean> {
     return this.auth.handleAuthCallbackComplete$.pipe(
