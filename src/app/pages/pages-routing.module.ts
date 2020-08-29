@@ -9,7 +9,7 @@ const routes: Routes = [
   {
     path: 'completeRegistration',
     component: CompleteRegistrationComponent,
-    canActivate: [AuthGuard],
+    //canActivate: [AuthGuard],
     data: { title: extract('Complete Registration') },
   },
 ];

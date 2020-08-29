@@ -50,7 +50,7 @@ export class ProductsService {
   }
   addToWatchList$(editionReferenceId: string): Observable<WatchList> {
     return this.http
-      .post<WatchList>(environment.serverUrl + this.watchListServiceRoute, editionReferenceId, this.httpOptions)
+      .post<WatchList>(environment.serverUrl + this.watchListServiceRoute + '/' + editionReferenceId, this.httpOptions)
       .pipe(
         map((body: any) => body.result[0].editions),
         catchError(() => of('Error, could not load watchlist from api'))

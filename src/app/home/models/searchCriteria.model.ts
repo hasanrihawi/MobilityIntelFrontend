@@ -28,7 +28,7 @@ export const orderByCriteriaElements = [
   {
     name: 'Best Match',
     value: 'None',
-    type: '',
+    type: 'ASC',
   },
   {
     name: 'Decreasing by Price',

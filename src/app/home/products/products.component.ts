@@ -124,9 +124,13 @@ export class ProductsComponent implements OnInit {
       });
       this.initiateDependenciesFilters();
     } else if (type === 'Category' && values.size == 0) {
+      debugger;
       this.searchCriteria.categoryNames = [...values];
       this.dependanciesUi = [];
+
+      this.searchCriteria.attributeCriteria.find((g) => g.attributeKey == type).attributeValues = [];
     } else {
+      debugger;
       var attr = this.searchCriteria.attributeCriteria.find((f) => f.attributeKey == type);
       if (attr) {
         attr.attributeValues = [...values];

@@ -2684,14 +2684,22 @@ Layout
 
 @media (min-width: 992px) {
   .page-container {
-    max-width: 1140px;
+    width: 300px;
     margin: 0 auto;
   }
   .page-sidenav {
     display: block !important;
   }
 }
-
+@media (min-width: 300px) {
+  .page-container {
+    width: 300px;
+    margin: 0 auto;
+  }
+  .page-sidenav {
+    display: block !important;
+  }
+}
 @media (max-width: 991.98px) {
   body.layout-row {
     -ms-flex-direction: column;
