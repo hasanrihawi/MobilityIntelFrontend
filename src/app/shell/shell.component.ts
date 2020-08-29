@@ -1,4 +1,5 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-shell',
@@ -7,6 +8,6 @@ import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 })
 export class ShellComponent implements OnInit {
   constructor() {}
-
+  checkUserStatus(token: Observable<string>) {}
   ngOnInit() {}
 }

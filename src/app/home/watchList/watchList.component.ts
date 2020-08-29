@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { WatchListItem } from '../models/watchList.model';
@@ -11,7 +11,7 @@ import { map, finalize } from 'rxjs/operators';
   templateUrl: './watchList.component.html',
   providers: [NgsRevealConfig],
 })
-export class WatchListComponent implements OnInit {
+export class WatchListComponent implements OnInit, AfterViewInit {
   isLoading = false;
   /* UI variables */
   watchListUIItems: WatchListItem[] = [];
@@ -34,11 +34,12 @@ export class WatchListComponent implements OnInit {
     revealConfig.duration = 5000;
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
   }
-
-  ngOnInit() {
+  ngAfterViewInit(): void {
     this.isLoading = true;
     this.getUserWatchList();
   }
+
+  ngOnInit() {}
 
   /* Watch List */
   getUserWatchList() {

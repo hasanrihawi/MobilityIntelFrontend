@@ -1,19 +1,19 @@
 {
-  "name": "ngX-Rocket",
-  "short_name": "ngX-Rocket",
-  "theme_color": "#488aff",
-  "background_color": "#488aff",
+  "name": "Mobility Intel",
+  "short_name": "MobilityIntel",
+  "theme_color": "#3FAD60",
+  "background_color": "#3FAD60",
   "scope": "/",
   "start_url": "/",
   "display": "standalone",
   "icons": [
     {
-      "src": "assets/ngx-rocket-logo.png",
+      "src": "assets/logo.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "assets/ngx-rocket-logo@192.png",
+      "src": "assets/logo192.png",
       "sizes": "192x192",
       "type": "image/png"
     }
