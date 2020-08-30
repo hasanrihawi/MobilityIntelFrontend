@@ -22,7 +22,7 @@ const log = new Logger('AuthenticationGuard');
   providedIn: 'root',
 })
 export class AuthGuard implements CanActivate {
-  constructor(private router: Router, private auth: AuthService, userService: UserService) {}
+  constructor(private router: Router, private auth: AuthService, private userService: UserService) {}
 
   waitForHandleAuthCallbackToComplete(): Observable<boolean> {
     return this.auth.handleAuthCallbackComplete$.pipe(
@@ -55,7 +55,11 @@ export class AuthGuard implements CanActivate {
       var tokenParameters = this.auth.parseJwt(f);
       // this.cookieService.set("userInfo", JSON.stringify(tokenParameters));
       if (!tokenParameters['https://mobilityintel.com/businessName']) {
-        this.router.navigate(['/completeRegistration']);
+        this.userService.getUser$(false).subscribe((g) => {
+          if (!g.businessName) {
+            this.router.navigate(['/completeRegistration']);
+          }
+        });
       }
     });
   }

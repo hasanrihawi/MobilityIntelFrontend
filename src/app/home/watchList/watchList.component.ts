@@ -109,4 +109,7 @@ export class WatchListComponent implements OnInit, AfterViewInit {
     this.watchListUIItems = this.watchListitems;
     this.watchListCatFilterItems = [];
   }
+  calculateRatio(price: number, ratio: number) {
+    return ((ratio / 100) * price).toFixed(2);
+  }
 }

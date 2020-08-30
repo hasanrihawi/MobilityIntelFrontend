@@ -5,6 +5,7 @@ import { catchError, retry, retryWhen, delay, take } from 'rxjs/operators';
 
 import { environment } from '@env/environment';
 import { Logger } from '../logger.service';
+import { genericRetryStrategy } from './rxjsUtil';
 
 const log = new Logger('ErrorHandlerInterceptor');
 
@@ -14,9 +15,16 @@ const log = new Logger('ErrorHandlerInterceptor');
 @Injectable({
   providedIn: 'root',
 })
-export class ErrorHandlerInterceptor implements HttpInterceptor {
+export default class ErrorHandlerInterceptor implements HttpInterceptor {
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     return next.handle(request).pipe(
+      retryWhen(
+        genericRetryStrategy({
+          maxRetryAttempts: 5,
+          scalingDuration: 2000,
+          excludedStatusCodes: [400, 403, 401],
+        })
+      ),
       // retryWhen((errors) => errors.pipe(delay(1000), take(60))),
       catchError((error) => this.errorHandler(error))
     );

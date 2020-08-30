@@ -6,7 +6,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 import { RouteReusableStrategy } from './route-reusable-strategy';
 import { ApiPrefixInterceptor } from './http/api-prefix.interceptor';
-import { ErrorHandlerInterceptor } from './http/error-handler.interceptor';
+import ErrorHandlerInterceptor from './http/error-handler.interceptor';
 import { InterceptorService } from './http/auth-interceptor.service';
 import { AuthService } from '@app/auth/auth.service';
 import { CookiesStorageService } from './services/cookies-storage.service';

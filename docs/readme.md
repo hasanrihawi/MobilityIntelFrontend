@@ -1,4 +1,4 @@
-# ngX-Rocket
+# MobilityIntel
 
 Welcome to the project documentation!
 

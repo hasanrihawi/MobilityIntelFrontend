@@ -36,7 +36,9 @@ export class ProductRowComponent implements OnInit {
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
   }
   loader = false;
-
+  calculateRatio(price: number, ratio: number) {
+    return ((ratio / 100) * price).toFixed(2);
+  }
   addToWatchList(referenceId: string) {
     this.loader = true;
     this.productsService.addToWatchList$(referenceId).subscribe((g) => {

@@ -6,6 +6,7 @@ import { finalize } from 'rxjs/operators';
 import { environment } from '@env/environment';
 import { Logger, untilDestroyed } from '@core';
 import { CookieService } from 'ngx-cookie-service';
+import { UserService } from '@app/user/userService.service';
 
 const log = new Logger('Login');
 
@@ -14,14 +15,20 @@ const log = new Logger('Login');
   templateUrl: './loggedout.component.html',
 })
 export class LoggedOut implements OnInit, OnDestroy {
-  constructor(private router: Router, private cookieService: CookieService) {}
+  constructor(private router: Router, private cookieService: CookieService, private userService: UserService) {
+    userService.getUser$().subscribe((g) => {
+      console.log(g);
+    });
+  }
   get username(): string | null {
-    var name = this.cookieService.get('name');
-    if (!name) name = ', our dear customer';
+    var name = this.userService?.currentUser?.fullName;
+    if (!name) name = '';
     return name;
   }
   userPic() {
-    return this.cookieService.get('pic');
+    var imgurl = this.cookieService.get('pic');
+    if (!imgurl) return 'assets/logo.png';
+    return imgurl;
   }
   ngOnInit() {}
 

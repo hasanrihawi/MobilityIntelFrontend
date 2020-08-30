@@ -134,7 +134,8 @@
                   [ngClass]="{ 'text-success': item.ratio >= 0, 'text-danger': item.ratio < 0 }"
                   class="item-except text-sm h-1x"
                 >
-                  +4.17 {{ item.ratio }}%
+                  <span *ngIf="item.ratio > 0">+</span>{{ calculateRatio(item.currentAverage, item.ratio) }}
+                  {{ item.ratio }}%
                 </div>
               </td>
               <td>

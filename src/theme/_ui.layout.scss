@@ -104,7 +104,7 @@ Layout
     display: block !important;
   }
 }
-@include media-breakpoint-down(lg) {
+@include media-breakpoint-down(md) {
   .page-container {
     max-width: 400px;
     margin: 0 auto;

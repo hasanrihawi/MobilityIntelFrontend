@@ -7,6 +7,7 @@ import { AuthService } from '@app/auth/auth.service';
 import { DashboardService } from './dashboard.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { WatchListItem } from './models/watchList.model';
+import { UserService } from '@app/user/userService.service';
 interface Alert {
   type: string;
   message: string;
@@ -29,12 +30,16 @@ export class HomeComponent implements OnInit {
     private revealConfig: NgsRevealConfig,
     private dashboardService: DashboardService,
     private spinner: NgxSpinnerService,
-    public auth: AuthService
+    public auth: AuthService,
+    private userService: UserService
   ) {
+    userService.getUser$().subscribe((f) => {
+      this.username = f.fullName;
+    });
     revealConfig.duration = 5000;
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
   }
-
+  username: string;
   ngOnInit() {}
 
   /* Alert Box */

@@ -46,14 +46,14 @@
       $md = 991,
       $sm = 768;
     if ($w > $lg) {
-      $('.aside-lg').modal('hide');
+      // $('.aside-lg').modal('hide');
     }
     if ($w > $md) {
-      $('#aside').modal('hide');
-      $('.aside-md, .aside-sm').modal('hide');
+      // $('#aside').modal('hide');
+      // $('.aside-md, .aside-sm').modal('hide');
     }
     if ($w > $sm) {
-      $('.aside-sm').modal('hide');
+      // $('.aside-sm').modal('hide');
     }
   });
 

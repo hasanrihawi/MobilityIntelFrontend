@@ -4,6 +4,8 @@ import { Router } from '@angular/router';
 import { AuthenticationService, CredentialsService } from '@app/auth';
 import { AuthService } from '@app/auth/auth.service';
 import { CookieService } from 'ngx-cookie-service';
+import { UserService } from '@app/user/userService.service';
+import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'app-header',
@@ -16,23 +18,22 @@ export class HeaderComponent implements OnInit {
   constructor(
     private router: Router,
     private authenticationService: AuthService,
+    private userService: UserService,
     private credentialsService: CredentialsService,
     private cookieService: CookieService
-  ) {}
+  ) {
+    this.userService.getUser$().subscribe((g) => (this.username = g.fullName));
+  }
 
   ngOnInit() {}
 
   toggleMenu() {
     this.menuHidden = !this.menuHidden;
   }
-  setDefaultPic() {}
   logout() {
     this.authenticationService.logout();
   }
-
-  get username(): string | null {
-    return this.cookieService.get('name');
-  }
+  username: string;
 
   userPic() {
     return this.cookieService.get('pic');

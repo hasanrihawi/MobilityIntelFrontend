@@ -45,9 +45,9 @@ export class ProductsComponent implements OnInit {
   selectedDependancies: Set<string> = new Set<string>();
   loadingDone: boolean = false;
   searchResults: IProduct[] = [];
-  pageLength: number[] = [20, 50, 100];
+  pageLength: number[] = [10, 20, 50, 100];
   sortByTypes: string[] = orderByCriteriaElements.map((g) => g.name);
-  selectedPageLength: number = 20;
+  selectedPageLength: number = 10;
   selectedSortBy: string;
 
   dtOptions: DataTables.Settings;
@@ -128,7 +128,7 @@ export class ProductsComponent implements OnInit {
       this.searchCriteria.categoryNames = [...values];
       this.dependanciesUi = [];
 
-      this.searchCriteria.attributeCriteria.find((g) => g.attributeKey == type).attributeValues = [];
+      // this.searchCriteria.attributeCriteria.find((g) => g.attributeKey == type).attributeValues = [];
     } else {
       debugger;
       var attr = this.searchCriteria.attributeCriteria.find((f) => f.attributeKey == type);
