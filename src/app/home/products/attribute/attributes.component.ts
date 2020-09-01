@@ -38,6 +38,7 @@ export class AttributesListComponent implements OnInit, AfterViewInit {
   constructor(revealConfig: NgsRevealConfig, private spinner: NgxSpinnerService) {
     revealConfig.duration = 5000;
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
+    revealConfig.mobile = false;
   }
   selectedItems: Set<string> = new Set<string>();
 

@@ -2,7 +2,7 @@
   "name": "Mobility Intel",
   "short_name": "MobilityIntel",
   "theme_color": "#3FAD60",
-  "background_color": "#3FAD60",
+  "background_color": "#192039",
   "scope": "/",
   "start_url": "/",
   "display": "standalone",

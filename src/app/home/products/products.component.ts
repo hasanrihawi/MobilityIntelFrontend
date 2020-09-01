@@ -49,7 +49,7 @@ export class ProductsComponent implements OnInit {
   sortByTypes: string[] = orderByCriteriaElements.map((g) => g.name);
   selectedPageLength: number = 10;
   selectedSortBy: string;
-
+  toggleFilter = true;
   dtOptions: DataTables.Settings;
   searchCriteria: ISearchCriteria = new ISearchCriteria();
   dependancies: ICatigoryDependencies[] = [];

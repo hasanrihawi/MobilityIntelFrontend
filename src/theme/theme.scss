@@ -263,3 +263,13 @@ table.dataTable tbody tr {
   font-size: 10px;
   color: #448bff;
 }
+
+.forceShowCards .card {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.forceShowCards .card attribute-list > div {
+  visibility: visible !important;
+  opacity: 1 !important;
+}

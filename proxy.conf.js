@@ -10,7 +10,7 @@ const proxyConfig = [
   {
     context: '/api',
     pathRewrite: { '^/api': '' },
-    target: 'https://mobilityintel.mocklab.io/api',
+    target: 'https://superapi.mobilityintel.com/api',
     changeOrigin: true,
     secure: false,
   },

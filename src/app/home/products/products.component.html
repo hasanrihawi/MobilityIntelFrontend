@@ -11,7 +11,16 @@
   <div class="row row-sm sr">
     <div class="col-md-12 col-lg-3">
       <div class="row row-sm">
-        <div class="col-12">
+        <div class="col-12 d-block d-md-none">
+          <button
+            (click)="toggleFilter = !toggleFilter"
+            style="width: 100%;"
+            class="btn btn-raised btn-wave mb-2 w-xs purple"
+          >
+            Filter
+          </button>
+        </div>
+        <div [ngClass]="{ 'd-none d-sm-block ': toggleFilter, forceShowCards: !toggleFilter }" class="col-12">
           <div class="row row-sm">
             <div class="col-12">
               <div class="card ml-3 pt-3 pb-3">
@@ -45,11 +54,7 @@
               </div>
             </div>
             <div class="col-12">
-              <button
-                (click)="search()"
-                style="width: 100%;"
-                class="btn btn-raised btn-wave mb-2 w-xs purple text-white"
-              >
+              <button (click)="search()" style="width: 100%;" class="btn btn-raised btn-wave mb-2 w-xs purple">
                 Search
               </button>
             </div>
@@ -73,7 +78,7 @@
             <div class="col-12">
               <div class="">
                 <div class="row row-sm">
-                  <div class="col-1">
+                  <div class="col-lg-1 col-md-3">
                     <select
                       (change)="changePageLength()"
                       [(ngModel)]="selectedPageLength"
@@ -84,7 +89,7 @@
                       <option *ngFor="let c of pageLength" [ngValue]="c">{{ c }}</option>
                     </select>
                   </div>
-                  <div class="col-3">
+                  <div class="col-lg-3 col-md-3">
                     <select
                       (change)="changeSortBy()"
                       [(ngModel)]="selectedSortBy"
@@ -95,7 +100,7 @@
                       <option *ngFor="let c of sortByTypes" [ngValue]="c">{{ c }}</option>
                     </select>
                   </div>
-                  <div class="col-6">
+                  <div class="col-lg-6 col-md-8">
                     <div class="input-group flex bg-light rounded">
                       <input
                         type="text"
@@ -103,15 +108,13 @@
                         class="form-control form-control-sm no-bg no-border no-shadow search"
                         placeholder="Search"
                       />
+                      <button
+                        (click)="search()"
+                        class="btn btn-raised btn-wave btn-icon btn-rounded teal teal text-white"
+                      >
+                        <i class="fas fa-search small text-fade"></i>
+                      </button>
                     </div>
-                  </div>
-                  <div class="col-1">
-                    <button
-                      (click)="search()"
-                      class="btn btn-raised btn-wave btn-icon btn-rounded mb-2 teal teal text-white"
-                    >
-                      <i class="fas fa-search small text-fade"></i>
-                    </button>
                   </div>
                 </div>
                 <div>

@@ -128,10 +128,14 @@ export class WatchListComponent implements OnInit {
   }
   removeFromWatchlist(refId: string) {
     this.spinner.show('watchList');
-
     this.productsService.removeFromWatchList$(refId).subscribe((g) => {
       this.spinner.hide('watchList');
       this.watchListUIItems = this.watchListUIItems.filter((r) => r.referenceId != refId);
+      this.watchListitems = this.watchListitems.filter((r) => r.referenceId != refId);
+      this.watchListCatFilterItems = this.watchListCatFilterItems.filter((r) => r.referenceId != refId);
+      if (this.watchListUIItems.length == 0) {
+        this.showEmptyValue = true;
+      }
     });
   }
   resetWatchListFilters() {

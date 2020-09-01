@@ -48,7 +48,7 @@
           <div class="checkbox-list-group">
             <div *ngFor="let item of items | async | filterByPipe: filterItem; let i = index" class="mb-2">
               <label class="ui-check ui-check-md">
-                <input type="checkbox" (change)="onSelect($event, item)" />
+                <input type="checkbox" class="appCheckbox" (change)="onSelect($event, item)" />
                 <i class="white"></i>
                 {{ item }}
               </label>
