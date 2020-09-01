@@ -25,16 +25,14 @@
                   role="button"
                   class="nav-link d-flex align-items-center px-2 text-color"
                 >
-                  <span class="avatar w-24" style="margin: -2px;"><img [src]="userPic()" alt="..." /></span>
+                  <span class="avatar w-24" style="margin: -2px; margin-right: 5px;"><img [src]="userPic()" /></span
+                  ><span>{{ username }}</span>
                 </a>
                 <div
                   ngbDropdownMenu
                   aria-labelledby="navbarDropdown2"
                   class="dropdown-menu dropdown-menu-right w mt-3 animate fadeIn"
                 >
-                  <span class="dropdown-item">
-                    <span>{{ username }}</span>
-                  </span>
                   <div class="dropdown-divider"></div>
                   <a ngbDropdownItem class="dropdown-item" href="page.faq.html">Need help?</a>
                   <div class="dropdown-divider"></div>
@@ -77,8 +75,8 @@
         </div>
         <div class="page-content page-container" id="page-content ">
           <div *ngIf="!personalInfo" class="row row-sm">
-            <div class="col-3"></div>
-            <div class="col-6">
+            <div class="col-lg-3 col-sm-1"></div>
+            <div class="col-lg-6 col-sm-12">
               <form [formGroup]="personalRegisterForm" (ngSubmit)="onSubmit()">
                 <div [ngsReveal]="{ reset: false }" class="card">
                   <ngx-spinner [fullScreen]="false" bdColor="rgba(2, 4, 3, 0.21)" type="ball-grid-pulse" size="default">
@@ -103,11 +101,12 @@
                     <div class="form-group">
                       <label>Phone Number</label>
                       <input
-                        type="number"
                         class="form-control"
+                        type="tel"
+                        mask="+00000000000"
                         [ngClass]="{ 'is-invalid': submitted && f.phone.errors }"
                         formControlName="phone"
-                        placeholder="+1 (XXX) XXX XXXX"
+                        placeholder="Your phone number"
                       />
                       <div *ngIf="submitted && f.phone.errors" class="invalid-feedback">
                         <div *ngIf="f.phone.errors.required">Phone Number is required</div>
@@ -122,11 +121,11 @@
                 </div>
               </form>
             </div>
-            <div class="col-3"></div>
+            <div class="col-lg-3 col-sm-1"></div>
           </div>
           <div *ngIf="personalInfo" class="row row-sm">
-            <div class="col-sm-3"></div>
-            <div class="col-sm-6">
+            <div class="col-lg-3 col-sm-1"></div>
+            <div class="col-lg-6 col-sm-12">
               <form [formGroup]="businessRegisterForm" (ngSubmit)="onSubmitBusinessInfo()">
                 <div [ngsReveal]="{ reset: false }" class="card">
                   <div class="card-body">
@@ -172,6 +171,7 @@
                         <label>Established year* </label>
                         <input
                           type="text"
+                          mask="0000"
                           [ngClass]="{ 'is-invalid': submitted && b.year.errors }"
                           formControlName="year"
                           class="form-control"
@@ -301,7 +301,7 @@
                 </div>
               </form>
             </div>
-            <div class="col-sm-3"></div>
+            <div class="col-lg-3 col-sm-1"></div>
           </div>
         </div>
       </div>

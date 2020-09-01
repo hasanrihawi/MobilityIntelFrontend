@@ -23,10 +23,13 @@ Text
 @include text-wariant(dark, $dark);
 @include text-wariant(blue, $blue);
 
-.text-white {
+.bg-dark .text-white {
   color: $full-white !important;
 }
 
+.text-white {
+  color: $full-black !important;
+}
 .text-color {
   color: $text-color;
 }

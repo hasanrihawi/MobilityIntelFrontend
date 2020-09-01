@@ -5403,8 +5403,11 @@ a.text-blue:hover {
   color: #007bff !important;
 }
 
-.text-white {
+.bg-dark .text-white {
   color: white !important;
+}
+.text-white {
+  color: black !important;
 }
 
 .text-color {

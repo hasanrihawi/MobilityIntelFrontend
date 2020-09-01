@@ -9,6 +9,14 @@ import { CompleteRegistrationService } from './complateRegestration/completeRegi
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgxMaskModule, IConfig } from 'ngx-mask';
+
+const maskConfigFunction: () => Partial<IConfig> = () => {
+  return {
+    validation: false,
+  };
+};
+
 @NgModule({
   imports: [
     CommonModule,
@@ -19,6 +27,7 @@ import { NgbDropdownModule } from '@ng-bootstrap/ng-bootstrap';
     NgxSpinnerModule,
     BrowserAnimationsModule,
     NgbDropdownModule,
+    NgxMaskModule.forRoot(maskConfigFunction),
   ],
   declarations: [CompleteRegistrationComponent],
   providers: [NgsRevealConfig, CompleteRegistrationService],

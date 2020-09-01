@@ -19,6 +19,7 @@ import { CookieService } from 'ngx-cookie-service';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { UserService } from './user/userService.service';
+
 @NgModule({
   imports: [
     BrowserModule,
@@ -36,6 +37,7 @@ import { UserService } from './user/userService.service';
     NgxSpinnerModule,
     NgsRevealModule,
     AuthModule,
+
     AppRoutingModule, // must be imported as the last module as it contains the fallback route
   ],
   declarations: [AppComponent],

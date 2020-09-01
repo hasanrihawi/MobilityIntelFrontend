@@ -124,13 +124,11 @@ export class ProductsComponent implements OnInit {
       });
       this.initiateDependenciesFilters();
     } else if (type === 'Category' && values.size == 0) {
-      debugger;
       this.searchCriteria.categoryNames = [...values];
       this.dependanciesUi = [];
 
       // this.searchCriteria.attributeCriteria.find((g) => g.attributeKey == type).attributeValues = [];
     } else {
-      debugger;
       var attr = this.searchCriteria.attributeCriteria.find((f) => f.attributeKey == type);
       if (attr) {
         attr.attributeValues = [...values];
@@ -166,7 +164,7 @@ export class ProductsComponent implements OnInit {
     this.dtOptions = {
       ordering: false,
       responsive: true,
-      pagingType: 'full_numbers',
+
       pageLength: that.selectedPageLength,
       search: false,
       searching: false,

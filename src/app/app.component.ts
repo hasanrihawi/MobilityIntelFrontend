@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewEncapsulation, Renderer2 } from '@angular/core';
 import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
@@ -9,6 +9,7 @@ import { environment } from '@env/environment';
 import { Logger, untilDestroyed } from '@core';
 import { I18nService } from '@app/i18n';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
+import { CookieService } from 'ngx-cookie-service';
 const log = new Logger('App');
 
 @Component({
@@ -24,7 +25,9 @@ export class AppComponent implements OnInit, OnDestroy {
     private activatedRoute: ActivatedRoute,
     private titleService: Title,
     private translateService: TranslateService,
-    private i18nService: I18nService
+    private i18nService: I18nService,
+    private renderer: Renderer2,
+    private cookieService: CookieService
   ) {}
 
   ngOnInit() {
@@ -32,6 +35,8 @@ export class AppComponent implements OnInit, OnDestroy {
     if (environment.production) {
       Logger.enableProductionMode();
     }
+    if (!this.cookieService.get('themeColor')) this.renderer.addClass(document.body, 'bg-dark');
+    else this.renderer.removeClass(document.body, 'bg-dark');
 
     log.debug('init');
 

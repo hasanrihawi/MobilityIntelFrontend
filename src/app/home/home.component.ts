@@ -8,6 +8,7 @@ import { DashboardService } from './dashboard.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { WatchListItem } from './models/watchList.model';
 import { UserService } from '@app/user/userService.service';
+import { CookieService } from 'ngx-cookie-service';
 interface Alert {
   type: string;
   message: string;
@@ -21,7 +22,10 @@ interface Alert {
 export class HomeComponent implements OnInit {
   isLoading = false;
   /* UI variables */
-
+  isWatchListExtend = false;
+  watchListExtend(state: boolean) {
+    this.isWatchListExtend = state;
+  }
   staticAlertClosed = false;
 
   /* process variables */
@@ -31,7 +35,8 @@ export class HomeComponent implements OnInit {
     private dashboardService: DashboardService,
     private spinner: NgxSpinnerService,
     public auth: AuthService,
-    private userService: UserService
+    private userService: UserService,
+    private cookieService: CookieService
   ) {
     userService.getUser$().subscribe((f) => {
       this.username = f.fullName;
@@ -40,10 +45,18 @@ export class HomeComponent implements OnInit {
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
   }
   username: string;
-  ngOnInit() {}
+  ngOnInit() {
+    var staticAlertClosed = this.cookieService.get('staticAlert');
+    if (staticAlertClosed == 'true') {
+      this.staticAlertClosed = true;
+    } else {
+      this.staticAlertClosed = false;
+    }
+  }
 
   /* Alert Box */
   close() {
     this.staticAlertClosed = true;
+    this.cookieService.set('staticAlert', 'true');
   }
 }

@@ -202,7 +202,7 @@
       header = $('#header'),
       aside = $('#aside');
     // bg
-    body.removeClass(body.attr('data-class')).addClass(theme.setting.bg).attr('data-class', theme.setting.bg);
+    // body.removeClass(body.attr('data-class')).addClass(theme.setting.bg).attr('data-class', theme.setting.bg);
     // header
     header
       .removeClass(header.attr('data-class'))

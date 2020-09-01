@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Renderer2 } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { AuthenticationService, CredentialsService } from '@app/auth';
@@ -20,12 +20,30 @@ export class HeaderComponent implements OnInit {
     private authenticationService: AuthService,
     private userService: UserService,
     private credentialsService: CredentialsService,
-    private cookieService: CookieService
+    private cookieService: CookieService,
+    private renderer: Renderer2
   ) {
     this.userService.getUser$().subscribe((g) => (this.username = g.fullName));
   }
+  isDarkTheme = true;
+  ngOnInit() {
+    var themecolor = this.cookieService.get('themeColor');
+    if (themecolor === 'light') {
+      this.isDarkTheme = false;
+    } else this.isDarkTheme = true;
+  }
+  toggleTheme() {
+    var themecolor = this.cookieService.get('themeColor');
+    if (themecolor) {
+      this.renderer.addClass(document.body, 'bg-dark');
+      this.cookieService.delete('themeColor');
+    } else {
+      this.cookieService.set('themeColor', 'light');
+      this.renderer.removeClass(document.body, 'bg-dark');
+    }
 
-  ngOnInit() {}
+    this.isDarkTheme = !this.isDarkTheme;
+  }
 
   toggleMenu() {
     this.menuHidden = !this.menuHidden;

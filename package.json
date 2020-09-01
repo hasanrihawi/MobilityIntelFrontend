@@ -43,6 +43,7 @@
     "jquery": "^3.5.1",
     "ng-apexcharts": "^1.5.1",
     "ngx-cookie-service": "^10.0.1",
+    "ngx-mask": "^10.0.1",
     "ngx-perfect-scrollbar": "^10.0.1",
     "ngx-scrollreveal": "^3.0.0",
     "ngx-slick-carousel": "^0.5.1",

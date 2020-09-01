@@ -117,7 +117,7 @@
 .bold {
   font-weight: bold;
 }
-.small-green-font {
+.bg-dark .small-green-font {
   color: #79de4a;
   font-size: 10px;
 }
@@ -125,7 +125,7 @@
   font-size: 12px;
 }
 .font12 {
-  font-size: 12px;
+  font-size: 12px !important;
 }
 
 .big-font {
@@ -195,4 +195,71 @@ table.dataTable tbody tr {
 .centeredLoading {
   position: relative;
   left: 25px;
+}
+
+.bg-dark {
+  background-color: #192039 !important;
+}
+
+.extendedWatchlist {
+  max-height: 700px;
+}
+
+.collapesedWatchlist {
+  max-height: 340px;
+}
+
+.bg-dark .brand_color {
+  color: #14bae4;
+}
+
+.brand_color {
+  color: #f54394;
+}
+.bg-dark .category_color {
+  color: #f4c414;
+}
+.category_color {
+  color: #192039;
+}
+
+.belowButton {
+  position: fixed;
+  bottom: 0px;
+  width: 100%;
+}
+.belowButton {
+  background-color: #9c27b0;
+}
+.bg-dark .belowButton {
+  background-color: #283561;
+}
+
+.bg-dark .link_color {
+  color: #9390ff;
+}
+
+.link_color {
+  color: #fff;
+}
+
+.bg-light {
+  background-color: #fff !important;
+}
+.ui-check > i {
+  left: 1px;
+}
+
+.bg-dark .disabledLink {
+  color: #d2d2d2;
+  font-size: 10px;
+}
+
+.disabledLink {
+  color: #283561;
+  font-size: 10px;
+}
+.small-green-font {
+  font-size: 10px;
+  color: #448bff;
 }
