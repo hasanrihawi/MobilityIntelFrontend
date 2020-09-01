@@ -27,7 +27,7 @@ export class LoggedOut implements OnInit, OnDestroy {
   }
   userPic() {
     var imgurl = this.cookieService.get('pic');
-    if (!imgurl) return 'assets/logo.png';
+    if (!imgurl) return 'assets/logo4dark.png';
     return imgurl;
   }
   ngOnInit() {}
