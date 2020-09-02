@@ -106,6 +106,13 @@ export class ProductsComponent implements OnInit {
     this.searchCriteria.orderByCriteria.sortType = sortbyElement.type;
     this.search();
   }
+  unSelectedItems(type: string, values: Set<string>) {
+    var selectedAttrVal = this.searchCriteria?.attributeCriteria?.find((d) => d.attributeKey == type)?.attributeValues;
+    if (selectedAttrVal)
+      this.searchCriteria.attributeCriteria.find(
+        (d) => d.attributeKey == type
+      ).attributeValues = selectedAttrVal.filter((h) => !values.has(h));
+  }
   selectedItems(type: string, values: Set<string>) {
     if (type === 'Brands') {
       this.searchCriteria.brandNames = [...values];

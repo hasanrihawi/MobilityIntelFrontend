@@ -2,7 +2,7 @@
   <!-- sidenav top -->
   <div class="navbar">
     <!-- brand -->
-    <a href="index.html" class="navbar-brand">
+    <a [routerLink]="['/home']" class="navbar-brand">
       <!-- <img src="../assets/img/logo.png" alt="..."> -->
       <span class="hidden-folded d-inline l-s-n-1x">MobilityIntel</span>
     </a>
@@ -31,7 +31,7 @@
           </a>
         </li>
         <li [routerLinkActive]="['active']">
-          <a [routerLink]="['/completeRegistration']">
+          <a>
             <span class="nav-icon text-info"><i class="fas fa-user-alt"></i></span>
             <span class="nav-text">Profile Information</span>
           </a>

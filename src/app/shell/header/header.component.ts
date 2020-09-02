@@ -50,6 +50,7 @@ export class HeaderComponent implements OnInit {
   }
   logout() {
     this.authenticationService.logout();
+    this.cookieService.deleteAll();
   }
   username: string;
 

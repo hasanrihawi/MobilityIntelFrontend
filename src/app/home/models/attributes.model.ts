@@ -23,3 +23,8 @@ export class IDependencyItem {
   name: string;
   items: Observable<string[]>;
 }
+
+export class IFilterSelected {
+  term: string;
+  selectedItems: Set<string>;
+}

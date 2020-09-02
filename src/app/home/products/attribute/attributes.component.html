@@ -46,7 +46,10 @@
       <div class="col-11">
         <perfect-scrollbar style="max-height: 200px;">
           <div class="checkbox-list-group">
-            <div *ngFor="let item of items | async | filterByPipe: filterItem; let i = index" class="mb-2">
+            <div
+              *ngFor="let item of items | async | filterByPipe: filterItem:selectedItems; let i = index"
+              class="mb-2"
+            >
               <label class="ui-check ui-check-md">
                 <input type="checkbox" class="appCheckbox" (change)="onSelect($event, item)" />
                 <i class="white"></i>

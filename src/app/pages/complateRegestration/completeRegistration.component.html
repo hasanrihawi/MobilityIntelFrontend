@@ -9,7 +9,7 @@
               <div class="input-group-prepend"></div>
               <div class="navbar">
                 <!-- brand -->
-                <a href="index.html" class="navbar-brand">
+                <a class="navbar-brand">
                   <!-- <img src="../assets/img/logo.png" alt="..."> -->
                   <span class="hidden-folded d-inline l-s-n-1x">MobilityIntel</span>
                 </a>
@@ -33,8 +33,7 @@
                   aria-labelledby="navbarDropdown2"
                   class="dropdown-menu dropdown-menu-right w mt-3 animate fadeIn"
                 >
-                  <div class="dropdown-divider"></div>
-                  <a ngbDropdownItem class="dropdown-item" href="page.faq.html">Need help?</a>
+                  <a ngbDropdownItem class="dropdown-item">Need help?</a>
                   <div class="dropdown-divider"></div>
                   <a ngbDropdownItem class="dropdown-item" (click)="logout()">Sign out</a>
                 </div>
@@ -103,7 +102,7 @@
                       <input
                         class="form-control"
                         type="tel"
-                        mask="+00000000000"
+                        mask="+00000000000000000"
                         [ngClass]="{ 'is-invalid': submitted && f.phone.errors }"
                         formControlName="phone"
                         placeholder="Your phone number"

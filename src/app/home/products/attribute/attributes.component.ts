@@ -8,6 +8,7 @@ import {
   AfterViewInit,
   Output,
   EventEmitter,
+  OnDestroy,
 } from '@angular/core';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
 import { IAttribute } from '@app/home/models/attributes.model';
@@ -22,7 +23,7 @@ import { NgModel } from '@angular/forms';
   providers: [NgsRevealConfig],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AttributesListComponent implements OnInit, AfterViewInit {
+export class AttributesListComponent implements OnInit, AfterViewInit, OnDestroy {
   // @ViewChild (NgModel) filterInput : NgModel;
   @Input() title: string;
 
@@ -33,12 +34,16 @@ export class AttributesListComponent implements OnInit, AfterViewInit {
     this._items = value;
   }
   @Output() selectedItemsEvent = new EventEmitter<Set<string>>();
+  @Output() onDestroy = new EventEmitter<Set<string>>();
 
   filterItem: string;
   constructor(revealConfig: NgsRevealConfig, private spinner: NgxSpinnerService) {
     revealConfig.duration = 5000;
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
     revealConfig.mobile = false;
+  }
+  ngOnDestroy(): void {
+    this.onDestroy.emit(this.selectedItems);
   }
   selectedItems: Set<string> = new Set<string>();
 
