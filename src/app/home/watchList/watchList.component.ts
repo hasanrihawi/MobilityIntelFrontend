@@ -53,6 +53,9 @@ export class WatchListComponent implements OnInit {
       this.uiExtend = false;
       this.isExtend.emit(false);
     }
+    this.dashboardService.removeFromWatchChartEvent.subscribe((h) => {
+      this.watchListUIItems.find((j) => j.referenceId == h).isExistInWatchChart = false;
+    });
   }
   /* Watch List */
   getUserWatchList() {
@@ -76,16 +79,38 @@ export class WatchListComponent implements OnInit {
         this.watchListUIItems = this.watchListitems = result;
       });
   }
+
+  addToWatchListChart(edition: WatchListItem) {
+    this.spinner.show('watchList');
+    if (edition.isExistInWatchChart) {
+      this.dashboardService.removeFromWatchChartEvent.next(edition.referenceId);
+      this.spinner.hide('watchList');
+      return;
+    }
+    this.dashboardService.postWatchListChart(edition.referenceId).subscribe(
+      (g) => {
+        this.spinner.hide('watchList');
+        edition.isExistInWatchChart = true;
+        this.dashboardService.addToWatchChart.next(edition);
+      },
+      (error) => {
+        this.spinner.hide('watchList');
+      }
+    );
+  }
+
   extendWatchList() {
     this.isExtend.emit(true);
     this.uiExtend = true;
     this.cookieService.set('watchListExtended', 'true');
   }
+
   reduceWatchList() {
     this.isExtend.emit(false);
     this.uiExtend = false;
     this.cookieService.set('watchListExtended', 'false');
   }
+
   watchlistCatFilter(event: any, itemvalue: string) {
     var that = this;
     this.searchTermWatchList = '';

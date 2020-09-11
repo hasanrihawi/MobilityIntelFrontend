@@ -15,6 +15,8 @@ export const environment = {
   hmr: true,
   version: env.npm_package_version + '-dev',
   serverUrl: 'https://superapi.mobilityintel.com/api',
+  // serverUrl: 'https://localhost:3001/api',
+
   defaultLanguage: 'en-US',
   supportedLanguages: ['en-US', 'fr-FR'],
 };

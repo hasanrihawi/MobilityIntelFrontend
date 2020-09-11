@@ -15,4 +15,5 @@ export class WatchListItem {
   brandName: string;
   categoryName: string;
   attributes: string[];
+  isExistInWatchChart: boolean;
 }

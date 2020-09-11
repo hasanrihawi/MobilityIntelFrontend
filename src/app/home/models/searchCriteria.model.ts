@@ -24,6 +24,7 @@ export class IOrderByCriteria {
   keyword: string;
   sortType: string;
 }
+
 export const orderByCriteriaElements = [
   {
     name: 'Best Match',

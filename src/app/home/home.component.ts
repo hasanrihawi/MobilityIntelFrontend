@@ -53,7 +53,6 @@ export class HomeComponent implements OnInit {
       this.staticAlertClosed = false;
     }
   }
-
   /* Alert Box */
   close() {
     this.staticAlertClosed = true;

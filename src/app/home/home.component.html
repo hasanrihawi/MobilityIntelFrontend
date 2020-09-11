@@ -1,5 +1,5 @@
 <app-loader></app-loader>
-<div class="page-hero page-container" id="page-hero">
+<div class="page-hero" id="page-hero">
   <div class="padding d-flex" style="padding-top: 0px;">
     <div class="page-title">
       <h2 class="text-md text-highlight">Dashboard</h2>
@@ -40,12 +40,23 @@
   </div>
 
   <div class="row row-sm sr">
-    <div [ngClass]="{ 'col-lg-6': !isWatchListExtend, 'col-lg-12': isWatchListExtend }" class="col-md-12">
+    <div [ngClass]="{ 'col-lg-5': !isWatchListExtend, 'col-lg-12': isWatchListExtend }" class="col-md-12">
       <div class="row row-sm">
         <div class="col-md-12">
           <div class="row row-sm">
             <div class="col-12">
               <watch-list (isExtend)="watchListExtend($event)"></watch-list>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div [ngClass]="{ 'col-lg-7': !isWatchListExtend, 'col-lg-12': isWatchListExtend }" class="col-md-12">
+      <div class="row row-sm">
+        <div class="col-md-12">
+          <div class="row row-sm">
+            <div class="col-12">
+              <comparison-chart></comparison-chart>
             </div>
           </div>
         </div>
