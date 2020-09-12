@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { IRatioLiveItem } from '../models/ratioLiveItems.model';
+
 import { ApexAxisChartSeries, ApexChart, ApexDataLabels, ApexYAxis, ApexXAxis, ApexPlotOptions } from 'ng-apexcharts';
 import { NgbDateStruct, NgbCalendar } from '@ng-bootstrap/ng-bootstrap';
 import { DashboardService } from '../dashboard.service';
+import { IRatioLiveItem } from '@app/home/models/ratioLiveItems.model';
 export type ChartOptions = {
   series: ApexAxisChartSeries;
   chart: ApexChart;

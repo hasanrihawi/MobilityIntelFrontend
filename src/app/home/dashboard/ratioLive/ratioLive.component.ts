@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { IRatioLiveItem } from '../models/ratioLiveItems.model';
+import { IRatioLiveItem } from '@app/home/models/ratioLiveItems.model';
 
 @Component({
   selector: 'ratioLive-main',

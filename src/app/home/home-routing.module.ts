@@ -2,9 +2,9 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
 import { extract } from '@app/i18n';
-import { HomeComponent } from './home.component';
 import { Shell } from '@app/shell/shell.service';
 import { ProductsComponent } from './products/products.component';
+import { HomeComponent } from './dashboard/home.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },

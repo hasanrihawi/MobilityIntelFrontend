@@ -19,15 +19,14 @@ import {
   ApexAnnotations,
 } from 'ng-apexcharts';
 import { DashboardService } from '../dashboard.service';
+
+import { element } from 'protractor';
 import {
-  IEditionHourlyForReturn,
-  HourlyTimeFrameEnum,
-  IEditionHourlyItem,
   chartHistoryDurationElements,
   IWatchListChart,
   chartColors,
-} from '../models/historyHourly.model';
-import { element } from 'protractor';
+  IEditionHourlyForReturn,
+} from '@app/home/models/historyHourly.model';
 
 export type ChartOptions = {
   series: ApexAxisChartSeries;

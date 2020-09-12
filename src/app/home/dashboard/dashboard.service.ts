@@ -18,9 +18,9 @@ import {
   finalize,
 } from 'rxjs/operators';
 import { environment } from '@env/environment';
-import { WatchListItem } from './models/watchList.model';
-import { IEditionHourlyForReturn, IWatchListChart, IWatchListChartResponse } from './models/historyHourly.model';
-import { IRatioLiveItem } from './models/ratioLiveItems.model';
+import { WatchListItem } from '../models/watchList.model';
+import { IEditionHourlyForReturn, IWatchListChart, IWatchListChartResponse } from '../models/historyHourly.model';
+import { IRatioLiveItem } from '../models/ratioLiveItems.model';
 
 @Injectable({
   providedIn: 'root',

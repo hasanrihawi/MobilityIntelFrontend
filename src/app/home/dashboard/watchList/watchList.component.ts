@@ -1,12 +1,12 @@
 import { Component, OnInit, AfterViewInit, Output, EventEmitter } from '@angular/core';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { WatchListItem } from '../models/watchList.model';
 import { DashboardService } from '../dashboard.service';
 import { AuthService } from '@app/auth/auth.service';
 import { map, finalize } from 'rxjs/operators';
-import { ProductsService } from '../products/products.service';
 import { CookieService } from 'ngx-cookie-service';
+import { WatchListItem } from '@app/home/models/watchList.model';
+import { ProductsService } from '@app/home/products/products.service';
 
 @Component({
   selector: 'watch-list',

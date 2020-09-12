@@ -1,12 +1,10 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { finalize, tap, map } from 'rxjs/operators';
 
-import { QuoteService } from './quote.service';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
 import { AuthService } from '@app/auth/auth.service';
 import { DashboardService } from './dashboard.service';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { WatchListItem } from './models/watchList.model';
 import { UserService } from '@app/user/userService.service';
 import { CookieService } from 'ngx-cookie-service';
 interface Alert {

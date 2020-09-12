@@ -5,11 +5,8 @@ import { TranslateModule } from '@ngx-translate/core';
 import { CoreModule } from '@core';
 import { SharedModule } from '@shared';
 import { HomeRoutingModule } from './home-routing.module';
-import { HomeComponent } from './home.component';
-import { QuoteService } from './quote.service';
 import { NgsRevealModule } from 'ngx-scrollreveal';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { DashboardService } from './dashboard.service';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { FormsModule } from '@angular/forms';
 import { SlickCarouselModule } from 'ngx-slick-carousel';
@@ -24,10 +21,12 @@ import { DataTablesModule } from 'angular-datatables';
 import { ProductRowComponent } from './products/productRow/productRow.component';
 import { FilterByPipe } from './products/attribute/filter.pipe';
 import { NgApexchartsModule } from 'ng-apexcharts';
-import { WatchListComponent } from './watchList/watchList.component';
-import { ComparisonChartComponent } from './comparisonChart/comparisonChart.component';
-import { RatioLiveComponent } from './ratioLive/ratioLive.component';
-import { RatioHistoryComponent } from './ratioHistory/ratioHistory.component';
+import { HomeComponent } from './dashboard/home.component';
+import { RatioHistoryComponent } from './dashboard/ratioHistory/ratioHistory.component';
+import { DashboardService } from './dashboard/dashboard.service';
+import { WatchListComponent } from './dashboard/watchList/watchList.component';
+import { ComparisonChartComponent } from './dashboard/comparisonChart/comparisonChart.component';
+import { RatioLiveComponent } from './dashboard/ratioLive/ratioLive.component';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
