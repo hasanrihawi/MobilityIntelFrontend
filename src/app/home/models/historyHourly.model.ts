@@ -30,29 +30,29 @@ export class IWatchListChartItemsResponse {
 
 export const chartHistoryDurationElements = [
   {
-    name: 'All',
-    value: 'Max',
-  },
-  {
-    name: '1 Day',
+    name: '1d',
     value: 'Day',
   },
   {
-    name: '5 Days',
+    name: '5d',
     value: 'FiveDays',
     type: 'ASC',
   },
   {
-    name: '1 Month',
+    name: '1m',
     value: 'OneMonth',
   },
   {
-    name: '6 Month',
+    name: '6m',
     value: 'SixMonths',
   },
   {
-    name: '1 Year',
+    name: '1y',
     value: 'OneYear',
+  },
+  {
+    name: 'Max',
+    value: 'Max',
   },
 ];
 export const chartColors = ['#ffc107', '#2196F3', '#4CAF50', '#f54394', '#14bae4'];

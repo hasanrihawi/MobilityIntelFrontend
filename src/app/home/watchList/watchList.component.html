@@ -1,4 +1,4 @@
-<div style="min-height: 200px;" [ngsReveal]="{ reset: false }" class="card pb-3">
+<div style="min-height: 550px; overflow: hidden; max-height: 600px;" [ngsReveal]="{ reset: false }" class="card pb-3">
   <ngx-spinner
     [name]="'watchList'"
     [fullScreen]="false"
@@ -158,20 +158,10 @@
                   </strong>
                 </span>
               </td>
-              <td>
-                <div
-                  class="btn-group sideDropdown"
-                  ngbDropdown
-                  container="body"
-                  role="group"
-                  aria-label="Button group with nested dropdown"
-                >
-                  <a ngbDropdownToggle><i class="fas small fa-ellipsis-v"></i></a>
-                  <div class="dropdown-menu" ngbDropdownMenu>
-                    <button (click)="addToWatchListChart(item)" ngbDropdownItem>See in chart</button>
-                    <button (click)="removeFromWatchlist(item.referenceId)" ngbDropdownItem>Remove from List</button>
-                  </div>
-                </div>
+              <td *ngIf="showUpdateWatchList">
+                <strong style="font-weight: bolder; font-size: larger;">
+                  <a (click)="removeFromWatchlist(item.referenceId)"> <i class="fas fa-trash-alt"></i></a>
+                </strong>
               </td>
             </tr>
           </tbody>

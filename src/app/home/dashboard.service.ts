@@ -20,6 +20,7 @@ import {
 import { environment } from '@env/environment';
 import { WatchListItem } from './models/watchList.model';
 import { IEditionHourlyForReturn, IWatchListChart, IWatchListChartResponse } from './models/historyHourly.model';
+import { IRatioLiveItem } from './models/ratioLiveItems.model';
 
 @Injectable({
   providedIn: 'root',
@@ -32,6 +33,7 @@ export class DashboardService {
   watchListServiceRoute = '/WatchList';
   editionsHourlyServiceRoute = '/EditionsHourly';
   editionsDailyServiceRoute = '/EditionsDaily';
+  brandsDailyServiceRoute = '/BrandsDaily';
   editionsWatchServiceRoute = '/WatchCharts';
   httpOptions = {
     headers: new HttpHeaders({
@@ -93,5 +95,14 @@ export class DashboardService {
         map((body: any) => body),
         catchError(() => of('Error, could not search from api'))
       );
+  }
+
+  getRatioHistory(date: string) {
+    var selectDate = '';
+    if (date) selectDate = '?dayDateTime=' + date;
+    return this.http.get<IRatioLiveItem[]>(environment.serverUrl + this.brandsDailyServiceRoute + selectDate).pipe(
+      map((body) => body),
+      shareReplay(1)
+    );
   }
 }

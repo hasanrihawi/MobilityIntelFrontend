@@ -1,0 +1,150 @@
+import { Component, OnInit } from '@angular/core';
+import { NgsRevealConfig } from 'ngx-scrollreveal';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { IRatioLiveItem } from '../models/ratioLiveItems.model';
+import { ApexAxisChartSeries, ApexChart, ApexDataLabels, ApexYAxis, ApexXAxis, ApexPlotOptions } from 'ng-apexcharts';
+import { NgbDateStruct, NgbCalendar } from '@ng-bootstrap/ng-bootstrap';
+import { DashboardService } from '../dashboard.service';
+export type ChartOptions = {
+  series: ApexAxisChartSeries;
+  chart: ApexChart;
+  dataLabels: ApexDataLabels;
+  plotOptions: ApexPlotOptions;
+  yaxis: ApexYAxis;
+  xaxis: ApexXAxis;
+};
+@Component({
+  selector: 'ratioHistory-main',
+  templateUrl: './ratioHistory.component.html',
+  providers: [NgsRevealConfig],
+})
+export class RatioHistoryComponent implements OnInit {
+  public chartOptions: Partial<ChartOptions>;
+
+  ratioLiveItems: IRatioLiveItem[] = [
+    {
+      brandName: 'Apple',
+      brandReferenceId: '333',
+      ratio: 4.2,
+    },
+    {
+      brandName: 'Samsung',
+      brandReferenceId: '333',
+      ratio: -2.4,
+    },
+    {
+      brandName: 'Lenovo',
+      brandReferenceId: '333',
+      ratio: 2.4,
+    },
+    {
+      brandName: 'Hp',
+      brandReferenceId: '333',
+      ratio: 4.4,
+    },
+    {
+      brandName: 'Sony',
+      brandReferenceId: '333',
+      ratio: 1.2,
+    },
+    {
+      brandName: 'HTC',
+      brandReferenceId: '333',
+      ratio: -0.3,
+    },
+    {
+      brandName: 'HTC',
+      brandReferenceId: '333',
+      ratio: 0.3,
+    },
+    {
+      brandName: 'HTC',
+      brandReferenceId: '333',
+      ratio: 0.3,
+    },
+    {
+      brandName: 'HTC',
+      brandReferenceId: '333',
+      ratio: -0.3,
+    },
+  ];
+  constructor(
+    revealConfig: NgsRevealConfig,
+    private spinner: NgxSpinnerService,
+    private calendar: NgbCalendar,
+    private dashboardService: DashboardService
+  ) {
+    revealConfig.duration = 5000;
+    revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
+  }
+  loaded: boolean = true;
+  model: NgbDateStruct;
+  ngOnInit() {
+    this.model = this.calendar.getToday();
+    this.spinner.show('ratioHistory');
+    this.chartOptions = {
+      series: [
+        {
+          name: 'Market Ratio',
+          data: [1.45, 5.42, 5.9, -0.42, -2.6, 3.1, -1.2, -0.16, -1.1],
+        },
+      ],
+      chart: {
+        type: 'bar',
+        height: 350,
+        toolbar: {
+          tools: {
+            download: false,
+          },
+        },
+      },
+      plotOptions: {
+        bar: {
+          colors: {
+            ranges: [
+              {
+                from: -100,
+                to: -0.01,
+                color: '#AF4C4C',
+              },
+              {
+                from: 0,
+                to: 100,
+                color: '#4CAF50',
+              },
+            ],
+          },
+          columnWidth: '80%',
+        },
+      },
+      dataLabels: {
+        enabled: false,
+      },
+      yaxis: {
+        title: {
+          text: 'Brands Ratio',
+        },
+        labels: {
+          formatter: function (y) {
+            return y + '%';
+          },
+        },
+      },
+      xaxis: {
+        type: 'category',
+        categories: ['Apply', 'Samsung', 'HTC', 'Lenovo', 'Sony', 'HP', 'Philips', 'Xiaumi', 'Thinkpad'],
+        labels: {
+          rotate: -90,
+        },
+      },
+    };
+    this.spinner.hide('ratioHistory');
+  }
+
+  brandRatioData: IRatioLiveItem[] = [];
+  getRatio(date: string) {
+    this.dashboardService.getRatioHistory(date).subscribe((r) => {
+      this.brandRatioData = r;
+    });
+  }
+}

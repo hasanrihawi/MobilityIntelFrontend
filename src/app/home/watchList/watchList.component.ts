@@ -81,21 +81,18 @@ export class WatchListComponent implements OnInit {
   }
 
   addToWatchListChart(edition: WatchListItem) {
-    this.spinner.show('watchList');
     if (edition.isExistInWatchChart) {
       this.dashboardService.removeFromWatchChartEvent.next(edition.referenceId);
-      this.spinner.hide('watchList');
+      console.log('send remove listener', edition.referenceId);
+
       return;
     }
     this.dashboardService.postWatchListChart(edition.referenceId).subscribe(
       (g) => {
-        this.spinner.hide('watchList');
         edition.isExistInWatchChart = true;
         this.dashboardService.addToWatchChart.next(edition);
       },
-      (error) => {
-        this.spinner.hide('watchList');
-      }
+      (error) => {}
     );
   }
 
@@ -155,6 +152,7 @@ export class WatchListComponent implements OnInit {
     this.spinner.show('watchList');
     this.productsService.removeFromWatchList$(refId).subscribe((g) => {
       this.spinner.hide('watchList');
+      this.dashboardService.removeFromWatchChartEvent.next(refId);
       this.watchListUIItems = this.watchListUIItems.filter((r) => r.referenceId != refId);
       this.watchListitems = this.watchListitems.filter((r) => r.referenceId != refId);
       this.watchListCatFilterItems = this.watchListCatFilterItems.filter((r) => r.referenceId != refId);

@@ -1,5 +1,10 @@
-<div style="min-height: 200px; overflow: hidden;" [ngsReveal]="{ reset: false }" class="card pb-3">
-  <div *ngIf="!UiReady" class="modal2 link_color belowButton">Start to add products here!!</div>
+<div style="min-height: 550px; overflow: hidden; max-height: 600px;" [ngsReveal]="{ reset: false }" class="card pb-3">
+  <div *ngIf="!UiReady" class="modal2 link_color belowButton">
+    <div style="color: white;">
+      <span style="font-size: 30px;"><i class="fas fa-chart-line"></i></span><br />There are no products selected to
+      process
+    </div>
+  </div>
   <ngx-spinner [name]="'loading'" bdColor="rgba(2, 4, 3, 0.21)" type="ball-grid-pulse" size="default">
     <p style="margin-top: 45px; color: white;">Loading...</p>
   </ngx-spinner>
@@ -48,7 +53,22 @@
           </div>
         </div>
       </div>
-      <div class="row row-sm">
+      <div *ngIf="UiReady" class="row row-sm">
+        <div class="col-12">
+          <div ngbRadioGroup name="radioBasic" (change)="selectDuration()" [(ngModel)]="selectedDuration">
+            <div class="col-3 btn-group btn-group-toggle">
+              <label
+                *ngFor="let item of duration; let i = index"
+                ngbButtonLabel
+                class="btn w-sm mb-1 btn-outline-success bold text-white"
+              >
+                <input ngbButton type="radio" [value]="item.value" /> {{ item.name }}
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="UiReady" class="row row-sm">
         <div class="col-12">
           <div class="flex text-center">
             <div>
@@ -68,21 +88,6 @@
                 [tooltip]="chartOptions.tooltip"
                 [autoUpdateSeries]="true"
               ></apx-chart>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div *ngIf="UiReady" class="row row-sm">
-        <div class="col-12 text-center">
-          <div ngbRadioGroup name="radioBasic" (change)="selectDuration()" [(ngModel)]="selectedDuration">
-            <div class="col-12 btn-group btn-group-toggle">
-              <label
-                *ngFor="let item of duration; let i = index"
-                ngbButtonLabel
-                class="btn w-sm mb-1 btn-outline-success bold text-white"
-              >
-                <input ngbButton type="radio" [value]="item.value" /> {{ item.name }}
-              </label>
             </div>
           </div>
         </div>

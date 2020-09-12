@@ -26,6 +26,8 @@ import { FilterByPipe } from './products/attribute/filter.pipe';
 import { NgApexchartsModule } from 'ng-apexcharts';
 import { WatchListComponent } from './watchList/watchList.component';
 import { ComparisonChartComponent } from './comparisonChart/comparisonChart.component';
+import { RatioLiveComponent } from './ratioLive/ratioLive.component';
+import { RatioHistoryComponent } from './ratioHistory/ratioHistory.component';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -54,6 +56,8 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     FilterByPipe,
     WatchListComponent,
     ComparisonChartComponent,
+    RatioLiveComponent,
+    RatioHistoryComponent,
   ],
   providers: [
     DashboardService,

@@ -206,7 +206,7 @@ table.dataTable tbody tr {
 }
 
 .collapesedWatchlist {
-  max-height: 340px;
+  max-height: 390px;
 }
 
 .bg-dark .brand_color {
@@ -341,11 +341,9 @@ html {
   /* some styles to position the modal at the center of the page */
   position: fixed;
   display: block;
-
   top: 50%;
   left: 50%;
   width: 300px;
-  line-height: 200px;
   height: 200px;
   margin-left: -150px;
   margin-top: -100px;
@@ -355,4 +353,19 @@ html {
   /* needed styles for the overlay */
   z-index: 10000; /* keep on top of other elements on the page */
   box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+}
+.modal2 div {
+  padding-top: 60px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.bg-dark .apexcharts-legend-text {
+  color: #fff !important;
+}
+ngb-datepicker .btn-light {
+  color: inherit !important;
+}
+ngb-dp-header {
+  background-color: inherit !important;
 }

@@ -90,8 +90,18 @@ export class ComparisonChartComponent implements OnInit {
     this.selectedDuration = 'FiveDays';
     this.initilaizeChart();
   }
-
+  ngOnInit() {
+    this.spinner.show('loading');
+    this.getWatchChartInitial();
+    this.addToWatchChartListener();
+    this.removeFromWatchChartListener();
+    this.rColors = [];
+  }
   removeFromChart(edition: IWatchListChart) {
+    this.removeFromChartAction(edition);
+    this.dashboardService.removeFromWatchChartEvent.next(edition.editionReferenceId);
+  }
+  removeFromChartAction(edition: IWatchListChart) {
     this.itemsToGetChart = this.itemsToGetChart.filter((t) => t.editionReferenceId != edition.editionReferenceId);
     this.chartOptions.series = this.chartOptions.series.filter((f) => f.name != edition.editionName);
     this.rColors = this.rColors.filter((g) => g != edition.color);
@@ -99,7 +109,19 @@ export class ComparisonChartComponent implements OnInit {
     if (this.itemsToGetChart.length == 0) {
       this.UiReady = false;
     }
-    this.dashboardService.removeFromWatchChartEvent.next(edition.editionReferenceId);
+  }
+  removeFromWatchChartListener() {
+    this.dashboardService.removeFromWatchChartEvent.subscribe((h) => {
+      var item = this.itemsToGetChart.find((d) => d.editionReferenceId == h);
+      if (!item) return;
+      console.log('response remove listener', item);
+      var edition: IWatchListChart = {
+        editionName: item.editionName,
+        editionReferenceId: item.editionReferenceId,
+        color: item.color,
+      };
+      this.removeFromChartAction(edition);
+    });
   }
   addToWatchChartListener() {
     this.dashboardService.addToWatchChart.subscribe((h) => {
@@ -146,6 +168,7 @@ export class ComparisonChartComponent implements OnInit {
           this.initHourlyChartData(g);
           if (this.itemsToGetChart.length == 0) {
             this.UiReady = false;
+            this.series = [];
           }
           this.spinner.hide('loading');
         });
@@ -181,7 +204,6 @@ export class ComparisonChartComponent implements OnInit {
       size: 0,
     };
     this.chartOptions.title = {
-      text: 'Stock Price History Movement',
       align: 'left',
       style: {
         color: '#fff',
@@ -211,6 +233,7 @@ export class ComparisonChartComponent implements OnInit {
           return date.toDateString();
         },
       },
+
       labels: {
         // formatter: function (val: string, timeStamp: number) {
         //   var time = that.getDateWithTimeFormat(timeStamp);
@@ -328,13 +351,6 @@ export class ComparisonChartComponent implements OnInit {
       },
     };
     // return chartoptions;
-  }
-
-  ngOnInit() {
-    this.spinner.show('loading');
-    this.getWatchChartInitial();
-    this.addToWatchChartListener();
-    this.rColors = [];
   }
 
   selectDuration() {
