@@ -27,6 +27,8 @@ import { DashboardService } from './dashboard/dashboard.service';
 import { WatchListComponent } from './dashboard/watchList/watchList.component';
 import { ComparisonChartComponent } from './dashboard/comparisonChart/comparisonChart.component';
 import { RatioLiveComponent } from './dashboard/ratioLive/ratioLive.component';
+import { ProfileComponent } from './profile/profile.component';
+import { FaqComponent } from './faq/faq.component';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -57,6 +59,8 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     ComparisonChartComponent,
     RatioLiveComponent,
     RatioHistoryComponent,
+    ProfileComponent,
+    FaqComponent,
   ],
   providers: [
     DashboardService,

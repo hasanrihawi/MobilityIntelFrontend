@@ -79,15 +79,18 @@ export class RatioHistoryComponent implements OnInit {
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
   }
   loaded: boolean = true;
-  model: NgbDateStruct;
+  selectedDate: NgbDateStruct;
+  today: any;
   ngOnInit() {
-    this.model = this.calendar.getToday();
+    this.today = this.calendar.getToday();
+    this.selectedDate = this.today;
     this.spinner.show('ratioHistory');
     this.chartOptions = {
       series: [
         {
           name: 'Market Ratio',
-          data: [1.45, 5.42, 5.9, -0.42, -2.6, 3.1, -1.2, -0.16, -1.1],
+          // data: [1.45, 5.42, 5.9, -0.42, -2.6, 3.1, -1.2, -0.16, -1.1],
+          data: [],
         },
       ],
       chart: {
@@ -133,19 +136,33 @@ export class RatioHistoryComponent implements OnInit {
       },
       xaxis: {
         type: 'category',
-        categories: ['Apply', 'Samsung', 'HTC', 'Lenovo', 'Sony', 'HP', 'Philips', 'Xiaumi', 'Thinkpad'],
+        // categories: ['Apply', 'Samsung', 'HTC', 'Lenovo', 'Sony', 'HP', 'Philips', 'Xiaumi', 'Thinkpad'],
+        categories: [],
         labels: {
           rotate: -90,
         },
       },
     };
+    this.getRatio('');
+
     this.spinner.hide('ratioHistory');
   }
-
+  changeDate() {
+    this.getRatio(this.selectedDate);
+  }
   brandRatioData: IRatioLiveItem[] = [];
-  getRatio(date: string) {
+  getRatio(date: any) {
+    console.log(date);
     this.dashboardService.getRatioHistory(date).subscribe((r) => {
       this.brandRatioData = r;
+      this.chartOptions.series = [
+        {
+          name: 'Market Ratio',
+          // data: [1.45, 5.42, 5.9, -0.42, -2.6, 3.1, -1.2, -0.16, -1.1],
+          data: this.brandRatioData.map((g) => g.ratio),
+        },
+      ];
+      this.chartOptions.xaxis.categories = this.brandRatioData.map((g) => g.brandName);
     });
   }
 }

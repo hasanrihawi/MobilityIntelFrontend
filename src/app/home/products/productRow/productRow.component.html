@@ -1,37 +1,25 @@
-<td style="width: 60px;">
-  <div class="row">
-    <div class="col-12 mb-2">
-      <span
-        style="font-size: 10px; height: 25px; width: 100%; padding-top: 6px;"
-        class="badge badge-info text-uppercase"
-      >
-        {{ product.categoryName }}
-      </span>
-    </div>
-    <div class="col-12 col-sm-12">
-      <span
-        style="font-size: 10px; height: 25px; width: 100%; padding-top: 6px;"
-        class="badge badge-light text-uppercase"
-      >
-        {{ product.brandName }}
-      </span>
-    </div>
+<td style="max-width: 200px;">
+  <span class="item-title text-color h-1x bold">{{ product.name }}</span>
+  <div class="item-except text-sm h-1x">
+    <span class="brand_color"> {{ product.brandName }}</span> /
+    <span class="category_color">{{ product.categoryName }}</span>
   </div>
 </td>
-<td class="flex" style="max-width: 120px;">
-  <span class="item-title text-white bold"> {{ product.productName }}</span>
-</td>
-<td style="max-width: 200px;">
+<td style="max-width: 250px;">
   <div class="row row-sm">
     <div *ngFor="let attr of product.attributes" class="col-lg-6 col-sm-12">
-      <div class="row row-sm">
-        <div class="d-none d-lg-block col-lg-5 col-sm-1 col-xs-1">
+      <span class="bold small-green-font d-none d-lg-block"> {{ attr.attributeName }}</span>
+      <div class="item-except text-sm h-1x">
+        <span class="bold small-font text-white"> {{ attr.attributeValue }} </span>
+      </div>
+      <!-- <div class="row row-sm">
+        <div class="d-none d-lg-block col-lg-6 col-sm-1 col-xs-1">
           <span class="bold small-green-font"> {{ attr.attributeName }}</span>
         </div>
-        <div class="col-lg-7 col-sm-12">
+        <div class="col-lg-6 col-sm-12">
           <span class="bold small-font text-white"> {{ attr.attributeValue }} </span>
         </div>
-      </div>
+      </div> -->
     </div>
   </div>
 </td>

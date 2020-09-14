@@ -12,6 +12,7 @@ import {
 import { NgsRevealConfig } from 'ngx-scrollreveal';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { IRatioLiveItem } from '@app/home/models/ratioLiveItems.model';
+import { DashboardService } from '../dashboard.service';
 
 @Component({
   selector: 'ratioLive-main',
@@ -19,59 +20,23 @@ import { IRatioLiveItem } from '@app/home/models/ratioLiveItems.model';
   providers: [NgsRevealConfig],
 })
 export class RatioLiveComponent implements OnInit {
-  ratioLiveItems: IRatioLiveItem[] = [
-    {
-      brandName: 'Apple',
-      brandReferenceId: '333',
-      ratio: 4.2,
-    },
-    {
-      brandName: 'Samsung',
-      brandReferenceId: '333',
-      ratio: -2.4,
-    },
-    {
-      brandName: 'Lenovo',
-      brandReferenceId: '333',
-      ratio: 2.4,
-    },
-    {
-      brandName: 'Hp',
-      brandReferenceId: '333',
-      ratio: 4.4,
-    },
-    {
-      brandName: 'Sony',
-      brandReferenceId: '333',
-      ratio: 1.2,
-    },
-    {
-      brandName: 'HTC',
-      brandReferenceId: '333',
-      ratio: -0.3,
-    },
-    {
-      brandName: 'HTC',
-      brandReferenceId: '333',
-      ratio: 0.3,
-    },
-    {
-      brandName: 'HTC',
-      brandReferenceId: '333',
-      ratio: 0.3,
-    },
-    {
-      brandName: 'HTC',
-      brandReferenceId: '333',
-      ratio: -0.3,
-    },
-  ];
-  constructor(revealConfig: NgsRevealConfig, private spinner: NgxSpinnerService) {
+  ratioLiveItems: IRatioLiveItem[];
+  constructor(
+    revealConfig: NgsRevealConfig,
+    private spinner: NgxSpinnerService,
+    private dashboardService: DashboardService
+  ) {
     revealConfig.duration = 5000;
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
   }
 
   loaded: boolean = true;
-
-  ngOnInit() {}
+  getRatio() {
+    this.dashboardService.getRatioHistory('').subscribe((r) => {
+      this.ratioLiveItems = r;
+    });
+  }
+  ngOnInit() {
+    this.getRatio();
+  }
 }

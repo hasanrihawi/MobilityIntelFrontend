@@ -87,12 +87,14 @@ export class WatchListComponent implements OnInit {
 
       return;
     }
+    edition.isExistInWatchChart = true;
     this.dashboardService.postWatchListChart(edition.referenceId).subscribe(
       (g) => {
-        edition.isExistInWatchChart = true;
         this.dashboardService.addToWatchChart.next(edition);
       },
-      (error) => {}
+      (error) => {
+        edition.isExistInWatchChart = false;
+      }
     );
   }
 

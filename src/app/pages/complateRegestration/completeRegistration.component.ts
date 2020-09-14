@@ -2,11 +2,11 @@ import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { CompleteRegistrationService } from './completeRegistration.service';
-import { PersonalInfo, BusinessInfo } from './CompleteRegistration.Model';
 import { AuthService } from '@app/auth/auth.service';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { CookieService } from 'ngx-cookie-service';
+import { PersonalInfo, BusinessInfo } from '@app/home/models/profile.model';
 
 @Component({
   selector: 'complete-Registration',

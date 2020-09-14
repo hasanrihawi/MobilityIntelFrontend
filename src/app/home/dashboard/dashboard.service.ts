@@ -97,12 +97,59 @@ export class DashboardService {
       );
   }
 
-  getRatioHistory(date: string) {
-    var selectDate = '';
-    if (date) selectDate = '?dayDateTime=' + date;
-    return this.http.get<IRatioLiveItem[]>(environment.serverUrl + this.brandsDailyServiceRoute + selectDate).pipe(
-      map((body) => body),
-      shareReplay(1)
-    );
+  getRatioHistory(date: string): Observable<IRatioLiveItem[]> {
+    return of([
+      {
+        brandName: 'Apple',
+        brandReferenceId: '333',
+        ratio: 4.2,
+      },
+      {
+        brandName: 'Samsung',
+        brandReferenceId: '333',
+        ratio: -2.4,
+      },
+      {
+        brandName: 'Lenovo',
+        brandReferenceId: '333',
+        ratio: 2.4,
+      },
+      {
+        brandName: 'Hp',
+        brandReferenceId: '333',
+        ratio: 4.4,
+      },
+      {
+        brandName: 'Sony',
+        brandReferenceId: '333',
+        ratio: 1.2,
+      },
+      {
+        brandName: 'HTC',
+        brandReferenceId: '333',
+        ratio: -0.3,
+      },
+      {
+        brandName: 'HTC',
+        brandReferenceId: '333',
+        ratio: 0.3,
+      },
+      {
+        brandName: 'HTC',
+        brandReferenceId: '333',
+        ratio: 0.3,
+      },
+      {
+        brandName: 'HTC',
+        brandReferenceId: '333',
+        ratio: -0.3,
+      },
+    ]);
+    // var selectDate = '';
+    // if (date) selectDate = '?dayDateTime=' + date;
+    // return this.http.get<IRatioLiveItem[]>(environment.serverUrl + this.brandsDailyServiceRoute + selectDate).pipe(
+    //   map((body) => body),
+    //   shareReplay(1)
+    // );
   }
 }
