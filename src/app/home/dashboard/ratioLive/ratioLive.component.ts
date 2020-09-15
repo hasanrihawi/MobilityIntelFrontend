@@ -30,10 +30,11 @@ export class RatioLiveComponent implements OnInit {
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
   }
 
-  loaded: boolean = true;
+  loaded: boolean = false;
   getRatio() {
     this.dashboardService.getRatioHistory('').subscribe((r) => {
       this.ratioLiveItems = r;
+      this.loaded = true;
     });
   }
   ngOnInit() {

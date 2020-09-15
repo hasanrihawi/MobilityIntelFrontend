@@ -96,55 +96,61 @@ export class DashboardService {
         catchError(() => of('Error, could not search from api'))
       );
   }
+  generateRandomNumber() {
+    var min = -2.0,
+      max = 2.0,
+      highlightedNumber = (Math.random() * (max - min) + min).toFixed(2);
+    return Number(highlightedNumber);
+  }
 
   getRatioHistory(date: string): Observable<IRatioLiveItem[]> {
     return of([
       {
         brandName: 'Apple',
         brandReferenceId: '333',
-        ratio: 4.2,
+        ratio: this.generateRandomNumber(),
       },
       {
         brandName: 'Samsung',
         brandReferenceId: '333',
-        ratio: -2.4,
+        ratio: this.generateRandomNumber(),
       },
       {
         brandName: 'Lenovo',
         brandReferenceId: '333',
-        ratio: 2.4,
+        ratio: this.generateRandomNumber(),
       },
       {
         brandName: 'Hp',
         brandReferenceId: '333',
-        ratio: 4.4,
+        ratio: this.generateRandomNumber(),
       },
       {
         brandName: 'Sony',
         brandReferenceId: '333',
-        ratio: 1.2,
+        ratio: this.generateRandomNumber(),
       },
       {
         brandName: 'HTC',
         brandReferenceId: '333',
-        ratio: -0.3,
+        ratio: this.generateRandomNumber(),
       },
       {
         brandName: 'HTC',
         brandReferenceId: '333',
-        ratio: 0.3,
+        ratio: this.generateRandomNumber(),
       },
       {
         brandName: 'HTC',
         brandReferenceId: '333',
-        ratio: 0.3,
+        ratio: this.generateRandomNumber(),
       },
       {
         brandName: 'HTC',
         brandReferenceId: '333',
-        ratio: -0.3,
+        ratio: this.generateRandomNumber(),
       },
-    ]);
+    ]).pipe(delay(1000));
     // var selectDate = '';
     // if (date) selectDate = '?dayDateTime=' + date;
     // return this.http.get<IRatioLiveItem[]>(environment.serverUrl + this.brandsDailyServiceRoute + selectDate).pipe(

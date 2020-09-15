@@ -1,8 +1,17 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { NgsRevealConfig } from 'ngx-scrollreveal';
 import { NgxSpinnerService } from 'ngx-spinner';
 
-import { ApexAxisChartSeries, ApexChart, ApexDataLabels, ApexYAxis, ApexXAxis, ApexPlotOptions } from 'ng-apexcharts';
+import {
+  ApexAxisChartSeries,
+  ApexChart,
+  ApexDataLabels,
+  ApexYAxis,
+  ApexXAxis,
+  ApexPlotOptions,
+  ApexNoData,
+  ChartComponent,
+} from 'ng-apexcharts';
 import { NgbDateStruct, NgbCalendar } from '@ng-bootstrap/ng-bootstrap';
 import { DashboardService } from '../dashboard.service';
 import { IRatioLiveItem } from '@app/home/models/ratioLiveItems.model';
@@ -21,7 +30,18 @@ export type ChartOptions = {
 })
 export class RatioHistoryComponent implements OnInit {
   public chartOptions: Partial<ChartOptions>;
-
+  public noData: ApexNoData = {
+    text: 'Sorry,, There are no data for the selected date',
+    align: 'center',
+    verticalAlign: 'middle',
+    offsetX: 0,
+    offsetY: 0,
+    style: {
+      color: '#fff',
+      fontSize: '14px',
+      fontFamily: undefined,
+    },
+  };
   ratioLiveItems: IRatioLiveItem[] = [
     {
       brandName: 'Apple',
@@ -137,32 +157,49 @@ export class RatioHistoryComponent implements OnInit {
       xaxis: {
         type: 'category',
         // categories: ['Apply', 'Samsung', 'HTC', 'Lenovo', 'Sony', 'HP', 'Philips', 'Xiaumi', 'Thinkpad'],
-        categories: [],
+        categories: this.brandRatioData.map((g) => g.brandName),
+
         labels: {
           rotate: -90,
         },
       },
     };
     this.getRatio('');
-
     this.spinner.hide('ratioHistory');
   }
   changeDate() {
     this.getRatio(this.selectedDate);
   }
   brandRatioData: IRatioLiveItem[] = [];
+  @ViewChild('chart', { static: false }) chart: ChartComponent;
+
   getRatio(date: any) {
-    console.log(date);
     this.dashboardService.getRatioHistory(date).subscribe((r) => {
       this.brandRatioData = r;
-      this.chartOptions.series = [
+      // this.chartOptions.series = [
+      //   {
+      //     name: 'Market Ratio',
+      //     data: this.brandRatioData.map((g) => g.ratio),
+      //   },
+      // ];
+      this.chartOptions.xaxis.categories = this.brandRatioData.map((g) => g.brandName);
+      this.chart.updateOptions({
+        xaxis: {
+          type: 'category',
+          // categories: ['Apply', 'Samsung', 'HTC', 'Lenovo', 'Sony', 'HP', 'Philips', 'Xiaumi', 'Thinkpad'],
+          categories: this.brandRatioData.map((g) => g.brandName),
+
+          labels: {
+            rotate: -90,
+          },
+        },
+      });
+      this.chart.updateSeries([
         {
           name: 'Market Ratio',
-          // data: [1.45, 5.42, 5.9, -0.42, -2.6, 3.1, -1.2, -0.16, -1.1],
           data: this.brandRatioData.map((g) => g.ratio),
         },
-      ];
-      this.chartOptions.xaxis.categories = this.brandRatioData.map((g) => g.brandName);
+      ]);
     });
   }
 }

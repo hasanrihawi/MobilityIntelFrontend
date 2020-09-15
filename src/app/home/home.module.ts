@@ -29,6 +29,8 @@ import { ComparisonChartComponent } from './dashboard/comparisonChart/comparison
 import { RatioLiveComponent } from './dashboard/ratioLive/ratioLive.component';
 import { ProfileComponent } from './profile/profile.component';
 import { FaqComponent } from './faq/faq.component';
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -47,6 +49,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     PerfectScrollbarModule,
     DataTablesModule,
     NgApexchartsModule,
+    NgxSkeletonLoaderModule,
   ],
   declarations: [
     HomeComponent,

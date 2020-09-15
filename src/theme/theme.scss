@@ -369,3 +369,14 @@ html {
 ngb-dp-header {
   background-color: inherit !important;
 }
+
+.bg-dark ngx-skeleton-loader .loader {
+  border-radius: 5px;
+  height: 10px !important;
+  background-color: #192039 !important;
+}
+ngx-skeleton-loader .loader {
+  border-radius: 5px;
+  height: 10px !important;
+  background-color: #eff1f6 !important;
+}

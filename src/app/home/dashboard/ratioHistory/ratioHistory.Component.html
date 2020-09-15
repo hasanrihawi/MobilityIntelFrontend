@@ -66,13 +66,14 @@
           <div class="flex text-center">
             <div>
               <apx-chart
+                #chart
                 [series]="chartOptions.series"
                 [chart]="chartOptions.chart"
+                [noData]="noData"
                 [dataLabels]="chartOptions.dataLabels"
                 [plotOptions]="chartOptions.plotOptions"
                 [yaxis]="chartOptions.yaxis"
                 [xaxis]="chartOptions.xaxis"
-                [autoUpdateSeries]="true"
               ></apx-chart>
             </div>
           </div>

@@ -72,6 +72,7 @@ export class WatchListComponent implements OnInit {
         finalize(() => {
           this.spinner.hide('watchList');
           if (this.watchListUIItems.length == 0) this.showEmptyValue = true;
+          this.isLoading = false;
         })
       )
       .subscribe((result: WatchListItem[]) => {
