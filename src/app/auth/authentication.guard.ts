@@ -56,7 +56,7 @@ export class AuthGuard implements CanActivate {
       // this.cookieService.set("userInfo", JSON.stringify(tokenParameters));
       if (!tokenParameters['https://mobilityintel.com/businessName']) {
         this.userService.getUser$(false).subscribe((g) => {
-          if (!g.businessName) {
+          if (!g.business?.name) {
             this.router.navigate(['/completeRegistration']);
           }
         });

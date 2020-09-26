@@ -113,7 +113,7 @@ export class CompleteRegistrationComponent implements OnInit {
     }
 
     let business = new BusinessInfo();
-    business.name = this.businessRegisterForm.get('businessField').value;
+    business.name = this.businessRegisterForm.get('businessName').value;
     business.website = this.businessRegisterForm.get('website').value;
     business.yearEstablish = this.businessRegisterForm.get('year').value;
     business.vat = this.businessRegisterForm.get('vat').value;

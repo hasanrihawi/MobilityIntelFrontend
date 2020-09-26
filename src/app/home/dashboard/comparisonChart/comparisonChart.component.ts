@@ -176,6 +176,7 @@ export class ComparisonChartComponent implements OnInit {
   editionHourly: IEditionHourlyForReturn[];
   rColors: string[] = [chartColors[0]];
   initilaizeChart() {
+    var that = this;
     this.chartOptions.chart = {
       type: 'area',
       stacked: false,
@@ -229,7 +230,7 @@ export class ComparisonChartComponent implements OnInit {
       tooltip: {
         formatter: function (val: any) {
           var date = new Date(val);
-          return date.toDateString();
+          return date.toLocaleString();
         },
       },
 
@@ -249,6 +250,16 @@ export class ComparisonChartComponent implements OnInit {
       },
       type: 'datetime',
     };
+  }
+  convertUTCDateToLocalDate(date: any) {
+    var newDate = new Date(date.getTime() + date.getTimezoneOffset() * 60 * 1000);
+
+    var offset = date.getTimezoneOffset() / 60;
+    var hours = date.getHours();
+
+    newDate.setHours(hours - offset);
+
+    return newDate;
   }
   getSeries(items: IEditionHourlyForReturn[]): ApexAxisChartSeries {
     return items.map((item) => {
@@ -338,7 +349,7 @@ export class ComparisonChartComponent implements OnInit {
       x: {
         formatter: function (val) {
           var date = new Date(val);
-          return date.toDateString();
+          return date.toLocaleDateString();
         },
       },
       y: {
@@ -387,9 +398,9 @@ export class ComparisonChartComponent implements OnInit {
 
   getTimeFromDate(timestamp: number) {
     var date = new Date(timestamp);
-    var hours = date.getUTCHours();
-    var minutes = date.getUTCMinutes();
-    var seconds = date.getUTCSeconds();
+    var hours = date.getHours();
+    var minutes = date.getMinutes();
+    var seconds = date.getSeconds();
     return this.pad(hours) + ':' + this.pad(minutes) + ':' + this.pad(seconds);
   }
   updateCart() {}

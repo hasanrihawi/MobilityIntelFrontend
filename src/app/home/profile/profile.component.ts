@@ -22,7 +22,7 @@ import { IUser } from '@app/user/user.model';
 export class ProfileComponent implements OnInit {
   user: IUser = {
     fullName: 'Safwat Ghannoum',
-    businessName: 'Mobility Intel',
+    business: { name: 'Mobility Intel' },
   };
 
   constructor(revealConfig: NgsRevealConfig, private spinner: NgxSpinnerService) {
