@@ -379,3 +379,11 @@ ngx-skeleton-loader .loader {
   height: 10px !important;
   background-color: #eff1f6 !important;
 }
+
+.logo {
+  content: url("assets/logo.png");
+}
+
+.bg-dark .logo {
+  content: url("assets/logo4dark.png");
+}

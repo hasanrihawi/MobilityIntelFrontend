@@ -104,58 +104,58 @@ export class DashboardService {
   }
 
   getRatioHistory(date: string): Observable<IRatioLiveItem[]> {
-    return of([
-      {
-        brandName: 'Apple',
-        brandReferenceId: '333',
-        ratio: this.generateRandomNumber(),
-      },
-      {
-        brandName: 'Samsung',
-        brandReferenceId: '333',
-        ratio: this.generateRandomNumber(),
-      },
-      {
-        brandName: 'Lenovo',
-        brandReferenceId: '333',
-        ratio: this.generateRandomNumber(),
-      },
-      {
-        brandName: 'Hp',
-        brandReferenceId: '333',
-        ratio: this.generateRandomNumber(),
-      },
-      {
-        brandName: 'Sony',
-        brandReferenceId: '333',
-        ratio: this.generateRandomNumber(),
-      },
-      {
-        brandName: 'HTC',
-        brandReferenceId: '333',
-        ratio: this.generateRandomNumber(),
-      },
-      {
-        brandName: 'HTC',
-        brandReferenceId: '333',
-        ratio: this.generateRandomNumber(),
-      },
-      {
-        brandName: 'HTC',
-        brandReferenceId: '333',
-        ratio: this.generateRandomNumber(),
-      },
-      {
-        brandName: 'HTC',
-        brandReferenceId: '333',
-        ratio: this.generateRandomNumber(),
-      },
-    ]).pipe(delay(1000));
-    // var selectDate = '';
-    // if (date) selectDate = '?dayDateTime=' + date;
-    // return this.http.get<IRatioLiveItem[]>(environment.serverUrl + this.brandsDailyServiceRoute + selectDate).pipe(
-    //   map((body) => body),
-    //   shareReplay(1)
-    // );
+    // return of([
+    //   {
+    //     brandName: 'Apple',
+    //     brandReferenceId: '333',
+    //     ratio: this.generateRandomNumber(),
+    //   },
+    //   {
+    //     brandName: 'Samsung',
+    //     brandReferenceId: '333',
+    //     ratio: this.generateRandomNumber(),
+    //   },
+    //   {
+    //     brandName: 'Lenovo',
+    //     brandReferenceId: '333',
+    //     ratio: this.generateRandomNumber(),
+    //   },
+    //   {
+    //     brandName: 'Hp',
+    //     brandReferenceId: '333',
+    //     ratio: this.generateRandomNumber(),
+    //   },
+    //   {
+    //     brandName: 'Sony',
+    //     brandReferenceId: '333',
+    //     ratio: this.generateRandomNumber(),
+    //   },
+    //   {
+    //     brandName: 'HTC',
+    //     brandReferenceId: '333',
+    //     ratio: this.generateRandomNumber(),
+    //   },
+    //   {
+    //     brandName: 'HTC',
+    //     brandReferenceId: '333',
+    //     ratio: this.generateRandomNumber(),
+    //   },
+    //   {
+    //     brandName: 'HTC',
+    //     brandReferenceId: '333',
+    //     ratio: this.generateRandomNumber(),
+    //   },
+    //   {
+    //     brandName: 'HTC',
+    //     brandReferenceId: '333',
+    //     ratio: this.generateRandomNumber(),
+    //   },
+    // ]).pipe(delay(1000));
+    var selectDate = '';
+    if (date) selectDate = '?dayDateTime=' + date;
+    return this.http.get<IRatioLiveItem[]>(environment.serverUrl + this.brandsDailyServiceRoute + selectDate).pipe(
+      map((body) => body),
+      shareReplay(1)
+    );
   }
 }

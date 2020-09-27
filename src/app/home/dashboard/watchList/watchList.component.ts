@@ -169,6 +169,12 @@ export class WatchListComponent implements OnInit {
     this.watchListUIItems = this.watchListitems;
     this.watchListCatFilterItems = [];
   }
+  getProductName(name: string) {
+    return name.split(':')[0];
+  }
+  getSpecValues(name: string) {
+    return name.split(':')[1];
+  }
   calculateRatio(price: number, ratio: number) {
     return ((ratio / 100) * price).toFixed(2);
   }

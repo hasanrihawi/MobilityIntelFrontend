@@ -86,7 +86,7 @@ export class CompleteRegistrationComponent implements OnInit {
     let person = new PersonalInfo();
     person.fullName = this.personalRegisterForm.get('fullName').value;
     person.phoneNumber = this.personalRegisterForm.get('phone').value;
-
+    person.imageUrl = this.userPic();
     this.completeRegistrationService.postPersonalInfo$(person).subscribe(
       (result) => {
         this.spinner.hide();

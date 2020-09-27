@@ -141,6 +141,7 @@
                         <label>Business Name*</label>
                         <input
                           type="text"
+                          minlength="2"
                           [ngClass]="{ 'is-invalid': submitted && b.businessName.errors }"
                           formControlName="businessName"
                           class="form-control"
@@ -148,6 +149,11 @@
                         />
                         <div *ngIf="submitted && b.businessName.errors" class="invalid-feedback">
                           <div *ngIf="b.businessName.errors.required">Business Name is required</div>
+                        </div>
+                        <div *ngIf="submitted && b.businessName.errors?.minlength" class="invalid-feedback">
+                          <div *ngIf="b.businessName.errors.required">
+                            Business Name must be at least 2 characters long.
+                          </div>
                         </div>
                       </div>
                       <div class="form-group col-sm-6">

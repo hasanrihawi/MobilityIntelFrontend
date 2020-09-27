@@ -12,4 +12,5 @@ export class PersonalInfo {
   fullName: string;
   referenceId: string;
   phoneNumber: string;
+  imageUrl: string;
 }

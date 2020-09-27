@@ -20,9 +20,9 @@
             <div class="d-md-flex">
               <div class="p-4">
                 <div class="d-flex">
-                  <a href="#">
+                  <a>
                     <span class="avatar w-64">
-                      <img src="../assets/img/a6.jpg" alt="." />
+                      <img [src]="user.imageUrl" alt="." />
                       <i class="on"></i>
                     </span>
                   </a>
@@ -58,41 +58,41 @@
                   <div class="row mb-2">
                     <div class="col-6">
                       <small class="text-muted">Cell Phone</small>
-                      <div class="my-2">1243 0303 0333</div>
+                      <div class="my-2">{{ user.phoneNumber }}</div>
                     </div>
                     <div class="col-6">
                       <small class="text-muted">Email</small>
-                      <div class="my-2">Safwat@mobilt.com</div>
+                      <div class="my-2">{{ user.email }}</div>
                     </div>
                   </div>
                   <div class="row mb-2">
                     <div class="col-6">
                       <small class="text-muted">Business Name</small>
-                      <div class="my-2">Mobility Intel</div>
+                      <div class="my-2">{{ user.business?.name }}</div>
                     </div>
                     <div class="col-6">
                       <small class="text-muted">Website</small>
-                      <div class="my-2">https://mobilityintel.com</div>
+                      <div class="my-2">{{ user.business?.website }}</div>
                     </div>
                   </div>
                   <div class="row mb-2">
                     <div class="col-6">
                       <small class="text-muted">Established Year</small>
-                      <div class="my-2">2000</div>
+                      <div class="my-2">{{ user.business?.yearEstablish }}</div>
                     </div>
                     <div class="col-6">
                       <small class="text-muted">EIN / VAT</small>
-                      <div class="my-2">546546565656</div>
+                      <div class="my-2">------</div>
                     </div>
                   </div>
                   <div class="row mb-2">
                     <div class="col-6">
                       <small class="text-muted">Business Field </small>
-                      <div class="my-2">Warehouse</div>
+                      <div class="my-2">{{ user.business?.businessField }}</div>
                     </div>
                     <div class="col-6">
                       <small class="text-muted">Business Structure </small>
-                      <div class="my-2">Sole Proprietorship</div>
+                      <div class="my-2">{{ user.business?.ownershipType }}</div>
                     </div>
                   </div>
                 </div>

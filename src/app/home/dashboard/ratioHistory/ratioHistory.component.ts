@@ -109,7 +109,6 @@ export class RatioHistoryComponent implements OnInit {
       series: [
         {
           name: 'Market Ratio',
-          // data: [1.45, 5.42, 5.9, -0.42, -2.6, 3.1, -1.2, -0.16, -1.1],
           data: [],
         },
       ],
@@ -156,7 +155,6 @@ export class RatioHistoryComponent implements OnInit {
       },
       xaxis: {
         type: 'category',
-        // categories: ['Apply', 'Samsung', 'HTC', 'Lenovo', 'Sony', 'HP', 'Philips', 'Xiaumi', 'Thinkpad'],
         categories: this.brandRatioData.map((g) => g.brandName),
 
         labels: {
@@ -174,7 +172,12 @@ export class RatioHistoryComponent implements OnInit {
   @ViewChild('chart', { static: false }) chart: ChartComponent;
 
   getRatio(date: any) {
-    this.dashboardService.getRatioHistory(date).subscribe((r) => {
+    var dateToSend;
+    if (!date) {
+      dateToSend = null;
+    } else dateToSend = new Date(date.year, date.month, date.day, 0, 0, 0, 0);
+
+    this.dashboardService.getRatioHistory(dateToSend?.toDateString()).subscribe((r) => {
       this.brandRatioData = r;
       // this.chartOptions.series = [
       //   {

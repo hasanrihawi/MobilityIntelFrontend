@@ -123,20 +123,23 @@
               </td>
               <td>
                 <div class="flex">
-                  <span class="item-title text-color h-1x bold">{{ item.name }}</span>
+                  <span class="item-title text-color h-1x bold">{{ getProductName(item.name) }}</span>
+                  <div class="item-except text-sm">
+                    <span class="text-color"> {{ getSpecValues(item.name) }}</span>
+                  </div>
                   <div class="item-except text-sm h-1x">
                     <span class="brand_color"> {{ item.brandName }}</span> /
                     <span class="category_color">{{ item.categoryName }}</span>
                   </div>
                 </div>
               </td>
-              <td class="flex">
-                <span class="item-company ajax h-1x text-highlight font-weight-500"> $ {{ item.currentAverage }} </span>
+              <td>
+                <span class="item-company ajax text-highlight font-weight-500"> ${{ item.currentAverage }} </span>
                 <div
                   [ngClass]="{ 'text-success': item.ratio >= 0, 'text-danger': item.ratio < 0 }"
-                  class="item-except text-sm h-1x"
+                  class="item-except text-sm"
                 >
-                  <span *ngIf="item?.ratio > 0">+</span>{{ calculateRatio(item.open, item.ratio) }} {{ item.ratio }}%
+                  <span *ngIf="item?.ratio > 0">+</span>{{ calculateRatio(item.open, item.ratio) }} ({{ item.ratio }}%)
                 </div>
               </td>
               <td>
