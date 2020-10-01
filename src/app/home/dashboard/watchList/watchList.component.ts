@@ -88,6 +88,9 @@ export class WatchListComponent implements OnInit {
 
       return;
     }
+    if (this.watchListitems.filter((g) => g.isExistInWatchChart == true).length >= 5) {
+      return;
+    }
     edition.isExistInWatchChart = true;
     this.dashboardService.postWatchListChart(edition.referenceId).subscribe(
       (g) => {

@@ -151,10 +151,14 @@ export class ComparisonChartComponent implements OnInit {
   getWatchChartInitial() {
     this.dashboardService.getWatchChart().subscribe((ed) => {
       this.itemsToGetChart = ed;
+      console.log(ed);
+
       this.itemsToGetChart.forEach((element, index) => {
+        console.log('' + index, element);
         element.color = chartColors[index];
         this.rColors.push(chartColors[index]);
       });
+
       this.dashboardService
         .getHourlyChartData(
           this.itemsToGetChart.map((f) => f.editionReferenceId),
@@ -163,8 +167,13 @@ export class ComparisonChartComponent implements OnInit {
         .subscribe((g) => {
           this.editionHourly = g;
           // this.chartF.updateSeries(this.getSeries(g), true);
-
-          this.initHourlyChartData(g);
+          var itemsToShow: IEditionHourlyForReturn[] = [];
+          this.itemsToGetChart
+            .map((f) => f.editionReferenceId)
+            .forEach((element) => {
+              itemsToShow.push(g.find((r) => r.editionReferenceId == element));
+            });
+          this.initHourlyChartData(itemsToShow);
           if (this.itemsToGetChart.length == 0) {
             this.UiReady = false;
             this.series = [];
@@ -285,7 +294,10 @@ export class ComparisonChartComponent implements OnInit {
     // }
     // var chartoptions: Partial<ChartOptions> = {};
     var that = this;
+    var itemToChart: ApexAxisChartSeries | { name: string; data: any }[] = [];
+
     var chartItems = items.map((item) => {
+      console.log(item);
       var h: { name: string; data: any } = {
         name: item.editionName,
         data: item.values.map((e) => {
@@ -388,7 +400,13 @@ export class ComparisonChartComponent implements OnInit {
         .subscribe((g) => {
           this.editionHourly = g;
           // this.chartF.updateOptions(this.initDailyChartData(g), false, true, true);
-          this.initDailyChartData(g);
+          var itemsToShow: IEditionHourlyForReturn[] = [];
+          this.itemsToGetChart
+            .map((f) => f.editionReferenceId)
+            .forEach((element) => {
+              itemsToShow.push(g.find((r) => r.editionReferenceId == element));
+            });
+          this.initDailyChartData(itemsToShow);
           if (this.itemsToGetChart.length > 0) this.UiReady = true;
           else this.UiReady = false;
           this.spinner.hide('loading');

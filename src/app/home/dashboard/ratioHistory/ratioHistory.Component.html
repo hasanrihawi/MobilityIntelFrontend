@@ -41,7 +41,7 @@
                 <input
                   class="form-control"
                   name="dp"
-                  (ngModelChange)="changeDate()"
+                  (dateSelect)="changeDate($event)"
                   [(ngModel)]="selectedDate"
                   ngbDatepicker
                   [minDate]="{ year: 2020, month: 9, day: 1 }"

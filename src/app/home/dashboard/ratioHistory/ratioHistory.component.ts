@@ -42,53 +42,7 @@ export class RatioHistoryComponent implements OnInit {
       fontFamily: undefined,
     },
   };
-  ratioLiveItems: IRatioLiveItem[] = [
-    {
-      brandName: 'Apple',
-      brandReferenceId: '333',
-      ratio: 4.2,
-    },
-    {
-      brandName: 'Samsung',
-      brandReferenceId: '333',
-      ratio: -2.4,
-    },
-    {
-      brandName: 'Lenovo',
-      brandReferenceId: '333',
-      ratio: 2.4,
-    },
-    {
-      brandName: 'Hp',
-      brandReferenceId: '333',
-      ratio: 4.4,
-    },
-    {
-      brandName: 'Sony',
-      brandReferenceId: '333',
-      ratio: 1.2,
-    },
-    {
-      brandName: 'HTC',
-      brandReferenceId: '333',
-      ratio: -0.3,
-    },
-    {
-      brandName: 'HTC',
-      brandReferenceId: '333',
-      ratio: 0.3,
-    },
-    {
-      brandName: 'HTC',
-      brandReferenceId: '333',
-      ratio: 0.3,
-    },
-    {
-      brandName: 'HTC',
-      brandReferenceId: '333',
-      ratio: -0.3,
-    },
-  ];
+
   constructor(
     revealConfig: NgsRevealConfig,
     private spinner: NgxSpinnerService,
@@ -114,6 +68,7 @@ export class RatioHistoryComponent implements OnInit {
       ],
       chart: {
         type: 'bar',
+
         height: 350,
         toolbar: {
           tools: {
@@ -123,6 +78,9 @@ export class RatioHistoryComponent implements OnInit {
       },
       plotOptions: {
         bar: {
+          rangeBarOverlap: true,
+          endingShape: 'rounded',
+          horizontal: true,
           colors: {
             ranges: [
               {
@@ -165,19 +123,27 @@ export class RatioHistoryComponent implements OnInit {
     this.getRatio('');
     this.spinner.hide('ratioHistory');
   }
-  changeDate() {
+  changeDate(date: any) {
+    console.log(date);
     this.getRatio(this.selectedDate);
   }
   brandRatioData: IRatioLiveItem[] = [];
   @ViewChild('chart', { static: false }) chart: ChartComponent;
 
   getRatio(date: any) {
+    this.spinner.show('ratioHistory');
     var dateToSend;
+    var dateStr;
     if (!date) {
-      dateToSend = null;
-    } else dateToSend = new Date(date.year, date.month, date.day, 0, 0, 0, 0);
-
-    this.dashboardService.getRatioHistory(dateToSend?.toDateString()).subscribe((r) => {
+      dateStr = null;
+    } else {
+      dateToSend = new Date(date.year, date.month - 1, date.day + 1, 0, 0, 0, 0);
+      console.log(date);
+      console.log(dateToSend);
+      var json = JSON.stringify(dateToSend);
+      var dateStr = JSON.parse(json);
+    }
+    this.dashboardService.getRatioHistory(dateStr).subscribe((r) => {
       this.brandRatioData = r;
       // this.chartOptions.series = [
       //   {
@@ -191,7 +157,6 @@ export class RatioHistoryComponent implements OnInit {
           type: 'category',
           // categories: ['Apply', 'Samsung', 'HTC', 'Lenovo', 'Sony', 'HP', 'Philips', 'Xiaumi', 'Thinkpad'],
           categories: this.brandRatioData.map((g) => g.brandName),
-
           labels: {
             rotate: -90,
           },
@@ -203,6 +168,7 @@ export class RatioHistoryComponent implements OnInit {
           data: this.brandRatioData.map((g) => g.ratio),
         },
       ]);
+      this.spinner.hide('ratioHistory');
     });
   }
 }
