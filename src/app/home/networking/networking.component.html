@@ -1,0 +1,310 @@
+<div>
+  <div class="page-hero" id="page-hero">
+    <div class="padding d-flex">
+      <div class="page-title">
+        <h2 class="text-md text-highlight">Networking</h2>
+        <small class="text-muted">All about Comunication.. Sharing ideas.. Agreements,,</small>
+      </div>
+    </div>
+  </div>
+  <div class="page-content" id="page-content">
+    <div class="padding">
+      <div class="row">
+        <div class="col-sm-2 col-md-2 d-none d-lg-block">
+          <div #spacer></div>
+          <div stickyThing marginTop="30" [spacer]="spacer" class="sidenav my-3">
+            <nav class="nav-active-text-primary" data-nav>
+              <ul class="nav">
+                <li>
+                  <a href="">
+                    <span class="nav-icon">
+                      <i class="fas fa-globe-americas"></i>
+                    </span>
+                    <span class="nav-text">Global</span>
+                    <!-- <span class="nav-badge">
+                                            <b class="badge badge-pill gd-info">9</b>
+                                        </span> -->
+                  </a>
+                </li>
+                <li>
+                  <a href="">
+                    <span class="nav-icon">
+                      <i class="fas fa-comment"></i>
+                    </span>
+                    <span class="nav-text">My Posts</span>
+                    <!-- <span class="nav-badge">
+                                            <b class="badge badge-pill gd-danger">10</b>
+                                        </span> -->
+                  </a>
+                </li>
+                <li class="nav-header d-flex">
+                  <div class="py-2 text-muted">Topics</div>
+                  <span class="flex"></span>
+                  <div ngbDropdown class="dropdown dropleft">
+                    <button ngbDropdownToggle data-toggle="dropdown" class="btn btn-sm btn-icon no-shadow no-bg">
+                      <i class="fas fa-plus"></i>
+                    </button>
+                    <div ngbDropdownMenu class="dropdown-menu w">
+                      <div class="p-3">
+                        <div class="input-group">
+                          <input
+                            type="text"
+                            class="form-control form-control-sm"
+                            id="newField"
+                            placeholder="New Topic"
+                            required
+                          />
+                          <span class="input-group-append">
+                            <button class="btn btn-white no-shadow btn-sm" type="button" id="newBtn">
+                              <i class="fas fa-check"></i>
+                            </button>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <a href="" class="link">
+                    <span class="nav-badge">
+                      <b class="badge badge-circle text-primary mx-1"></b>
+                    </span>
+                    <span class="nav-text name">Category</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="" class="link">
+                    <span class="nav-badge">
+                      <b class="badge badge-circle text-info mx-1"></b>
+                    </span>
+                    <span class="nav-text name">Phone</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="" class="link">
+                    <span class="nav-badge">
+                      <b class="badge badge-circle text-success mx-1"></b>
+                    </span>
+                    <span class="nav-text name">Apple</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="" class="link">
+                    <span class="nav-badge">
+                      <b class="badge badge-circle text-warning mx-1"></b>
+                    </span>
+                    <span class="nav-text name">Samsung</span>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+        <div class="col-sm-12 col-md-12 col-lg-10">
+          <div class="row row-sm pb-3">
+            <div class="col-12">
+              <div class="row row-sm">
+                <div style="min-width: 70px;" class="col-1">Sort By:</div>
+                <div style="min-width: 115px;" class="col-2">
+                  <a> HOT POSTS <i class="fas fa-fire"></i></a>
+                </div>
+                <div style="min-width: 144px;" class="col-1">
+                  <a>NEWEST <i class="fas fa-arrow-down"></i></a>
+                </div>
+                <div class="flex"></div>
+                <div class="col-4">
+                  <div class="p-2 px-3">
+                    <button class="btn btn-sm btn-block box-shadows btn-rounded gd-danger text-white" id="btn-new-mail">
+                      New Post
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row row-sm">
+            <div style="background-color: #1e2642; min-height: 100px;" class="col-12 p-3">
+              <div [ngsReveal]="{ reset: false }" class="card post-item">
+                <div class="card-header">
+                  <div class="d-sm-flex no-shrink">
+                    <a data-pjax-state="">
+                      <span class="w-56 avatar gd-primary" data-toggle-class="loading">
+                        <span class="avatar-status on b-white avatar-right"></span>
+                        <img src="https://mdbootstrap.com/img/Photos/Avatars/img%20(30).jpg" alt="." />
+                      </span>
+                    </a>
+                    <div class="px-sm-4 my-3 my-sm-0 flex">
+                      <h2 class="text-md">Jacqueline Reid</h2>
+                      <small class="d-block text-fade">Mobility Intel</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <p class="card-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+                    et dolore magna aliqua.
+                  </p>
+                </div>
+
+                <div class="row row-sm">
+                  <div class="col-2 pl-4"><p class="text-xs text-muted">13-09-2020 14:30:22- 1 hour ago</p></div>
+                  <div class="flex"></div>
+                  <div class="col-1">
+                    <p><i class="fas fa-comment-alt"> </i> 5</p>
+                  </div>
+                </div>
+              </div>
+              <div [ngsReveal]="{ reset: false }" class="card post-item">
+                <div class="card-header">
+                  <div class="d-sm-flex no-shrink">
+                    <a data-pjax-state="">
+                      <span class="w-56 avatar gd-primary" data-toggle-class="loading">
+                        <span class="avatar-status on b-white avatar-right"></span>
+                        <img src="https://mdbootstrap.com/img/Photos/Avatars/img%20(30).jpg" alt="." />
+                      </span>
+                    </a>
+                    <div class="px-sm-4 my-3 my-sm-0 flex">
+                      <h2 class="text-md">Jacqueline Reid</h2>
+                      <small class="d-block text-fade">Mobility Intel</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <p class="card-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+                    et dolore magna aliqua.
+                  </p>
+                </div>
+
+                <div class="row row-sm">
+                  <div class="col-2 pl-4"><p class="text-xs text-muted">13-09-2020 14:30:22- 1 hour ago</p></div>
+                  <div class="flex"></div>
+                  <div class="col-1">
+                    <p><i class="fas fa-comment-alt"> </i> 5</p>
+                  </div>
+                </div>
+              </div>
+              <div [ngsReveal]="{ reset: false }" class="card post-item">
+                <div class="card-header">
+                  <div class="d-sm-flex no-shrink">
+                    <a data-pjax-state="">
+                      <span class="w-56 avatar gd-primary" data-toggle-class="loading">
+                        <span class="avatar-status on b-white avatar-right"></span>
+                        <img src="https://mdbootstrap.com/img/Photos/Avatars/img%20(30).jpg" alt="." />
+                      </span>
+                    </a>
+                    <div class="px-sm-4 my-3 my-sm-0 flex">
+                      <h2 class="text-md">Jacqueline Reid</h2>
+                      <small class="d-block text-fade">Mobility Intel</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <p class="card-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+                    et dolore magna aliqua.
+                  </p>
+                </div>
+                <div class="row row-sm">
+                  <div class="col-2 pl-4"><p class="text-xs text-muted">13-09-2020 14:30:22- 1 hour ago</p></div>
+                  <div class="flex"></div>
+                  <div class="col-1">
+                    <p><i class="fas fa-comment-alt"> </i> 5</p>
+                  </div>
+                </div>
+              </div>
+              <div [ngsReveal]="{ reset: false }" class="card post-item">
+                <div class="card-header">
+                  <div class="d-sm-flex no-shrink">
+                    <a data-pjax-state="">
+                      <span class="w-56 avatar gd-primary" data-toggle-class="loading">
+                        <span class="avatar-status on b-white avatar-right"></span>
+                        <img src="https://mdbootstrap.com/img/Photos/Avatars/img%20(30).jpg" alt="." />
+                      </span>
+                    </a>
+                    <div class="px-sm-4 my-3 my-sm-0 flex">
+                      <h2 class="text-md">Jacqueline Reid</h2>
+                      <small class="d-block text-fade">Mobility Intel</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <p class="card-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+                    et dolore magna aliqua.
+                  </p>
+                </div>
+                <div class="row row-sm">
+                  <div class="col-2 pl-4"><p class="text-xs text-muted">13-09-2020 14:30:22- 1 hour ago</p></div>
+                  <div class="flex"></div>
+                  <div class="col-1">
+                    <p><i class="fas fa-comment-alt"> </i> 5</p>
+                  </div>
+                </div>
+              </div>
+              <div [ngsReveal]="{ reset: false }" class="card post-item">
+                <div class="card-header">
+                  <div class="d-sm-flex no-shrink">
+                    <a data-pjax-state="">
+                      <span class="w-56 avatar gd-primary" data-toggle-class="loading">
+                        <span class="avatar-status on b-white avatar-right"></span>
+                        <img src="https://mdbootstrap.com/img/Photos/Avatars/img%20(30).jpg" alt="." />
+                      </span>
+                    </a>
+                    <div class="px-sm-4 my-3 my-sm-0 flex">
+                      <h2 class="text-md">Jacqueline Reid</h2>
+                      <small class="d-block text-fade">Mobility Intel</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <p class="card-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+                    et dolore magna aliqua.
+                  </p>
+                </div>
+
+                <div class="row row-sm">
+                  <div class="col-2 pl-4"><p class="text-xs text-muted">13-09-2020 14:30:22- 1 hour ago</p></div>
+                  <div class="flex"></div>
+                  <div class="col-1">
+                    <p><i class="fas fa-comment-alt"> </i> 5</p>
+                  </div>
+                </div>
+              </div>
+              <div [ngsReveal]="{ reset: false }" class="card post-item">
+                <div class="card-header">
+                  <div class="d-sm-flex no-shrink">
+                    <a data-pjax-state="">
+                      <span class="w-56 avatar gd-primary" data-toggle-class="loading">
+                        <span class="avatar-status on b-white avatar-right"></span>
+                        <img src="https://mdbootstrap.com/img/Photos/Avatars/img%20(30).jpg" alt="." />
+                      </span>
+                    </a>
+                    <div class="px-sm-4 my-3 my-sm-0 flex">
+                      <h2 class="text-md">Jacqueline Reid</h2>
+                      <small class="d-block text-fade">Mobility Intel</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <p class="card-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+                    et dolore magna aliqua.
+                  </p>
+                </div>
+                <div class="row row-sm">
+                  <div class="col-2 pl-4"><p class="text-xs text-muted">13-09-2020 14:30:22- 1 hour ago</p></div>
+                  <div class="flex"></div>
+                  <div class="col-1">
+                    <p><i class="fas fa-comment-alt"> </i> 5</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

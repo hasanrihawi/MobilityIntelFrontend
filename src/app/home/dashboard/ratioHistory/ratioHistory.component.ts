@@ -138,8 +138,7 @@ export class RatioHistoryComponent implements OnInit {
       dateStr = null;
     } else {
       dateToSend = new Date(date.year, date.month - 1, date.day + 1, 0, 0, 0, 0);
-      console.log(date);
-      console.log(dateToSend);
+
       var json = JSON.stringify(dateToSend);
       var dateStr = JSON.parse(json);
     }

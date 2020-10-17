@@ -167,6 +167,7 @@ export class WatchListComponent implements OnInit {
       }
     });
   }
+
   resetWatchListFilters() {
     this.showEmptyValue = false;
     this.watchListUIItems = this.watchListitems;

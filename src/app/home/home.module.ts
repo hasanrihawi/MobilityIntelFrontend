@@ -30,7 +30,8 @@ import { RatioLiveComponent } from './dashboard/ratioLive/ratioLive.component';
 import { ProfileComponent } from './profile/profile.component';
 import { FaqComponent } from './faq/faq.component';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
-
+import { NetworkingComponent } from './networking/networking.component';
+import { AngularStickyThingsModule } from '@w11k/angular-sticky-things';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -50,6 +51,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     DataTablesModule,
     NgApexchartsModule,
     NgxSkeletonLoaderModule,
+    AngularStickyThingsModule,
   ],
   declarations: [
     HomeComponent,
@@ -64,6 +66,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     RatioHistoryComponent,
     ProfileComponent,
     FaqComponent,
+    NetworkingComponent,
   ],
   providers: [
     DashboardService,

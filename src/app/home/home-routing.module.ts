@@ -7,6 +7,7 @@ import { ProductsComponent } from './products/products.component';
 import { HomeComponent } from './dashboard/home.component';
 import { ProfileComponent } from './profile/profile.component';
 import { FaqComponent } from './faq/faq.component';
+import { NetworkingComponent } from './networking/networking.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -18,6 +19,9 @@ const routes: Routes = [
     { path: 'profile', component: ProfileComponent, data: { title: extract('Mobility Intel - Profile') } },
   ]),
   Shell.childRoutes([{ path: 'faq', component: FaqComponent, data: { title: extract('Mobility Intel - FAQ') } }]),
+  Shell.childRoutes([
+    { path: 'networking', component: NetworkingComponent, data: { title: extract('Mobility Intel - Networking') } },
+  ]),
 ];
 
 @NgModule({
