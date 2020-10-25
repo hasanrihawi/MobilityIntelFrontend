@@ -14,6 +14,7 @@ export class ISearchCriteria {
   maxPrice: number;
   attributeCriteria: IAttributeCriteria[];
   orderByCriteria: IOrderByCriteria;
+  topicName?: string;
 }
 
 export class IAttributeCriteria {

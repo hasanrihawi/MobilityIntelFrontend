@@ -8,7 +8,7 @@ import { HomeRoutingModule } from './home-routing.module';
 import { NgsRevealModule } from 'ngx-scrollreveal';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgxSpinnerModule } from 'ngx-spinner';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SlickCarouselModule } from 'ngx-slick-carousel';
 import { ProductsComponent } from './products/products.component';
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
@@ -30,8 +30,14 @@ import { RatioLiveComponent } from './dashboard/ratioLive/ratioLive.component';
 import { ProfileComponent } from './profile/profile.component';
 import { FaqComponent } from './faq/faq.component';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
-import { NetworkingComponent } from './networking/networking.component';
 import { AngularStickyThingsModule } from '@w11k/angular-sticky-things';
+import { PostComponent } from './networking/post/post.component';
+import { PostReplyComponent } from './networking/post-reply/post-reply.component';
+import { NetworkingComponent } from './networking/networking.component';
+import { GlobalPostsComponent } from './networking/global-posts/global-posts.component';
+import { PostDetailsComponent } from './networking/post-details/post-details.component';
+import { MyPostsComponent } from './networking/my-posts/my-posts.component';
+import { NewPostComponent } from './networking/new-post/new-post.component';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -52,6 +58,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     NgApexchartsModule,
     NgxSkeletonLoaderModule,
     AngularStickyThingsModule,
+    ReactiveFormsModule,
   ],
   declarations: [
     HomeComponent,
@@ -67,6 +74,12 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     ProfileComponent,
     FaqComponent,
     NetworkingComponent,
+    PostComponent,
+    PostReplyComponent,
+    GlobalPostsComponent,
+    PostDetailsComponent,
+    MyPostsComponent,
+    NewPostComponent,
   ],
   providers: [
     DashboardService,

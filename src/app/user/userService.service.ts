@@ -4,8 +4,8 @@ import { Observable, of, throwError, from } from 'rxjs';
 import { retry, catchError, retryWhen, take, delay, concatMap, map, shareReplay, tap } from 'rxjs/operators';
 import { environment } from '@env/environment';
 import { AuthService } from '@app/auth/auth.service';
-import { IUser } from './user.model';
 import { Time } from '@angular/common';
+import { IUser } from './user.model';
 
 @Injectable({
   providedIn: 'root',
@@ -20,7 +20,6 @@ export class UserService {
       'Content-Type': 'application/json',
     }),
   };
-
   getUser$(withCache: boolean = true): Observable<IUser> {
     console.log('user', this.currentUser);
     if (withCache)

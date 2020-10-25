@@ -2,6 +2,7 @@ import { Routes, Route } from '@angular/router';
 
 import { ShellComponent } from './shell.component';
 import { AuthGuard } from '@app/auth/authentication.guard';
+import { NetworkingComponent } from '@app/home/networking/networking.component';
 
 /**
  * Provides helper methods to create routes.

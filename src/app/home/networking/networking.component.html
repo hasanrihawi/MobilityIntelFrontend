@@ -3,7 +3,7 @@
     <div class="padding d-flex">
       <div class="page-title">
         <h2 class="text-md text-highlight">Networking</h2>
-        <small class="text-muted">All about Comunication.. Sharing ideas.. Agreements,,</small>
+        <small class="text-muted">All About Comunication.. Sharing Ideas.. Agreements,,</small>
       </div>
     </div>
   </div>
@@ -16,25 +16,19 @@
             <nav class="nav-active-text-primary" data-nav>
               <ul class="nav">
                 <li>
-                  <a href="">
+                  <a [routerLink]="['./global']">
                     <span class="nav-icon">
                       <i class="fas fa-globe-americas"></i>
                     </span>
                     <span class="nav-text">Global</span>
-                    <!-- <span class="nav-badge">
-                                            <b class="badge badge-pill gd-info">9</b>
-                                        </span> -->
                   </a>
                 </li>
                 <li>
-                  <a href="">
+                  <a [routerLink]="['./mypost']">
                     <span class="nav-icon">
                       <i class="fas fa-comment"></i>
                     </span>
                     <span class="nav-text">My Posts</span>
-                    <!-- <span class="nav-badge">
-                                            <b class="badge badge-pill gd-danger">10</b>
-                                        </span> -->
                   </a>
                 </li>
                 <li class="nav-header d-flex">
@@ -64,36 +58,12 @@
                     </div>
                   </div>
                 </li>
-                <li>
-                  <a href="" class="link">
+                <li *ngFor="let item of tobics | async">
+                  <a (click)="addToNetworkFilter(item.name)" class="link">
                     <span class="nav-badge">
                       <b class="badge badge-circle text-primary mx-1"></b>
                     </span>
-                    <span class="nav-text name">Category</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="" class="link">
-                    <span class="nav-badge">
-                      <b class="badge badge-circle text-info mx-1"></b>
-                    </span>
-                    <span class="nav-text name">Phone</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="" class="link">
-                    <span class="nav-badge">
-                      <b class="badge badge-circle text-success mx-1"></b>
-                    </span>
-                    <span class="nav-text name">Apple</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="" class="link">
-                    <span class="nav-badge">
-                      <b class="badge badge-circle text-warning mx-1"></b>
-                    </span>
-                    <span class="nav-text name">Samsung</span>
+                    <span class="nav-text name">{{ item.name }}</span>
                   </a>
                 </li>
               </ul>
@@ -104,203 +74,92 @@
           <div class="row row-sm pb-3">
             <div class="col-12">
               <div class="row row-sm">
-                <div style="min-width: 70px;" class="col-1">Sort By:</div>
+                <div style="min-width: 70px;" class="col-1 d-none d-lg-block">Sort By:</div>
                 <div style="min-width: 115px;" class="col-2">
                   <a> HOT POSTS <i class="fas fa-fire"></i></a>
                 </div>
                 <div style="min-width: 144px;" class="col-1">
                   <a>NEWEST <i class="fas fa-arrow-down"></i></a>
                 </div>
-                <div class="flex"></div>
-                <div class="col-4">
-                  <div class="p-2 px-3">
-                    <button class="btn btn-sm btn-block box-shadows btn-rounded gd-danger text-white" id="btn-new-mail">
-                      New Post
-                    </button>
-                  </div>
+                <div class="flex d-none d-lg-block"></div>
+                <div class="col-3">
+                  <button
+                    [routerLink]="['./newPost']"
+                    class="btn btn-sm btn-block box-shadows btn-rounded gd-danger text-white"
+                    id="btn-new-mail"
+                  >
+                    New Post
+                  </button>
                 </div>
               </div>
             </div>
           </div>
           <div class="row row-sm">
             <div style="background-color: #1e2642; min-height: 100px;" class="col-12 p-3">
-              <div [ngsReveal]="{ reset: false }" class="card post-item">
-                <div class="card-header">
-                  <div class="d-sm-flex no-shrink">
-                    <a data-pjax-state="">
-                      <span class="w-56 avatar gd-primary" data-toggle-class="loading">
-                        <span class="avatar-status on b-white avatar-right"></span>
-                        <img src="https://mdbootstrap.com/img/Photos/Avatars/img%20(30).jpg" alt="." />
-                      </span>
-                    </a>
-                    <div class="px-sm-4 my-3 my-sm-0 flex">
-                      <h2 class="text-md">Jacqueline Reid</h2>
-                      <small class="d-block text-fade">Mobility Intel</small>
+              <router-outlet></router-outlet>
+              <!-- <app-post></app-post>
+              <div class="replyPost">
+                <ul class="timeline">
+                  <li class="timeline-inverted">
+                    <div class="timeline-badge"><i class="glyphicon glyphicon-check"></i></div>
+                    <div class="timeline-panel">
+                      <app-post-reply></app-post-reply>
+                    </div>
+                  </li>
+                  <li class="timeline-inverted">
+                    <div class="timeline-badge warning"><i class="glyphicon glyphicon-credit-card"></i></div>
+                    <div class="timeline-panel">
+                      <app-post-reply></app-post-reply>
+                    </div>
+                  </li>
+                  <li class="timeline-inverted">
+                    <div class="timeline-badge danger"><i class="glyphicon glyphicon-credit-card"></i></div>
+                    <div class="timeline-panel">
+                      <app-post-reply></app-post-reply>
+                    </div>
+                  </li>
+                  <li class="timeline-inverted">
+                    <div class="timeline-badge info"><i class="glyphicon glyphicon-floppy-disk"></i></div>
+                    <div class="timeline-panel">
+                      <app-post-reply></app-post-reply>
+                    </div>
+                  </li>
+                  <li class="timeline-inverted">
+                    <div class="timeline-badge info"><i class="glyphicon glyphicon-floppy-disk"></i></div>
+                    <div class="timeline-panel">
+                      <app-post-reply></app-post-reply>
+                    </div>
+                  </li>
+                  <li class="timeline-inverted">
+                    <div class="timeline-badge info"><i class="glyphicon glyphicon-floppy-disk"></i></div>
+                    <div class="timeline-panel">
+                      <app-post-reply></app-post-reply>
+                    </div>
+                  </li>
+                  <li class="timeline-inverted">
+                    <div class="timeline-badge success"><i class="glyphicon glyphicon-thumbs-up"></i></div>
+                    <div class="timeline-panel">
+                      <app-post-reply></app-post-reply>
+                    </div>
+                  </li>
+                </ul>
+                <div class="card gedf-card " [ngsReveal]="{ reset: false }">
+                  <div class="card-body">
+                    <div class="tab-pane fade show active" id="posts" role="tabpanel" aria-labelledby="posts-tab">
+                      <div class="form-group">
+                        <label class="sr-only" for="message">post</label>
+                        <textarea class="form-control" id="message" rows="3"
+                          placeholder="What are you thinking?"></textarea>
+                      </div>
+                    </div>
+                    <div class="btn-toolbar justify-content-between">
+                      <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">reply</button>
+                      </div>
                     </div>
                   </div>
                 </div>
-                <div class="card-body">
-                  <p class="card-text">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
-                    et dolore magna aliqua.
-                  </p>
-                </div>
-
-                <div class="row row-sm">
-                  <div class="col-2 pl-4"><p class="text-xs text-muted">13-09-2020 14:30:22- 1 hour ago</p></div>
-                  <div class="flex"></div>
-                  <div class="col-1">
-                    <p><i class="fas fa-comment-alt"> </i> 5</p>
-                  </div>
-                </div>
-              </div>
-              <div [ngsReveal]="{ reset: false }" class="card post-item">
-                <div class="card-header">
-                  <div class="d-sm-flex no-shrink">
-                    <a data-pjax-state="">
-                      <span class="w-56 avatar gd-primary" data-toggle-class="loading">
-                        <span class="avatar-status on b-white avatar-right"></span>
-                        <img src="https://mdbootstrap.com/img/Photos/Avatars/img%20(30).jpg" alt="." />
-                      </span>
-                    </a>
-                    <div class="px-sm-4 my-3 my-sm-0 flex">
-                      <h2 class="text-md">Jacqueline Reid</h2>
-                      <small class="d-block text-fade">Mobility Intel</small>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-body">
-                  <p class="card-text">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
-                    et dolore magna aliqua.
-                  </p>
-                </div>
-
-                <div class="row row-sm">
-                  <div class="col-2 pl-4"><p class="text-xs text-muted">13-09-2020 14:30:22- 1 hour ago</p></div>
-                  <div class="flex"></div>
-                  <div class="col-1">
-                    <p><i class="fas fa-comment-alt"> </i> 5</p>
-                  </div>
-                </div>
-              </div>
-              <div [ngsReveal]="{ reset: false }" class="card post-item">
-                <div class="card-header">
-                  <div class="d-sm-flex no-shrink">
-                    <a data-pjax-state="">
-                      <span class="w-56 avatar gd-primary" data-toggle-class="loading">
-                        <span class="avatar-status on b-white avatar-right"></span>
-                        <img src="https://mdbootstrap.com/img/Photos/Avatars/img%20(30).jpg" alt="." />
-                      </span>
-                    </a>
-                    <div class="px-sm-4 my-3 my-sm-0 flex">
-                      <h2 class="text-md">Jacqueline Reid</h2>
-                      <small class="d-block text-fade">Mobility Intel</small>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-body">
-                  <p class="card-text">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
-                    et dolore magna aliqua.
-                  </p>
-                </div>
-                <div class="row row-sm">
-                  <div class="col-2 pl-4"><p class="text-xs text-muted">13-09-2020 14:30:22- 1 hour ago</p></div>
-                  <div class="flex"></div>
-                  <div class="col-1">
-                    <p><i class="fas fa-comment-alt"> </i> 5</p>
-                  </div>
-                </div>
-              </div>
-              <div [ngsReveal]="{ reset: false }" class="card post-item">
-                <div class="card-header">
-                  <div class="d-sm-flex no-shrink">
-                    <a data-pjax-state="">
-                      <span class="w-56 avatar gd-primary" data-toggle-class="loading">
-                        <span class="avatar-status on b-white avatar-right"></span>
-                        <img src="https://mdbootstrap.com/img/Photos/Avatars/img%20(30).jpg" alt="." />
-                      </span>
-                    </a>
-                    <div class="px-sm-4 my-3 my-sm-0 flex">
-                      <h2 class="text-md">Jacqueline Reid</h2>
-                      <small class="d-block text-fade">Mobility Intel</small>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-body">
-                  <p class="card-text">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
-                    et dolore magna aliqua.
-                  </p>
-                </div>
-                <div class="row row-sm">
-                  <div class="col-2 pl-4"><p class="text-xs text-muted">13-09-2020 14:30:22- 1 hour ago</p></div>
-                  <div class="flex"></div>
-                  <div class="col-1">
-                    <p><i class="fas fa-comment-alt"> </i> 5</p>
-                  </div>
-                </div>
-              </div>
-              <div [ngsReveal]="{ reset: false }" class="card post-item">
-                <div class="card-header">
-                  <div class="d-sm-flex no-shrink">
-                    <a data-pjax-state="">
-                      <span class="w-56 avatar gd-primary" data-toggle-class="loading">
-                        <span class="avatar-status on b-white avatar-right"></span>
-                        <img src="https://mdbootstrap.com/img/Photos/Avatars/img%20(30).jpg" alt="." />
-                      </span>
-                    </a>
-                    <div class="px-sm-4 my-3 my-sm-0 flex">
-                      <h2 class="text-md">Jacqueline Reid</h2>
-                      <small class="d-block text-fade">Mobility Intel</small>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-body">
-                  <p class="card-text">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
-                    et dolore magna aliqua.
-                  </p>
-                </div>
-
-                <div class="row row-sm">
-                  <div class="col-2 pl-4"><p class="text-xs text-muted">13-09-2020 14:30:22- 1 hour ago</p></div>
-                  <div class="flex"></div>
-                  <div class="col-1">
-                    <p><i class="fas fa-comment-alt"> </i> 5</p>
-                  </div>
-                </div>
-              </div>
-              <div [ngsReveal]="{ reset: false }" class="card post-item">
-                <div class="card-header">
-                  <div class="d-sm-flex no-shrink">
-                    <a data-pjax-state="">
-                      <span class="w-56 avatar gd-primary" data-toggle-class="loading">
-                        <span class="avatar-status on b-white avatar-right"></span>
-                        <img src="https://mdbootstrap.com/img/Photos/Avatars/img%20(30).jpg" alt="." />
-                      </span>
-                    </a>
-                    <div class="px-sm-4 my-3 my-sm-0 flex">
-                      <h2 class="text-md">Jacqueline Reid</h2>
-                      <small class="d-block text-fade">Mobility Intel</small>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-body">
-                  <p class="card-text">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
-                    et dolore magna aliqua.
-                  </p>
-                </div>
-                <div class="row row-sm">
-                  <div class="col-2 pl-4"><p class="text-xs text-muted">13-09-2020 14:30:22- 1 hour ago</p></div>
-                  <div class="flex"></div>
-                  <div class="col-1">
-                    <p><i class="fas fa-comment-alt"> </i> 5</p>
-                  </div>
-                </div>
-              </div>
+              </div> -->
             </div>
           </div>
         </div>

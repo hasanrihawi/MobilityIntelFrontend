@@ -1,0 +1,36 @@
+<app-post [data]="postsToShow"></app-post>
+<div class="replyPost">
+  <ul class="timeline">
+    <li *ngFor="let item of postsToShow.comments" class="timeline-inverted">
+      <div class="timeline-badge"><i class="glyphicon glyphicon-check"></i></div>
+      <div class="timeline-panel">
+        <app-post-reply [data]="item"></app-post-reply>
+      </div>
+    </li>
+  </ul>
+  <div class="card gedf-card" [ngsReveal]="{ reset: false }">
+    <form [formGroup]="replyForm" (ngSubmit)="onSubmit()">
+      <div class="card-body">
+        <div class="tab-pane fade show active" id="posts" role="tabpanel" aria-labelledby="posts-tab">
+          <div class="form-group">
+            <label class="sr-only" for="message">post</label>
+            <textarea
+              formControlName="message"
+              class="form-control"
+              rows="3"
+              placeholder="What are you thinking?"
+            ></textarea>
+            <div *ngIf="submitted && replyFormControles.message.errors" class="invalid-feedback">
+              <div *ngIf="replyFormControles.message.errors.required">*Please enter reply message before sending</div>
+            </div>
+          </div>
+        </div>
+        <div class="btn-toolbar justify-content-between">
+          <div class="btn-group">
+            <button class="btn btn-primary">Reply</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

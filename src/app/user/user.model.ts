@@ -9,6 +9,7 @@ export class IUser {
   phoneNumber?: string;
   phoneNumberVerified?: boolean;
   imageUrl?: string;
+  businessName?: string;
 }
 
 export class IBusiness {

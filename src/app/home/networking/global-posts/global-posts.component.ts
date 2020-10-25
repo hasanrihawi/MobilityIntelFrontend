@@ -1,0 +1,33 @@
+import { Component, OnInit } from '@angular/core';
+import { NetworkingService } from '../networking.service';
+import { IPost } from '../models/post.model';
+import { ActivatedRoute } from '@angular/router';
+import { ISearchCriteria } from '@app/home/models/searchCriteria.model';
+
+@Component({
+  selector: 'app-global-posts',
+  templateUrl: './global-posts.component.html',
+  styleUrls: ['./global-posts.component.scss'],
+})
+export class GlobalPostsComponent implements OnInit {
+  postsToShow: IPost[] = [];
+  constructor(private networkingService: NetworkingService, private route: ActivatedRoute) {}
+
+  ngOnInit(): void {
+    this.route.params.subscribe((g) => {
+      var items = g.items?.toString();
+      if (items) {
+        items.split(',');
+        this.globalSearchCriteria.topicName = items;
+      } else this.globalSearchCriteria.topicName = null;
+      this.getData();
+    });
+    this.getData();
+  }
+  globalSearchCriteria: ISearchCriteria = new ISearchCriteria();
+  getData() {
+    this.networkingService.filterPosts$(this.globalSearchCriteria).subscribe((g) => {
+      this.postsToShow = g.result;
+    });
+  }
+}

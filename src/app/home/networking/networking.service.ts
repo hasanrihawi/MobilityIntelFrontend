@@ -1,0 +1,70 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { Observable, of, throwError, timer, from, Subject } from 'rxjs';
+import { catchError, map, shareReplay } from 'rxjs/operators';
+import { environment } from '@env/environment';
+import { WatchListItem } from '../models/watchList.model';
+import { IEditionHourlyForReturn, IWatchListChart, IWatchListChartResponse } from '../models/historyHourly.model';
+import { IRatioLiveItem } from '../models/ratioLiveItems.model';
+import { IPostResponse, IPost, IReplyRequest, IComments, IPostRequest, ITopic } from './models/post.model';
+import { ISearchCriteria } from '../models/searchCriteria.model';
+
+const route = {
+  post: () => '/posts',
+  postById: (id: string) => '/posts/id',
+  comment: () => '/Comments',
+  topics: () => '/Tobics',
+};
+@Injectable({
+  providedIn: 'root',
+})
+export class NetworkingService {
+  constructor(private http: HttpClient) {}
+  httpOptions = {
+    headers: new HttpHeaders({
+      'Content-Type': 'application/json',
+    }),
+  };
+
+  getPosts$(): Observable<IPostResponse> {
+    return this.http.get<IPostResponse>(environment.serverUrl + route.post(), this.httpOptions).pipe(
+      map((body: any) => body),
+      shareReplay(1),
+      catchError(() => of('Error, could not load data from api'))
+    );
+  }
+  filterPosts$(context: ISearchCriteria): Observable<IPostResponse> {
+    return this.http.post<IPostResponse>(environment.serverUrl + route.post(), context, this.httpOptions).pipe(
+      map((body: any) => body),
+      shareReplay(1),
+      catchError(() => of('Error, could not load data from api'))
+    );
+  }
+
+  getPostById$(id: string): Observable<IPost> {
+    return this.http.get<IPost>(environment.serverUrl + route.postById(id), this.httpOptions).pipe(
+      map((body: any) => body),
+      catchError(() => of('Error, could not load data from api'))
+    );
+  }
+
+  postReplyById$(context: IReplyRequest): Observable<IComments> {
+    return this.http
+      .put<IComments>(environment.serverUrl + route.comment(), context, this.httpOptions)
+      .pipe(map((body: any) => body));
+  }
+
+  newPost$(context: IPostRequest): Observable<IPost> {
+    return this.http
+      .put<IPost>(environment.serverUrl + route.post(), context, this.httpOptions)
+      .pipe(map((body: any) => body));
+  }
+
+  getTobics$(): Observable<ITopic[]> {
+    return this.http.get<ITopic[]>(environment.serverUrl + route.topics(), this.httpOptions).pipe(
+      map((body: any) => body),
+      shareReplay(1),
+      catchError(() => of('Error, could not load data from api'))
+    );
+  }
+}

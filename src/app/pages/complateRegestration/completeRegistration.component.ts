@@ -47,7 +47,6 @@ export class CompleteRegistrationComponent implements OnInit {
       agreement: [false, Validators.requiredTrue],
     });
     this.authService.getUser$().subscribe((f) => {
-      console.log(f);
       this.personalRegisterForm.setValue({
         fullName: f['name'],
         phone: '',

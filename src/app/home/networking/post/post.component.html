@@ -1,0 +1,35 @@
+<div [ngsReveal]="{ reset: false }" class="card post-item">
+  <div class="card-header">
+    <div class="d-sm-flex no-shrink">
+      <a data-pjax-state="">
+        <span class="w-56 avatar gd-primary" data-toggle-class="loading">
+          <span class="avatar-status on b-white avatar-right"></span>
+          <img src="{{ data.user?.imageUrl }}" alt="." />
+        </span>
+      </a>
+      <div class="px-sm-4 my-3 my-sm-0 flex">
+        <h2 class="text-md">{{ data.user?.fullName }}</h2>
+        <small class="d-block text-fade">{{ data.user?.businessName }}</small>
+      </div>
+      <div style="float: right;" class="">
+        <p class="text-xs text-muted">{{ data.createdDate }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <p class="card-text">
+      {{ data.description }}
+    </p>
+  </div>
+  <div class="row row-sm">
+    <div class="col-lg-2 col-sm-8 pl-4">
+      <span *ngFor="let topic of data.topics">#{{ topic.name }}</span>
+    </div>
+    <div class="flex"></div>
+    <div class="col-lg-1 col-sm-3 pb-2">
+      <a [routerLink]="['../details', { id: data.referenceId }]"
+        ><i class="fas fa-comment-alt"> </i> {{ data.comments?.length }}</a
+      >
+    </div>
+  </div>
+</div>

@@ -142,6 +142,7 @@ export class AuthService {
         //   );
         // var tokenParameters = this.parseJwt(token);
         this.cookieService.set('pic', user.picture);
+        localStorage.setItem('user', JSON.stringify(user));
         // if (!tokenParameters["https://mobilityintel.com/businessName"]) {
         //   this.router.navigate(['/completeRegistration']);
         // }

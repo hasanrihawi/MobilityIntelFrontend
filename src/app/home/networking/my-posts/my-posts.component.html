@@ -1,0 +1,5 @@
+<div *ngIf="postsToShow">
+  <div *ngFor="let item of postsToShow">
+    <app-post [data]="item"></app-post>
+  </div>
+</div>
