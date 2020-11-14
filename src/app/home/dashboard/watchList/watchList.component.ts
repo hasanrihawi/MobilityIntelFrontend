@@ -81,6 +81,15 @@ export class WatchListComponent implements OnInit {
       });
   }
 
+  onDeleteItem(item: WatchListItem) {
+    this.watchListUIItems = this.watchListUIItems.filter((r) => r.referenceId != item.referenceId);
+    this.watchListitems = this.watchListitems.filter((r) => r.referenceId != item.referenceId);
+    this.watchListCatFilterItems = this.watchListCatFilterItems.filter((r) => r.referenceId != item.referenceId);
+    if (this.watchListUIItems.length == 0) {
+      this.showEmptyValue = true;
+    }
+  }
+
   addToWatchListChart(edition: WatchListItem) {
     if (edition.isExistInWatchChart) {
       this.dashboardService.removeFromWatchChartEvent.next(edition.referenceId);

@@ -115,6 +115,8 @@
             <tr
               *ngFor="let item of watchListUIItems; let i = index"
               watch-list-item
+              (onDelete)="onDeleteItem($event)"
+              (onAddToChart)="addToWatchListChart($event)"
               [showUpdateWatchList]="showUpdateWatchList"
               [item]="item"
             ></tr>
