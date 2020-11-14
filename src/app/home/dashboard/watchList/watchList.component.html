@@ -112,60 +112,12 @@
       <perfect-scrollbar [ngClass]="{ extendedWatchlist: uiExtend, collapesedWatchlist: !uiExtend }">
         <table class="table table-theme v-middle m-0">
           <tbody>
-            <tr *ngFor="let item of watchListUIItems; let i = index">
-              <td *ngIf="showUpdateWatchList" style="width: 15px; text-align: center;">
-                <div>
-                  <label class="ui-check m-0 ui-check-rounded ui-check-md">
-                    <input type="checkbox" name="id" value="{{ item.referenceId }}" />
-                    <i></i>
-                  </label>
-                </div>
-              </td>
-              <td>
-                <div class="flex">
-                  <span class="item-title text-color bold">{{ getProductName(item.name) }}</span>
-                  <div class="item-except text-sm">
-                    <span class="text-color"> {{ getSpecValues(item.name) }}</span>
-                  </div>
-                  <div class="item-except text-sm">
-                    <span class="brand_color"> {{ item.brandName }}</span> /
-                    <span class="category_color">{{ item.categoryName }}</span>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <span class="item-company ajax text-highlight font-weight-500"> ${{ item.currentAverage }} </span>
-                <div
-                  [ngClass]="{ 'text-success': item.ratio >= 0, 'text-danger': item.ratio < 0 }"
-                  class="item-except text-sm"
-                >
-                  <span *ngIf="item?.ratio > 0">+</span>{{ calculateRatio(item.open, item.ratio) }} ({{ item.ratio }}%)
-                </div>
-              </td>
-              <td>
-                <span [ngClass]="{ 'text-success': item.ratio >= 0, 'text-danger': item.ratio < 0 }" class="h-1x">
-                  <strong style="font-weight: bolder; font-size: larger;">
-                    <i *ngIf="item?.ratio >= 0" class="fas fa-chevron-up"></i>
-                    <i *ngIf="item?.ratio < 0" class="fas fa-chevron-down"></i>
-                  </strong>
-                </span>
-              </td>
-              <td>
-                <span
-                  [ngClass]="{ 'text-primary': item.isExistInWatchChart, 'text-white': !item.isExistInWatchChart }"
-                  class="h-1x"
-                >
-                  <strong style="font-weight: bolder; font-size: larger;">
-                    <a (click)="addToWatchListChart(item)"> <i class="fas fa-chart-line"></i></a>
-                  </strong>
-                </span>
-              </td>
-              <td *ngIf="showUpdateWatchList">
-                <strong style="font-weight: bolder; font-size: larger;">
-                  <a (click)="removeFromWatchlist(item.referenceId)"> <i class="fas fa-trash-alt"></i></a>
-                </strong>
-              </td>
-            </tr>
+            <tr
+              *ngFor="let item of watchListUIItems; let i = index"
+              watch-list-item
+              [showUpdateWatchList]="showUpdateWatchList"
+              [item]="item"
+            ></tr>
             <tr *ngIf="isLoading">
               <td style="width: 200px;">
                 <div class="flex">
