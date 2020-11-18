@@ -38,7 +38,7 @@ import { GlobalPostsComponent } from './networking/global-posts/global-posts.com
 import { PostDetailsComponent } from './networking/post-details/post-details.component';
 import { MyPostsComponent } from './networking/my-posts/my-posts.component';
 import { NewPostComponent } from './networking/new-post/new-post.component';
-
+import { WatchListItemComponent } from './dashboard/watchList/watch-list-item/watch-list-item.component';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -69,6 +69,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     ProductRowComponent,
     FilterByPipe,
     WatchListComponent,
+    WatchListItemComponent,
     ComparisonChartComponent,
     RatioLiveComponent,
     RatioHistoryComponent,

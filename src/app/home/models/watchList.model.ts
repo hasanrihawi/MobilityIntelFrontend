@@ -6,12 +6,13 @@ export class WatchList {
 export class WatchListItem {
   referenceId: string;
   name: string;
-  open: string;
-  close: string;
+  open: number;
+  close: number;
   highest: string;
   lowest: string;
   currentAverage: string;
-  ratio: string;
+  gradeAverage: string[];
+  ratio: number;
   brandName: string;
   categoryName: string;
   attributes: string[];
