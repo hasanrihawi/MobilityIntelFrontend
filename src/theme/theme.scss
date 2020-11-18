@@ -86,14 +86,17 @@
   0% {
     -webkit-transform: rotate(0deg);
   }
+
   100% {
     -webkit-transform: rotate(359deg);
   }
 }
+
 @keyframes pace-theme-corner-indicator-spin {
   0% {
     transform: rotate(0deg);
   }
+
   100% {
     transform: rotate(359deg);
   }
@@ -102,6 +105,7 @@
 .ui-check input:checked + i {
   background-color: #1ed300;
 }
+
 .ui-check input + i {
   background-color: #fff;
 }
@@ -114,16 +118,20 @@
 .bg-dark .ps__thumb-y {
   background-color: #364374 !important;
 }
+
 .bold {
   font-weight: bold;
 }
+
 .bg-dark .small-green-font {
   color: #79de4a;
   font-size: 10px;
 }
+
 .small-font {
   font-size: 12px;
 }
+
 .font12 {
   font-size: 12px !important;
 }
@@ -137,9 +145,11 @@
   color: #b9c0d3;
   border: 1px solid #374164;
 }
+
 #datatable_info {
   color: #b9c0d3 !important;
 }
+
 #datatable_paginate a:hover {
   background-color: #79de4a !important;
   color: #374164 !important;
@@ -216,9 +226,11 @@ table.dataTable tbody tr {
 .brand_color {
   color: #f54394;
 }
+
 .bg-dark .category_color {
   color: #f4c414;
 }
+
 .category_color {
   color: #192039;
 }
@@ -228,9 +240,11 @@ table.dataTable tbody tr {
   bottom: 0px;
   width: 100%;
 }
+
 .belowButton {
   background-color: #9c27b0;
 }
+
 .bg-dark .belowButton {
   background-color: #283561;
 }
@@ -246,6 +260,7 @@ table.dataTable tbody tr {
 .bg-light {
   background-color: #fff !important;
 }
+
 .ui-check > i {
   left: 1px;
 }
@@ -312,31 +327,42 @@ html {
 .chart1 {
   background-color: #ffc107 !important;
 }
+
 .chart2 {
   background-color: #2196f3 !important;
 }
+
 .chart3 {
   background-color: #4caf50 !important;
 }
+
 .chart4 {
   background-color: #f54394 !important;
 }
+
 .chart5 {
   background-color: #14bae4 !important;
 }
 
 #overlay {
-  position: fixed; /* Sit on top of the page content */
-  display: block; /* Hidden by default */
-  width: 100%; /* Full width (cover the whole page) */
-  height: 100%; /* Full height (cover the whole page) */
+  position: fixed;
+  /* Sit on top of the page content */
+  display: block;
+  /* Hidden by default */
+  width: 100%;
+  /* Full width (cover the whole page) */
+  height: 100%;
+  /* Full height (cover the whole page) */
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
-  z-index: 2; /* Specify a stack order in case you're using a different order for other elements */
-  cursor: pointer; /* Add a pointer on hover */
+  background-color: rgba(0, 0, 0, 0.5);
+  /* Black background with opacity */
+  z-index: 2;
+  /* Specify a stack order in case you're using a different order for other elements */
+  cursor: pointer;
+  /* Add a pointer on hover */
 }
 
 .modal2 {
@@ -353,9 +379,11 @@ html {
   border-radius: 5px;
   cursor: pointer;
   /* needed styles for the overlay */
-  z-index: 10000; /* keep on top of other elements on the page */
+  z-index: 10000;
+  /* keep on top of other elements on the page */
   box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
 }
+
 .modal2 div {
   padding-top: 60px;
   padding-left: 10px;
@@ -365,17 +393,21 @@ html {
 .bg-dark .apexcharts-legend-text {
   color: #fff !important;
 }
+
 .bg-dark ngb-datepicker .btn-light {
   color: inherit !important;
 }
+
 ngb-dp-header {
   background-color: inherit !important;
 }
+
 .bg-dark ngx-skeleton-loader .loader {
   border-radius: 5px;
   height: 10px !important;
   background-color: #192039 !important;
 }
+
 ngx-skeleton-loader .loader {
   border-radius: 5px;
   height: 10px !important;
@@ -393,9 +425,25 @@ ngx-skeleton-loader .loader {
 .text-xs {
   font-size: 9px;
 }
+
 .post-item {
   background-color: #192039 !important;
 }
+
 .reply-item {
   background-color: #303a5f !important;
+}
+
+.bg-dark .select2-container--default .select2-selection--multiple .select2-selection__choice {
+  background-color: transparent !important;
+}
+
+.bg-dark .networkingBackground {
+  background-color: #1e2642;
+  min-height: 100px;
+}
+
+.networkingBackground {
+  background-color: #e6e6e6;
+  min-height: 100px;
 }

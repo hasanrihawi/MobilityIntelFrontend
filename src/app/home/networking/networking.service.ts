@@ -7,7 +7,7 @@ import { WatchListItem } from '../models/watchList.model';
 import { IEditionHourlyForReturn, IWatchListChart, IWatchListChartResponse } from '../models/historyHourly.model';
 import { IRatioLiveItem } from '../models/ratioLiveItems.model';
 import { IPostResponse, IPost, IReplyRequest, IComments, IPostRequest, ITopic } from './models/post.model';
-import { ISearchCriteria } from '../models/searchCriteria.model';
+import { IOrderByCriteria, ISearchCriteria } from '../models/searchCriteria.model';
 
 const route = {
   post: () => '/posts',
@@ -34,6 +34,12 @@ export class NetworkingService {
     );
   }
   filterPosts$(context: ISearchCriteria): Observable<IPostResponse> {
+    if (!context.orderByCriteria) {
+      context.orderByCriteria = new IOrderByCriteria();
+      context.orderByCriteria.keyword = 'NONE';
+      context.orderByCriteria.sortType = 'Desc';
+    }
+
     return this.http.post<IPostResponse>(environment.serverUrl + route.post(), context, this.httpOptions).pipe(
       map((body: any) => body),
       shareReplay(1),
