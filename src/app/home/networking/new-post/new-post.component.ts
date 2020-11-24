@@ -27,7 +27,7 @@ export class NewPostComponent implements OnInit {
   ) {}
   ngOnInit(): void {
     this.auth.getTokenSilently$().subscribe((token) => {
-      jquery('.js-example-basic-multiple').select2({
+      jquery('#id_label_multiple').select2({
         placeholder: 'What is your post about?',
         ajax: {
           headers: { Authorization: `Bearer ${token}` },

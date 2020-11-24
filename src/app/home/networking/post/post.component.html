@@ -1,4 +1,4 @@
-<div [ngsReveal]="{ reset: false }" class="card post-item">
+<div [ngsReveal]="{ reset: false }" class="card post-item pb-2">
   <div class="card-header">
     <div class="d-sm-flex no-shrink">
       <a data-pjax-state="">
@@ -22,8 +22,12 @@
     </p>
   </div>
   <div class="row row-sm">
-    <div class="col-lg-2 col-sm-8 pl-4">
-      <span *ngFor="let topic of data.topics">#{{ topic.name }}</span>
+    <div class="col-lg-8 col-sm-8 pl-4">
+      <div class="row row-sm">
+        <div class="mr-2" *ngFor="let topic of data.topics">
+          <span class="badge badge-light text-uppercase">#{{ topic.name }}</span>
+        </div>
+      </div>
     </div>
     <div class="flex"></div>
     <div class="col-lg-1 col-sm-3 pb-2">

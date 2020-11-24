@@ -3,18 +3,60 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { ITopic } from './models/post.model';
 import { NetworkingService } from './networking.service';
-
+import * as jquery from 'jquery';
+import 'select2';
+import { AuthService } from '@app/auth/auth.service';
+import { environment } from '@env/environment';
+import { finalize } from 'rxjs/operators';
 @Component({
   selector: 'app-networking',
   templateUrl: './networking.component.html',
   styleUrls: ['./networking.component.scss'],
 })
 export class NetworkingComponent implements OnInit {
-  constructor(private route: ActivatedRoute, private router: Router, private networkingService: NetworkingService) {}
-  tobics: Observable<ITopic[]>;
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private networkingService: NetworkingService,
+    private auth: AuthService
+  ) {}
+  topics: ITopic[];
+  topicLoading: boolean = false;
   ngOnInit(): void {
-    this.tobics = this.networkingService.getTobics$();
+    this.calculateTopics();
+    this.auth.getTokenSilently$().subscribe((token) => {
+      jquery('#id_label_multiple2').select2({
+        placeholder: 'Topic Name',
+        ajax: {
+          headers: { Authorization: `Bearer ${token}` },
+          url: environment.serverUrl + '/tags',
+          processResults: function (data) {
+            return {
+              results: $.map(data, function (obj) {
+                return { id: obj, text: obj };
+              }),
+            };
+          },
+          data: function (params) {
+            var query = {
+              tagName: params.term,
+            };
+            return query;
+          },
+        },
+      });
+    });
+    this.getTopics();
   }
+
+  getTopics() {
+    this.topicLoading = true;
+    this.networkingService.getTopics$().subscribe((f) => {
+      this.topics = f;
+      this.topicLoading = false;
+    });
+  }
+  selectedItems: string[] = [];
   addToNetworkFilter(item: string) {
     var currentItemsroute = this.route.snapshot.children[0].paramMap.getAll('items')[0];
     var currentItems;
@@ -24,6 +66,54 @@ export class NetworkingComponent implements OnInit {
         currentItems = currentItems.filter((h) => h != item);
       } else currentItems.push(item);
     } else currentItems = [item];
+    this.selectedItems = currentItems;
+    console.log(this.selectedItems);
     this.router.navigate(['/networking/posts/global', { items: currentItems }]);
+  }
+
+  calculateTopics() {
+    var currentItemsroute = this.route.snapshot.children[0].paramMap.getAll('items')[0];
+    if (currentItemsroute) {
+      this.selectedItems = currentItemsroute.split(',');
+    }
+  }
+
+  addNewTopic() {
+    this.topicLoading = true;
+    let topicToAdd = this.getSelectedTagsItems();
+    this.networkingService.addTopic(topicToAdd[0].name).subscribe((f) => {
+      this.getTopics();
+    });
+  }
+
+  clearSelectedTagsItems() {
+    $('#id_label_multiple2').val(null);
+    $('#id_label_multiple2').html('');
+  }
+
+  getSelectedTagsItems() {
+    var selectedItems = $('#id_label_multiple2').find(':selected');
+    var items = selectedItems.map(function (index, ele) {
+      return ele.innerText;
+    });
+    return items.toArray().map((g) => {
+      let topic: ITopic = {
+        name: g,
+      };
+      return topic;
+    });
+  }
+
+  removeTopic(item: ITopic) {
+    this.topics = this.topics.filter((g) => g.name != item.name);
+    this.networkingService.removeTopic(item.name).subscribe((g) => {
+      this.topicLoading = false;
+    });
+  }
+
+  isSelectedTopics(item: ITopic) {
+    if (this.selectedItems.includes(item.name)) {
+      return true;
+    }
   }
 }

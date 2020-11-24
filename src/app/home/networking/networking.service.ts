@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, OnInit } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, of, throwError, timer, from, Subject } from 'rxjs';
 import { catchError, map, shareReplay } from 'rxjs/operators';
@@ -9,17 +9,20 @@ import { IRatioLiveItem } from '../models/ratioLiveItems.model';
 import { IPostResponse, IPost, IReplyRequest, IComments, IPostRequest, ITopic } from './models/post.model';
 import { IOrderByCriteria, ISearchCriteria } from '../models/searchCriteria.model';
 
+import { AuthService } from '@app/auth/auth.service';
 const route = {
   post: () => '/posts',
-  postById: (id: string) => '/posts/id',
+  postById: (id: string) => '/posts/' + id,
   comment: () => '/Comments',
-  topics: () => '/Tobics',
+  topics: () => '/Topics',
+  userTopics: () => '/UserTopics',
 };
 @Injectable({
   providedIn: 'root',
 })
 export class NetworkingService {
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private auth: AuthService) {}
+
   httpOptions = {
     headers: new HttpHeaders({
       'Content-Type': 'application/json',
@@ -66,11 +69,22 @@ export class NetworkingService {
       .pipe(map((body: any) => body));
   }
 
-  getTobics$(): Observable<ITopic[]> {
-    return this.http.get<ITopic[]>(environment.serverUrl + route.topics(), this.httpOptions).pipe(
+  getTopics$(): Observable<ITopic[]> {
+    return this.http.get<ITopic[]>(environment.serverUrl + route.userTopics(), this.httpOptions).pipe(
       map((body: any) => body),
-      shareReplay(1),
       catchError(() => of('Error, could not load data from api'))
     );
+  }
+
+  removeTopic(name: string) {
+    return this.http
+      .delete<ITopic>(environment.serverUrl + route.userTopics() + '?topicName=' + name, this.httpOptions)
+      .pipe(map((body: any) => body));
+  }
+
+  addTopic(name: string) {
+    return this.http
+      .put<ITopic>(environment.serverUrl + route.userTopics() + '?topicName=' + name, null, this.httpOptions)
+      .pipe(map((body: any) => body));
   }
 }

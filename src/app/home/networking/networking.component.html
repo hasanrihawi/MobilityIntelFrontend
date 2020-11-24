@@ -12,8 +12,9 @@
       <div class="row">
         <div class="col-sm-2 col-md-2 d-none d-lg-block">
           <div #spacer></div>
-          <div stickyThing marginTop="30" [spacer]="spacer" class="sidenav my-3">
-            <nav class="nav-active-text-primary" data-nav>
+          <!-- <div stickyThing marginTop="30" [spacer]="spacer" class="sidenav my-3"> -->
+          <div class="sidenav my-3">
+            <nav class="nav-active-text-primary">
               <ul class="nav">
                 <li>
                   <a [routerLink]="['./global']">
@@ -33,23 +34,28 @@
                 </li>
                 <li class="nav-header d-flex">
                   <div class="py-2 text-muted">Topics</div>
+                  <!-- <div class="py-2 text-muted">Topics</div> -->
                   <span class="flex"></span>
+                  <div *ngIf="topicLoading" class="loading"></div>
                   <div ngbDropdown class="dropdown dropleft">
                     <button ngbDropdownToggle data-toggle="dropdown" class="btn btn-sm btn-icon no-shadow no-bg">
                       <i class="fas fa-plus"></i>
                     </button>
-                    <div ngbDropdownMenu class="dropdown-menu w">
+                    <div style="width: 300px !important;" ngbDropdownMenu class="dropdown-menu w">
                       <div class="p-3">
                         <div class="input-group">
-                          <input
-                            type="text"
-                            class="form-control form-control-sm"
-                            id="newField"
-                            placeholder="New Topic"
-                            required
-                          />
+                          <select
+                            style="width: 200px !important;"
+                            class="js-example-basic-multiple js-states form-control"
+                            id="id_label_multiple2"
+                          ></select>
                           <span class="input-group-append">
-                            <button class="btn btn-white no-shadow btn-sm" type="button" id="newBtn">
+                            <button
+                              (click)="addNewTopic()"
+                              class="btn btn-white no-shadow btn-sm"
+                              type="button"
+                              id="newBtn"
+                            >
                               <i class="fas fa-check"></i>
                             </button>
                           </span>
@@ -58,13 +64,22 @@
                     </div>
                   </div>
                 </li>
-                <li *ngFor="let item of tobics | async">
-                  <a (click)="addToNetworkFilter(item.name)" class="link">
-                    <span class="nav-badge">
-                      <b class="badge badge-circle text-primary mx-1"></b>
-                    </span>
-                    <span class="nav-text name">{{ item.name }}</span>
-                  </a>
+                <li *ngFor="let item of topics" [ngClass]="{ activeTopics: isSelectedTopics(item) }">
+                  <div class="row">
+                    <div class="col-12">
+                      <button
+                        (click)="removeTopic(item)"
+                        class="btn btn-white no-shadow btn-sm"
+                        type="button"
+                        id="newBtn"
+                      >
+                        <i class="fas fa-times"></i>
+                      </button>
+                      <a class="link" (click)="addToNetworkFilter(item.name)">
+                        <span class="nav-text name">{{ item.name }}</span>
+                      </a>
+                    </div>
+                  </div>
                 </li>
               </ul>
             </nav>
