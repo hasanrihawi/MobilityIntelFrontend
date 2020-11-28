@@ -16,10 +16,18 @@ export class GlobalPostsComponent implements OnInit {
   ngOnInit(): void {
     this.route.params.subscribe((g) => {
       var items = g.items?.toString();
+      var sort = g.s?.toString();
+
       if (items) {
-        items.split(',');
-        this.globalSearchCriteria.topicName = items;
+        this.globalSearchCriteria.topicName = items.split(',');
       } else this.globalSearchCriteria.topicName = null;
+
+      if (sort) {
+        this.globalSearchCriteria.orderByCriteria = {
+          keyword: sort == 'newest' ? 'NONE' : 'CommentsCount',
+          sortType: 'Desc',
+        };
+      }
       this.getData();
     });
     this.getData();

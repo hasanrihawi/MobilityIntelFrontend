@@ -8,6 +8,8 @@ import 'select2';
 import { AuthService } from '@app/auth/auth.service';
 import { environment } from '@env/environment';
 import { finalize } from 'rxjs/operators';
+import { SnotifyPosition, SnotifyService } from 'ng-snotify';
+
 @Component({
   selector: 'app-networking',
   templateUrl: './networking.component.html',
@@ -18,7 +20,8 @@ export class NetworkingComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private networkingService: NetworkingService,
-    private auth: AuthService
+    private auth: AuthService,
+    private snotifyService: SnotifyService
   ) {}
   topics: ITopic[];
   topicLoading: boolean = false;
@@ -68,7 +71,7 @@ export class NetworkingComponent implements OnInit {
     } else currentItems = [item];
     this.selectedItems = currentItems;
     console.log(this.selectedItems);
-    this.router.navigate(['/networking/posts/global', { items: currentItems }]);
+    this.router.navigate(['/networking/posts/global', { items: currentItems, s: this.sortType }]);
   }
 
   calculateTopics() {
@@ -82,10 +85,14 @@ export class NetworkingComponent implements OnInit {
     this.topicLoading = true;
     let topicToAdd = this.getSelectedTagsItems();
     this.networkingService.addTopic(topicToAdd[0].name).subscribe((f) => {
+      this.snotifyService.success('A new topic has been added', {
+        position: SnotifyPosition.centerTop,
+        timeout: 3000,
+      });
       this.getTopics();
     });
   }
-
+  hotPostSort: boolean = false;
   clearSelectedTagsItems() {
     $('#id_label_multiple2').val(null);
     $('#id_label_multiple2').html('');
@@ -103,17 +110,32 @@ export class NetworkingComponent implements OnInit {
       return topic;
     });
   }
-
+  refreshSelectedItems() {
+    this.router.navigate(['/networking/posts/global', { items: this.selectedItems, s: this.sortType }]);
+  }
   removeTopic(item: ITopic) {
+    this.selectedItems = this.selectedItems.filter((g) => g != item.name);
     this.topics = this.topics.filter((g) => g.name != item.name);
     this.networkingService.removeTopic(item.name).subscribe((g) => {
       this.topicLoading = false;
     });
+    this.refreshSelectedItems();
   }
 
   isSelectedTopics(item: ITopic) {
     if (this.selectedItems.includes(item.name)) {
       return true;
     }
+  }
+  sortType: string = 'newest';
+  changeSort(type: string) {
+    this.sortType = type;
+    this.refreshSelectedItems();
+  }
+  globalClicked() {
+    this.selectedItems = [];
+  }
+  mypostClicked() {
+    this.selectedItems = [];
   }
 }

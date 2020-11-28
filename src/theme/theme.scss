@@ -441,9 +441,18 @@ ngx-skeleton-loader .loader {
 .bg-dark .select2-container--default .select2-selection--single .select2-selection__rendered {
   color: #afafaf !important;
 }
+
 .bg-dark .networkingBackground {
   background-color: #1e2642;
   min-height: 100px;
+}
+
+.bg-dark .backgroundLight {
+  background-color: #1e2642;
+}
+
+.backgroundLight {
+  background-color: #e6e6e6;
 }
 
 .networkingBackground {
@@ -453,4 +462,12 @@ ngx-skeleton-loader .loader {
 
 .activeTopics {
   color: #14bae4 !important;
+}
+
+.sortActive {
+  color: #0c9417 !important;
+}
+
+.boldText {
+  font-weight: bold;
 }

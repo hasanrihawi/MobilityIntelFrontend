@@ -1,6 +1,6 @@
 <app-post [data]="postsToShow"></app-post>
 <div class="replyPost">
-  <ul class="timeline">
+  <ul *ngIf="postsToShow.comments?.length > 0" class="timeline">
     <li *ngFor="let item of postsToShow.comments" class="timeline-inverted">
       <div class="timeline-badge"><i class="glyphicon glyphicon-check"></i></div>
       <div class="timeline-panel">

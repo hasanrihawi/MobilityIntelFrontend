@@ -40,6 +40,7 @@ import { MyPostsComponent } from './networking/my-posts/my-posts.component';
 import { NewPostComponent } from './networking/new-post/new-post.component';
 import { WatchListItemComponent } from './dashboard/watchList/watch-list-item/watch-list-item.component';
 import { AddTopicsDropdownComponent } from './networking/add-topics-dropdown/add-topics-dropdown.component';
+import { SnotifyModule, SnotifyService, ToastDefaults } from 'ng-snotify';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -61,6 +62,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     NgxSkeletonLoaderModule,
     AngularStickyThingsModule,
     ReactiveFormsModule,
+    SnotifyModule,
   ],
   declarations: [
     HomeComponent,
@@ -92,6 +94,8 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
       provide: PERFECT_SCROLLBAR_CONFIG,
       useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG,
     },
+    { provide: 'SnotifyToastConfig', useValue: ToastDefaults },
+    SnotifyService,
   ],
 })
 export class HomeModule {}

@@ -16,16 +16,16 @@
           <div class="sidenav my-3">
             <nav class="nav-active-text-primary">
               <ul class="nav">
-                <li>
-                  <a [routerLink]="['./global']">
+                <li [routerLinkActive]="['activeTopics']">
+                  <a (click)="globalClicked()" [routerLink]="['./global']">
                     <span class="nav-icon">
                       <i class="fas fa-globe-americas"></i>
                     </span>
                     <span class="nav-text">Global</span>
                   </a>
                 </li>
-                <li>
-                  <a [routerLink]="['./mypost']">
+                <li [routerLinkActive]="['activeTopics']">
+                  <a (click)="mypostClicked()" [routerLink]="['./mypost']">
                     <span class="nav-icon">
                       <i class="fas fa-comment"></i>
                     </span>
@@ -64,7 +64,7 @@
                     </div>
                   </div>
                 </li>
-                <li *ngFor="let item of topics" [ngClass]="{ activeTopics: isSelectedTopics(item) }">
+                <li class="mb-1" *ngFor="let item of topics" [ngClass]="{ activeTopics: isSelectedTopics(item) }">
                   <div class="row">
                     <div class="col-12">
                       <button
@@ -75,7 +75,7 @@
                       >
                         <i class="fas fa-times"></i>
                       </button>
-                      <a class="link" (click)="addToNetworkFilter(item.name)">
+                      <a (click)="addToNetworkFilter(item.name)" class="link">
                         <span class="nav-text name">{{ item.name }}</span>
                       </a>
                     </div>
@@ -86,15 +86,29 @@
           </div>
         </div>
         <div class="col-sm-12 col-md-12 col-lg-10">
+          <div *ngIf="selectedItems.length > 0" class="row row-sm p-2 mb-3 backgroundLight">
+            <div class="col-lg-8 col-sm-8 pl-4">
+              <div class="row row-sm">
+                <span class="mr-1">Result Topics : </span>
+                <div class="mr-2" *ngFor="let topic of selectedItems">
+                  <span class="badge badge-success text-sm text-uppercase">#{{ topic }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
           <div class="row row-sm pb-3">
             <div class="col-12">
               <div class="row row-sm">
                 <div style="min-width: 70px;" class="col-1 d-none d-lg-block">Sort By:</div>
                 <div style="min-width: 115px;" class="col-2">
-                  <a> HOT POSTS <i class="fas fa-fire"></i></a>
+                  <a (click)="changeSort('hotPost')" class="boldText" [ngClass]="{ sortActive: sortType == 'hotPost' }">
+                    HOT POSTS <i class="fas fa-fire"></i
+                  ></a>
                 </div>
                 <div style="min-width: 144px;" class="col-1">
-                  <a>NEWEST <i class="fas fa-arrow-down"></i></a>
+                  <a (click)="changeSort('newest')" class="boldText" [ngClass]="{ sortActive: sortType == 'newest' }"
+                    >NEWEST <i class="fas fa-arrow-down"></i
+                  ></a>
                 </div>
                 <div class="flex d-none d-lg-block"></div>
                 <div class="col-3">

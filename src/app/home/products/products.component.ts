@@ -179,7 +179,6 @@ export class ProductsComponent implements OnInit {
         settings._iDisplayLength = that.selectedPageLength;
       },
       ajax: (dataTablesParameters: any, callback) => {
-        console.log(dataTablesParameters);
         that.searchCriteria.skip = Number.parseInt(dataTablesParameters.start);
         this.searchCriteria.take = dataTablesParameters.length;
         this.loadingDone = false;
