@@ -4,14 +4,18 @@
   right: -15px;
   display: inline-block;
   border-top: 15px solid transparent;
-  border-left: 15px solid #374164;
-  border-right: 0 solid #374164;
+  border-left: 15px solid #adaeb3;
+  border-right: 0 solid #adaeb3;
   border-bottom: 15px solid transparent;
   content: " ";
   border-left-width: 0;
   border-right-width: 15px;
   left: -15px;
   right: auto;
+}
+.bg-dark .arrow:before {
+  border-left: 15px solid #374164 !important;
+  border-right: 0 solid #374164 !important;
 }
 
 .arrow:after {
@@ -20,8 +24,8 @@
   right: -14px;
   display: inline-block;
   border-top: 14px solid transparent;
-  border-left: 14px solid #374164;
-  border-right: 0 solid #374164;
+  border-left: 14px solid #adaeb3;
+  border-right: 0 solid #adaeb3;
   border-bottom: 14px solid transparent;
   content: " ";
 
@@ -29,4 +33,9 @@
   border-right-width: 14px;
   left: -14px;
   right: auto;
+}
+
+.bg-dark .arrow:after {
+  border-left: 14px solid #374164 !important;
+  border-right: 0 solid #374164 !important;
 }

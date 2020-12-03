@@ -86,6 +86,50 @@
           </div>
         </div>
         <div class="col-sm-12 col-md-12 col-lg-10">
+          <div class="d-block d-md-none">
+            <div class="row row-sm">
+              <div class="col-6">
+                <button
+                  style="width: 100%;"
+                  (click)="globalClicked()"
+                  [routerLink]="['./global']"
+                  class="btn w-sm mb-1 btn-outline-primary"
+                >
+                  Global
+                </button>
+              </div>
+              <div class="col-6">
+                <button
+                  (click)="mypostClicked()"
+                  [routerLink]="['./mypost']"
+                  style="width: 100%;"
+                  class="btn w-sm mb-1 btn-outline-primary"
+                >
+                  My Posts
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="row row-sm mb-3 backgroundLight d-block d-md-none">
+            <div class="col-12">
+              <div class="row row-sm">
+                <div class="col-12">
+                  <ul style="list-style: none;">
+                    <li
+                      class="btn-group btn-group-toggle mx-1"
+                      data-toggle="buttons"
+                      *ngFor="let item of topics; let i = index"
+                    >
+                      <label class="btn badge badge-sm badge-pill" ngbButtonLabel>
+                        <input type="checkbox" ngbButton (change)="addToNetworkFilter(item.name)" />
+                        {{ item.name }}
+                      </label>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
           <div *ngIf="selectedItems.length > 0" class="row row-sm p-2 mb-3 backgroundLight">
             <div class="col-lg-8 col-sm-8 pl-4">
               <div class="row row-sm">
@@ -100,7 +144,7 @@
             <div class="col-12">
               <div class="row row-sm">
                 <div style="min-width: 70px;" class="col-1 d-none d-lg-block">Sort By:</div>
-                <div style="min-width: 115px;" class="col-2">
+                <div style="min-width: 135px;" class="col-2">
                   <a (click)="changeSort('hotPost')" class="boldText" [ngClass]="{ sortActive: sortType == 'hotPost' }">
                     HOT POSTS <i class="fas fa-fire"></i
                   ></a>

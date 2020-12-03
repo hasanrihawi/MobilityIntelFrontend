@@ -4,7 +4,8 @@
       <a data-pjax-state="">
         <span class="w-56 avatar gd-primary" data-toggle-class="loading">
           <span class="avatar-status on b-white avatar-right"></span>
-          <img src="{{ data.user?.imageUrl }}" alt="." />
+          <img *ngIf="data.user?.imageUrl" src="{{ data.user?.imageUrl }}" alt="." />
+          <ngx-avatar *ngIf="!data.user?.imageUrl" name="{{ data.user?.fullName }}"></ngx-avatar>
         </span>
       </a>
       <div class="px-sm-4 my-3 my-sm-0 flex">
@@ -30,12 +31,24 @@
       </div>
     </div>
     <div class="flex"></div>
-    <div class="col-lg-1 col-sm-3 pb-2">
+    <div class="col-12 d-block d-md-none mt-3">
       <div class="row row-sm">
-        <div class="col-4">
+        <div class="col-6 text-center">
           <a [routerLink]="['../details', { id: data.referenceId }]"><i class="fas fa-reply"> </i> </a>
         </div>
-        <div class="col-6">
+        <div class="col-6 text-center">
+          <a [routerLink]="['../details', { id: data.referenceId }]"
+            ><i class="fas fa-comment-alt"> </i> {{ data.comments?.length }}</a
+          >
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-1 col-sm-12 col-md-12 pb-2 d-none d-sm-block">
+      <div class="row row-sm">
+        <div class="col-lg-4 col-sm-6 col-md-6">
+          <a [routerLink]="['../details', { id: data.referenceId }]"><i class="fas fa-reply"> </i> </a>
+        </div>
+        <div class="col-lg-6 col-sm-3 col-md-6">
           <a [routerLink]="['../details', { id: data.referenceId }]"
             ><i class="fas fa-comment-alt"> </i> {{ data.comments?.length }}</a
           >

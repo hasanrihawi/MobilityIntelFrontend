@@ -12,6 +12,7 @@ import { NetworkingService } from '../networking.service';
 })
 export class PostDetailsComponent implements OnInit {
   postsToShow: IPost = new IPost();
+  loadingpost: boolean = true;
   replyForm: FormGroup;
   constructor(
     private formBuilder: FormBuilder,
@@ -27,6 +28,7 @@ export class PostDetailsComponent implements OnInit {
     this.postId = this.route.snapshot.paramMap.get('id');
     this.networkingService.getPostById$(this.postId).subscribe((g) => {
       this.postsToShow = g;
+      this.loadingpost = false;
     });
   }
 

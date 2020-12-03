@@ -10,10 +10,11 @@ import { NetworkingService } from '../networking.service';
 export class MyPostsComponent implements OnInit {
   postsToShow: IPost[] = [];
   constructor(private networkingService: NetworkingService) {}
-
+  showLoading: boolean = true;
   ngOnInit(): void {
     this.networkingService.getPosts$().subscribe((g) => {
       this.postsToShow = g.result;
+      this.showLoading = false;
     });
   }
 }

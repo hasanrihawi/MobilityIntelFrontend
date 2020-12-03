@@ -14,7 +14,6 @@ const route = {
   post: () => '/posts',
   postById: (id: string) => '/posts/' + id,
   comment: () => '/Comments',
-  topics: () => '/Topics',
   userTopics: () => '/UserTopics',
 };
 @Injectable({

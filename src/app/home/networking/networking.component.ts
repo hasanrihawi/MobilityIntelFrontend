@@ -26,6 +26,7 @@ export class NetworkingComponent implements OnInit {
   topics: ITopic[];
   topicLoading: boolean = false;
   ngOnInit(): void {
+    this.initSort();
     this.calculateTopics();
     this.auth.getTokenSilently$().subscribe((token) => {
       jquery('#id_label_multiple2').select2({
@@ -128,6 +129,11 @@ export class NetworkingComponent implements OnInit {
     }
   }
   sortType: string = 'newest';
+  initSort() {
+    var sortType = this.route.snapshot.children[0].paramMap.getAll('s')[0];
+    if (!sortType) this.sortType = 'newest';
+    this.sortType = sortType;
+  }
   changeSort(type: string) {
     this.sortType = type;
     this.refreshSelectedItems();
@@ -135,6 +141,7 @@ export class NetworkingComponent implements OnInit {
   globalClicked() {
     this.selectedItems = [];
   }
+
   mypostClicked() {
     this.selectedItems = [];
   }

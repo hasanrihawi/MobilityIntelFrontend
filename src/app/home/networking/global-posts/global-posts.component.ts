@@ -11,6 +11,7 @@ import { ISearchCriteria } from '@app/home/models/searchCriteria.model';
 })
 export class GlobalPostsComponent implements OnInit {
   postsToShow: IPost[] = [];
+  showLoading: boolean = true;
   constructor(private networkingService: NetworkingService, private route: ActivatedRoute) {}
 
   ngOnInit(): void {
@@ -35,6 +36,7 @@ export class GlobalPostsComponent implements OnInit {
   globalSearchCriteria: ISearchCriteria = new ISearchCriteria();
   getData() {
     this.networkingService.filterPosts$(this.globalSearchCriteria).subscribe((g) => {
+      this.showLoading = false;
       this.postsToShow = g.result;
     });
   }
