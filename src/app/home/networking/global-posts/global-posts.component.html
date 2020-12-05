@@ -4,6 +4,14 @@
   </div>
 </div>
 
+<div *ngIf="showIfNoResults" [ngsReveal]="{ reset: false }" class="card post-item pb-2">
+  <div class="card-body text-center">
+    <p class="card-text">
+      There is no result to show
+    </p>
+  </div>
+</div>
+
 <div *ngIf="showLoading" [ngsReveal]="{ reset: false }" class="card post-item pb-2">
   <div class="card-header">
     <div class="d-sm-flex no-shrink">

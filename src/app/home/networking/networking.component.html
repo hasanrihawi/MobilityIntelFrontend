@@ -113,19 +113,72 @@
           <div class="row row-sm mb-3 backgroundLight d-block d-md-none">
             <div class="col-12">
               <div class="row row-sm">
-                <div class="col-12">
-                  <ul style="list-style: none;">
+                <div class="col-2 pt-2">
+                  <button
+                    (click)="showAddNewTopicSectionMobileInit()"
+                    class="btn btn-md btn-raised btn-wave btn-icon btn-rounded mb-2 green text-white"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="feather feather-plus"
+                    >
+                      <line x1="12" y1="5" x2="12" y2="19"></line>
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                  </button>
+                </div>
+                <div class="col-10">
+                  <ul *ngIf="!showAddNewTopicSectionMobile" style="padding-inline-start: 0px;" class="pt-2">
                     <li
+                      [ngClass]="{ activeTopics: isSelectedTopics(item) }"
                       class="btn-group btn-group-toggle mx-1"
                       data-toggle="buttons"
                       *ngFor="let item of topics; let i = index"
                     >
-                      <label class="btn badge badge-sm badge-pill" ngbButtonLabel>
-                        <input type="checkbox" ngbButton (change)="addToNetworkFilter(item.name)" />
-                        {{ item.name }}
-                      </label>
+                      <div class="input-group">
+                        <span class="input-group-append">
+                          <button (click)="removeTopic(item)" type="button" class="btn btn-light">
+                            <i class="fas fa-times"></i>
+                          </button>
+                        </span>
+                        <button
+                          [ngClass]="isSelectedTopics(item) ? 'btn-success' : 'btn-light'"
+                          (click)="addToNetworkFilter(item.name)"
+                          type="button"
+                          class="btn"
+                        >
+                          {{ item.name }}
+                        </button>
+                      </div>
                     </li>
                   </ul>
+                  <div *ngIf="showAddNewTopicSectionMobile" class="p-3">
+                    <div class="input-group">
+                      <select
+                        style="width: 200px !important; z-index: 99999; overflow: visible;"
+                        class="js-example-basic-multiple js-states form-control"
+                        id="id_label_multiple2_mobile"
+                      ></select>
+                      <span class="input-group-append">
+                        <button
+                          (click)="addNewTopic('mobile')"
+                          class="btn btn-white no-shadow btn-sm"
+                          type="button"
+                          id="newBtn"
+                        >
+                          <i class="fas fa-check"></i>
+                        </button>
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

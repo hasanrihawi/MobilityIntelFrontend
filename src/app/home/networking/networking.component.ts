@@ -25,11 +25,20 @@ export class NetworkingComponent implements OnInit {
   ) {}
   topics: ITopic[];
   topicLoading: boolean = false;
+  showAddNewTopicSectionMobile: boolean = false;
+  showAddNewTopicSectionMobileInit() {
+    this.initTagsSelect();
+    this.showAddNewTopicSectionMobile = true;
+  }
   ngOnInit(): void {
     this.initSort();
     this.calculateTopics();
+    this.initTagsSelect();
+    this.getTopics();
+  }
+  initTagsSelect() {
     this.auth.getTokenSilently$().subscribe((token) => {
-      jquery('#id_label_multiple2').select2({
+      jquery('#id_label_multiple2,#id_label_multiple2_mobile').select2({
         placeholder: 'Topic Name',
         ajax: {
           headers: { Authorization: `Bearer ${token}` },
@@ -50,9 +59,7 @@ export class NetworkingComponent implements OnInit {
         },
       });
     });
-    this.getTopics();
   }
-
   getTopics() {
     this.topicLoading = true;
     this.networkingService.getTopics$().subscribe((f) => {
@@ -82,9 +89,13 @@ export class NetworkingComponent implements OnInit {
     }
   }
 
-  addNewTopic() {
+  addNewTopic(source: string = '') {
     this.topicLoading = true;
-    let topicToAdd = this.getSelectedTagsItems();
+    let topicToAdd = this.getSelectedTagsItems(source);
+    this.showAddNewTopicSectionMobile = false;
+    if (!topicToAdd) {
+      return;
+    }
     this.networkingService.addTopic(topicToAdd[0].name).subscribe((f) => {
       this.snotifyService.success('A new topic has been added', {
         position: SnotifyPosition.centerTop,
@@ -95,12 +106,15 @@ export class NetworkingComponent implements OnInit {
   }
   hotPostSort: boolean = false;
   clearSelectedTagsItems() {
-    $('#id_label_multiple2').val(null);
-    $('#id_label_multiple2').html('');
+    $('#id_label_multiple2,#id_label_multiple2_mobile').val(null);
+    $('#id_label_multiple2,#id_label_multiple2_mobile').html('');
   }
 
-  getSelectedTagsItems() {
-    var selectedItems = $('#id_label_multiple2').find(':selected');
+  getSelectedTagsItems(source: string) {
+    var selectedItems =
+      source == 'mobile'
+        ? $('#id_label_multiple2_mobile').find(':selected')
+        : $('#id_label_multiple2').find(':selected');
     var items = selectedItems.map(function (index, ele) {
       return ele.innerText;
     });
