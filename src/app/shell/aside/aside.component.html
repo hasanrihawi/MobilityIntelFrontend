@@ -36,6 +36,12 @@
             <span class="nav-text">Networking</span>
           </a>
         </li>
+        <li [routerLinkActiveOptions]="{ exact: true }" [routerLinkActive]="['active']">
+          <a [routerLink]="['/pricing']">
+            <span class="nav-icon text-info"><i class="fas fa-tags"></i></span>
+            <span class="nav-text">Pricing</span>
+          </a>
+        </li>
       </ul>
     </div>
   </div>

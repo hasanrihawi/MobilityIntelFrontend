@@ -41,6 +41,7 @@ import { NewPostComponent } from './networking/new-post/new-post.component';
 import { WatchListItemComponent } from './dashboard/watchList/watch-list-item/watch-list-item.component';
 import { AvatarModule } from 'ngx-avatar';
 import { SnotifyModule, SnotifyService, ToastDefaults } from 'ng-snotify';
+import { PricingComponent } from './pricing/pricing.component';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
@@ -86,6 +87,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     PostDetailsComponent,
     MyPostsComponent,
     NewPostComponent,
+    PricingComponent,
   ],
   providers: [
     DashboardService,
