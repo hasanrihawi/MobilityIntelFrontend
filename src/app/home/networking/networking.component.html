@@ -37,29 +37,35 @@
                   <!-- <div class="py-2 text-muted">Topics</div> -->
                   <span class="flex"></span>
                   <div *ngIf="topicLoading" class="loading"></div>
-                  <div ngbDropdown class="dropdown dropleft">
-                    <button ngbDropdownToggle data-toggle="dropdown" class="btn btn-sm btn-icon no-shadow no-bg">
+                  <div class="dropdown dropleft">
+                    <button
+                      (click)="addNewTopicBar()"
+                      data-toggle="dropdown"
+                      class="btn btn-sm btn-icon no-shadow no-bg"
+                    >
                       <i class="fas fa-plus"></i>
                     </button>
-                    <div style="width: 300px !important;" ngbDropdownMenu class="dropdown-menu w">
+                    <div style="width: 300px !important;" class="dropdown-menu w">
                       <div class="p-3">
-                        <div class="input-group">
-                          <select
-                            style="width: 200px !important;"
-                            class="js-example-basic-multiple js-states form-control"
-                            id="id_label_multiple2"
-                          ></select>
-                          <span class="input-group-append">
-                            <button
-                              (click)="addNewTopic()"
-                              class="btn btn-white no-shadow btn-sm"
-                              type="button"
-                              id="newBtn"
-                            >
-                              <i class="fas fa-check"></i>
-                            </button>
-                          </span>
-                        </div>
+                        <ng-template #fileName>
+                          <div class="input-group">
+                            <select
+                              style="width: 200px !important;"
+                              class="js-example-basic-multiple js-states form-control"
+                              id="id_label_multiple2"
+                            ></select>
+                            <span class="input-group-append">
+                              <button
+                                (click)="addNewTopic()"
+                                class="btn btn-white no-shadow btn-sm"
+                                type="button"
+                                id="newBtn"
+                              >
+                                <i class="fas fa-check"></i>
+                              </button>
+                            </span>
+                          </div>
+                        </ng-template>
                       </div>
                     </div>
                   </div>
@@ -77,6 +83,16 @@
                       </button>
                       <a (click)="addToNetworkFilter(item.name)" class="link">
                         <span class="nav-text name">{{ item.name }}</span>
+                      </a>
+                    </div>
+                  </div>
+                </li>
+                <li class="mt-2">
+                  <div class="row">
+                    <div class="col-12">
+                      <div *ngIf="!addNewTopicBarShowed; else fileName"></div>
+                      <a (click)="addNewTopicBar()" *ngIf="!addNewTopicBarShowed" class="link">
+                        <span class="nav-text name py-2 text-muted"> <i class="fas fa-plus"></i> Add New</span>
                       </a>
                     </div>
                   </div>

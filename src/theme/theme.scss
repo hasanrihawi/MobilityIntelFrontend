@@ -485,3 +485,14 @@ ngx-skeleton-loader .loader {
 .boldText {
   font-weight: bold;
 }
+
+.bg-dark .modal-content {
+  background-color: #1e2642;
+}
+
+@media print {
+  .no-print,
+  .no-print * {
+    display: none !important;
+  }
+}

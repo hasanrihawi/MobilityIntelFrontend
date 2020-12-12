@@ -7,6 +7,8 @@ import { DashboardService } from './dashboard.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { UserService } from '@app/user/userService.service';
 import { CookieService } from 'ngx-cookie-service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { TourComponent } from './tour/tour.component';
 interface Alert {
   type: string;
   message: string;
@@ -34,7 +36,8 @@ export class HomeComponent implements OnInit {
     private spinner: NgxSpinnerService,
     public auth: AuthService,
     private userService: UserService,
-    private cookieService: CookieService
+    private cookieService: CookieService,
+    private modalService: NgbModal
   ) {
     userService.getUser$().subscribe((f) => {
       this.username = f.fullName;
@@ -53,7 +56,15 @@ export class HomeComponent implements OnInit {
   }
   /* Alert Box */
   close() {
+    console.log('hhhhhhhhh');
     this.staticAlertClosed = true;
     this.cookieService.set('staticAlert', 'true');
+  }
+
+  openTour() {
+    const modalRef = this.modalService.open(TourComponent, {
+      animation: true,
+    });
+    modalRef.componentInstance.name = 'World';
   }
 }

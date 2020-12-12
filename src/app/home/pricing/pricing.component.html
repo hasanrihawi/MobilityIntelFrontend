@@ -5,103 +5,294 @@
         <h2 class="text-md text-highlight">Pricing</h2>
         <small class="text-muted">Get full price evaluation report of seclected phone models</small>
       </div>
+      <div class="flex"></div>
+      <div *ngIf="!progressPage">
+        <a (click)="retry()" class="btn btn-md text-muted">
+          <i style="color: #f54394;" class="fas fa-redo"></i>
+          <span class="d-none d-sm-inline mx-1"> New File</span>
+        </a>
+      </div>
     </div>
   </div>
   <div class="page-content" id="page-content">
     <div class="padding">
-      <div class="row">
-        <div class="col-sm-12 col-md-12 col-lg-12 backgroundLight">
-          <div [ngsReveal]="{ reset: false }" class="list list-row block">
-            <div [ngsReveal]="{ reset: false }" class="list-item" data-id="17">
+      <div *ngIf="progressPage" class="row no-print">
+        <div class="col-3"></div>
+        <div class="col-sm-12 col-md-12 col-lg-6">
+          <div class="list list-row block">
+            <div [ngsReveal]="{ reset: false }" class="list-item">
               <div>
-                <a href="#">
-                  <span class="w-48 avatar gd-warning">
-                    A
-                  </span>
+                <a class="nav-link text-center active" data-toggle="tab">
+                  <span
+                    class="w-40 d-inline-flex align-items-center justify-content-center circle bg-light active-bg-success"
+                    >1</span
+                  >
                 </a>
               </div>
               <div class="flex">
-                <a href="#" class="item-author text-color">Alan Mendez</a>
+                <a class="item-author text-color">Make sure it's valid file structure</a>
                 <div class="item-except text-muted text-sm h-1x">
-                  Alibaba made a smart screen to help blind people shop and it costs next to nothing
+                  Please <a style="color: #f54394;" href="">download the sample file</a> from here.
                 </div>
-              </div>
-              <div class="no-wrap">
-                <div class="item-date text-muted text-sm d-none d-md-block">13/12 18</div>
               </div>
             </div>
             <div [ngsReveal]="{ reset: false }" class="list-item" data-id="11">
               <div>
-                <a href="#">
-                  <span class="w-48 avatar gd-info">
-                    K
-                  </span>
+                <a class="nav-link text-center active" data-toggle="tab">
+                  <span
+                    [ngClass]="{ 'active-bg-success': file }"
+                    class="w-40 d-inline-flex align-items-center justify-content-center circle bg-light"
+                    >2</span
+                  >
                 </a>
               </div>
               <div class="flex">
-                <a href="#" class="item-author text-color">Kenneth Pierce</a>
-                <div class="item-except text-muted text-sm h-1x">
-                  @DataAPI Implemented new API for transation data from client to server.
+                <a class="item-author text-color">Upload your product lists</a>
+                <div *ngIf="!file; else fileName" class="item-except text-muted text-sm h-2x">
+                  <input type="file" style="display: none;" #fileInput accept=".csv" (change)="onChangeFileInput()" />
+                  <button (click)="onClickFileInputButton()" class="btn btn-raised btn-wave w-sm mb-1 mt-1 purple">
+                    Select File
+                  </button>
                 </div>
-              </div>
-              <div class="no-wrap">
-                <div class="item-date text-muted text-sm d-none d-md-block">20 minutes ago</div>
-              </div>
-            </div>
-            <div [ngsReveal]="{ reset: false }" class="list-item" data-id="6">
-              <div>
-                <a href="#">
-                  <span class="w-48 avatar gd-danger">
-                    <img src="../assets/img/a6.jpg" alt="." />
-                  </span>
-                </a>
-              </div>
-              <div class="flex">
-                <a href="#" class="item-author text-color">Wayne Gray</a>
-                <div class="item-except text-muted text-sm h-1x">
-                  This makes me believe there are good people in the world still
+                <ng-template #fileName>
+                  <div class="item-except text-muted text-sm h-2x">You have selected the file {{ file?.name }}</div>
+                </ng-template>
+                <div *ngIf="status == 1" class="row row-sm">
+                  <div class="col-1 text-center">
+                    <div style="display: inline-block;" class="loading"></div>
+                  </div>
+                  <div class="col-11 item-except text-muted text-sm h-2x">Uploading file, please wait</div>
                 </div>
-              </div>
-              <div class="no-wrap">
-                <div class="item-date text-muted text-sm d-none d-md-block">1 Week ago</div>
               </div>
             </div>
             <div [ngsReveal]="{ reset: false }" class="list-item" data-id="10">
               <div>
-                <a href="#">
-                  <span class="w-48 avatar gd-danger">
-                    <img src="../assets/img/a10.jpg" alt="." />
-                  </span>
+                <a class="nav-link text-center active" data-toggle="tab">
+                  <span
+                    [ngClass]="{ 'active-bg-success': status >= 2 }"
+                    class="w-40 d-inline-flex align-items-center justify-content-center circle bg-light"
+                    >3</span
+                  >
                 </a>
               </div>
               <div class="flex">
-                <a href="#" class="item-author text-color">Edward Clark</a>
-                <div class="item-except text-muted text-sm h-1x">
-                  Leaders are running an AMA on Reddit. Ask your question and find out how the project is going
+                <a [ngClass]="{ 'text-muted': status < 2 }" class="item-author text-color"
+                  >Approving and analyzing products</a
+                >
+                <div *ngIf="errors && status == -1">
+                  <div>
+                    <span class="badge badge-circle text-danger"></span>
+                    <a class="item-title text-color"
+                      >The line 5 is not matching the engine rules, could you please fix it and try again</a
+                    >
+                  </div>
+                  <div>
+                    <span class="badge badge-circle text-danger"></span>
+                    <a class="item-title text-color"
+                      >The line 6 is not matching the engine rules, could you please fix it and try again</a
+                    >
+                  </div>
+                  <div>
+                    <button (click)="retry()" class="btn btn-raised btn-wave w-sm mb-1 mt-1 purple">Retry again</button>
+                  </div>
                 </div>
-              </div>
-              <div class="no-wrap">
-                <div class="item-date text-muted text-sm d-none d-md-block">1 day ago</div>
+                <div *ngIf="status == 2" class="row row-sm">
+                  <div class="col-1 text-center">
+                    <div style="display: inline-block;" class="loading"></div>
+                  </div>
+                  <div class="col-11 item-except text-muted text-sm h-2x">In progress please wait</div>
+                </div>
               </div>
             </div>
             <div [ngsReveal]="{ reset: false }" class="list-item" data-id="20">
               <div>
-                <a href="#">
-                  <span class="w-48 avatar gd-warning">
-                    G
-                  </span>
+                <a class="nav-link text-center active" data-toggle="tab">
+                  <span
+                    [ngClass]="{ 'active-bg-success': status >= 3 }"
+                    class="w-40 d-inline-flex align-items-center justify-content-center circle bg-light"
+                    >4</span
+                  >
                 </a>
               </div>
               <div class="flex">
-                <a href="#" class="item-author text-color">Gloria Williams</a>
-                <div class="item-except text-muted text-sm h-1x">
-                  Netflix hackathon creates eye tracking option for iOS app
-                </div>
-              </div>
-              <div class="no-wrap">
-                <div class="item-date text-muted text-sm d-none d-md-block">25/12 18</div>
+                <a [ngClass]="{ 'text-muted': status < 3 }" class="item-author text-color">Review the results</a>
               </div>
             </div>
+          </div>
+        </div>
+        <div class="col-3"></div>
+      </div>
+      <div *ngIf="status == 3 && !progressPage" class="row row-sm">
+        <div class="col-12">
+          <div class="table-responsive">
+            <table class="table table-theme table-row v-middle">
+              <thead>
+                <tr>
+                  <th class="text-muted">Provided Product</th>
+                  <th class="text-muted">Product</th>
+                  <th class="text-muted"><span class="d-none d-sm-block">Specifications</span></th>
+                  <th class="text-muted"><span class="d-none d-sm-block">Price</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="v-middle">
+                  <td class="flex">
+                    <span class="item-title text-color bold">iMac 21.5-inch 2010</span>
+                    <div class="item-except text-sm">
+                      Intel Core I3 3.06GHz 1st 21.5-In 256MB 500GB SATA 8GB
+                    </div>
+                  </td>
+                  <td class="flex">
+                    <span class="item-title text-color bold">iMac (21.5-inch, Mid 2010)</span>
+                    <div class="item-except text-sm"></div>
+                    <div class="item-except text-sm">
+                      <span class="brand_color"> APPLE</span> /
+                      <span class="category_color">Desktop</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="item-amount d-none d-sm-block text-sm">
+                      Intel Core I3 / 3.06GHz 1st 21.5-In 256MB 500GB SATA 8GB
+                    </span>
+                  </td>
+                  <td>
+                    <span class="item-amount d-none d-sm-block text-sm">
+                      240
+                    </span>
+                  </td>
+                </tr>
+                <tr class="v-middle">
+                  <td class="flex">
+                    <span class="item-title text-color bold">iMac 21.5-inch 2010</span>
+                    <div class="item-except text-sm">
+                      Intel Core I3 3.06GHz 1st 21.5-In 256MB 500GB SATA 8GB
+                    </div>
+                  </td>
+                  <td class="flex">
+                    <span class="item-title text-color bold">iMac (21.5-inch, Mid 2010)</span>
+                    <div class="item-except text-sm"></div>
+                    <div class="item-except text-sm">
+                      <span class="brand_color"> APPLE</span> /
+                      <span class="category_color">Desktop</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="item-amount d-none d-sm-block text-sm">
+                      Intel Core I3 / 3.06GHz 1st 21.5-In 256MB 500GB SATA 8GB
+                    </span>
+                  </td>
+                  <td>
+                    <span class="item-amount d-none d-sm-block text-sm">
+                      240
+                    </span>
+                  </td>
+                </tr>
+                <tr class="v-middle">
+                  <td class="flex">
+                    <span class="item-title text-color bold">iMac 21.5-inch 2010</span>
+                    <div class="item-except text-sm">
+                      Intel Core I3 3.06GHz 1st 21.5-In 256MB 500GB SATA 8GB
+                    </div>
+                  </td>
+                  <td class="flex">
+                    <span class="item-title text-color bold">iMac (21.5-inch, Mid 2010)</span>
+                    <div class="item-except text-sm"></div>
+                    <div class="item-except text-sm">
+                      <span class="brand_color"> APPLE</span> /
+                      <span class="category_color">Desktop</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="item-amount d-none d-sm-block text-sm">
+                      Intel Core I3 / 3.06GHz 1st 21.5-In 256MB 500GB SATA 8GB
+                    </span>
+                  </td>
+                  <td>
+                    <span class="item-amount d-none d-sm-block text-sm">
+                      240
+                    </span>
+                  </td>
+                </tr>
+                <tr class="v-middle">
+                  <td class="flex">
+                    <span class="item-title text-color bold">iMac 21.5-inch 2010</span>
+                    <div class="item-except text-sm">
+                      Intel Core I3 3.06GHz 1st 21.5-In 256MB 500GB SATA 8GB
+                    </div>
+                  </td>
+                  <td class="flex">
+                    <span class="item-title text-color bold">iMac (21.5-inch, Mid 2010)</span>
+                    <div class="item-except text-sm"></div>
+                    <div class="item-except text-sm">
+                      <span class="brand_color"> APPLE</span> /
+                      <span class="category_color">Desktop</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="item-amount d-none d-sm-block text-sm">
+                      Intel Core I3 / 3.06GHz 1st 21.5-In 256MB 500GB SATA 8GB
+                    </span>
+                  </td>
+                  <td>
+                    <span class="item-amount d-none d-sm-block text-sm">
+                      240
+                    </span>
+                  </td>
+                </tr>
+                <tr class="v-middle">
+                  <td class="flex">
+                    <span class="item-title text-color bold">iMac 21.5-inch 2010</span>
+                    <div class="item-except text-sm">
+                      Intel Core I3 3.06GHz 1st 21.5-In 256MB 500GB SATA 8GB
+                    </div>
+                  </td>
+                  <td class="flex">
+                    <span class="item-title text-color bold">iMac (21.5-inch, Mid 2010)</span>
+                    <div class="item-except text-sm"></div>
+                    <div class="item-except text-sm">
+                      <span class="brand_color"> APPLE</span> /
+                      <span class="category_color">Desktop</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="item-amount d-none d-sm-block text-sm">
+                      Intel Core I3 / 3.06GHz 1st 21.5-In 256MB 500GB SATA 8GB
+                    </span>
+                  </td>
+                  <td>
+                    <span class="item-amount d-none d-sm-block text-sm">
+                      240
+                    </span>
+                  </td>
+                </tr>
+                <tr class="v-middle">
+                  <td class="flex">
+                    <span class="item-title text-color bold">iMac 21.5-inch 2010</span>
+                    <div class="item-except text-sm">
+                      Intel Core I3 3.06GHz 1st 21.5-In 256MB 500GB SATA 8GB
+                    </div>
+                  </td>
+                  <td class="flex">
+                    <span class="item-title text-color bold">iMac (21.5-inch, Mid 2010)</span>
+                    <div class="item-except text-sm"></div>
+                    <div class="item-except text-sm">
+                      <span class="brand_color"> APPLE</span> /
+                      <span class="category_color">Desktop</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="item-amount d-none d-sm-block text-sm">
+                      Intel Core I3 / 3.06GHz 1st 21.5-In 256MB 500GB SATA 8GB
+                    </span>
+                  </td>
+                  <td>
+                    <span class="item-amount d-none d-sm-block text-sm">
+                      240
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>

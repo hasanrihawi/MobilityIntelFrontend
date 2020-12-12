@@ -26,9 +26,14 @@ export class NetworkingComponent implements OnInit {
   topics: ITopic[];
   topicLoading: boolean = false;
   showAddNewTopicSectionMobile: boolean = false;
+  addNewTopicBarShowed: boolean = false;
   showAddNewTopicSectionMobileInit() {
     this.initTagsSelect();
     this.showAddNewTopicSectionMobile = true;
+  }
+  addNewTopicBar() {
+    this.initTagsSelect();
+    this.addNewTopicBarShowed = true;
   }
   ngOnInit(): void {
     this.initSort();
