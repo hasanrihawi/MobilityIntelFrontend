@@ -15,7 +15,9 @@ import { PersonalInfo, BusinessInfo } from '@app/home/models/profile.model';
 export class CompleteRegistrationComponent implements OnInit {
   personalRegisterForm: FormGroup;
   businessRegisterForm: FormGroup;
-
+  confrimForm: FormGroup;
+  invalidSmsCode: boolean;
+  invalidBusinessInfo: string[];
   submitted = false;
 
   constructor(
@@ -31,10 +33,14 @@ export class CompleteRegistrationComponent implements OnInit {
     revealConfig.easing = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
   }
   personalInfo = false;
+  verifyCodePage = false;
   ngOnInit() {
     this.personalRegisterForm = this.formBuilder.group({
       phone: ['', Validators.required],
       fullName: ['', Validators.required],
+    });
+    this.confrimForm = this.formBuilder.group({
+      smsCode: ['', Validators.required],
     });
 
     this.businessRegisterForm = this.formBuilder.group({
@@ -60,6 +66,9 @@ export class CompleteRegistrationComponent implements OnInit {
   get b() {
     return this.businessRegisterForm.controls;
   }
+  get c() {
+    return this.confrimForm.controls;
+  }
   logout() {
     this.authService.logout();
   }
@@ -70,7 +79,29 @@ export class CompleteRegistrationComponent implements OnInit {
   userPic() {
     return this.cookieService.get('pic');
   }
+  confirmPhone() {
+    this.spinner.show();
+    this.submitted = true;
+    if (this.confrimForm.invalid) {
+      this.spinner.hide();
+      return;
+    }
 
+    var code = this.confrimForm.get('smsCode').value;
+    this.completeRegistrationService.verifySmsCode$(code).subscribe(
+      (result) => {
+        this.spinner.hide();
+        this.submitted = false;
+        this.personalInfo = true;
+        this.verifyCodePage = false;
+      },
+      (error) => {
+        this.spinner.hide();
+        this.invalidSmsCode = true;
+        this.submitted = false;
+      }
+    );
+  }
   onSubmit() {
     this.spinner.show();
 
@@ -82,6 +113,13 @@ export class CompleteRegistrationComponent implements OnInit {
       return;
     }
 
+    // ///////////////
+    // this.spinner.hide();
+    //     this.submitted = false;
+    //     this.verifyCodePage = true;
+    //     this.personalInfo = false;
+    //     return
+    // ////////////////
     let person = new PersonalInfo();
     person.fullName = this.personalRegisterForm.get('fullName').value;
     person.phoneNumber = '+' + this.personalRegisterForm.get('phone').value;
@@ -90,7 +128,9 @@ export class CompleteRegistrationComponent implements OnInit {
       (result) => {
         this.spinner.hide();
         this.submitted = false;
-        this.personalInfo = true;
+        this.verifyCodePage = true;
+
+        this.personalInfo = false;
       },
       (error) => {
         this.spinner.hide();
@@ -101,7 +141,10 @@ export class CompleteRegistrationComponent implements OnInit {
     );
     // alert('SUCCESS!! :-)\n\n' + JSON.stringify(this.personalRegisterForm.value., null, 4));
   }
-
+  skipSms() {
+    this.personalInfo = true;
+    this.verifyCodePage = false;
+  }
   onSubmitBusinessInfo() {
     this.spinner.show();
     this.submitted = true;
@@ -127,8 +170,10 @@ export class CompleteRegistrationComponent implements OnInit {
       (error) => {
         this.spinner.hide();
         this.submitted = false;
-        this.personalInfo = false;
-        ///TODO: send alert
+        console.log(error.error.errors);
+        this.invalidBusinessInfo = error.error.errors.map(
+          (f: { message: any; action: any; problem: any }) => f.message || f.problem + ' ' + f.action
+        );
       }
     );
   }

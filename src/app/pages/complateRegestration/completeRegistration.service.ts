@@ -20,18 +20,25 @@ export class CompleteRegistrationService {
   };
 
   postPersonalInfo$(personalInfo: PersonalInfo): Observable<any> {
-    return this.http
-      .put<PersonalInfo>(environment.serverUrl + this.userServiceRoute, JSON.stringify(personalInfo), this.httpOptions)
-      .pipe(catchError(() => of('Error, could not post to api')));
+    return this.http.put<PersonalInfo>(
+      environment.serverUrl + this.userServiceRoute,
+      JSON.stringify(personalInfo),
+      this.httpOptions
+    );
   }
 
   postBusinessInfo$(businessInfo: BusinessInfo): Observable<any> {
-    return this.http
-      .post<BusinessInfo>(
-        environment.serverUrl + this.businessServiceRoute,
-        JSON.stringify(businessInfo),
-        this.httpOptions
-      )
-      .pipe(catchError(() => of('Error, could not post to api')));
+    return this.http.post<BusinessInfo>(
+      environment.serverUrl + this.businessServiceRoute,
+      JSON.stringify(businessInfo),
+      this.httpOptions
+    );
+  }
+
+  verifySmsCode$(code: string): Observable<string> {
+    return this.http.put<string>(
+      environment.serverUrl + `${this.userServiceRoute}/VerifyPhoneNumber?code=${code}`,
+      this.httpOptions
+    );
   }
 }

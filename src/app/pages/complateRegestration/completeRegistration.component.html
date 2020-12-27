@@ -73,7 +73,7 @@
           </div>
         </div>
         <div class="page-content page-container" id="page-content ">
-          <div *ngIf="!personalInfo" class="row row-sm">
+          <div *ngIf="!personalInfo && !verifyCodePage" class="row row-sm">
             <div class="col-lg-3 col-sm-1"></div>
             <div class="col-lg-6 col-sm-12">
               <form [formGroup]="personalRegisterForm" (ngSubmit)="onSubmit()">
@@ -122,44 +122,50 @@
             </div>
             <div class="col-lg-3 col-sm-1"></div>
           </div>
-          <!-- <div  class="row row-sm">
+          <div *ngIf="verifyCodePage" class="row row-sm">
             <div class="col-lg-3 col-sm-1"></div>
             <div class="col-lg-6 col-sm-12">
-              <form [formGroup]="personalRegisterForm" (ngSubmit)="onSubmit()">
+              <form [formGroup]="confrimForm" (ngSubmit)="confirmPhone()">
                 <div [ngsReveal]="{ reset: false }" class="card">
                   <div class="card-body">
-                    <div class="form-row">
+                    <ngx-spinner
+                      [fullScreen]="false"
+                      bdColor="rgba(2, 4, 3, 0.21)"
+                      type="ball-grid-pulse"
+                      size="default"
+                    >
+                      <p style="margin-top: -30px; color: white;">Loading...</p>
+                    </ngx-spinner>
+                    <div style="display: block;" class="form-row text-center">
                       <div class="form-group col-sm-12">
                         <label>SMS Code</label>
                         <input
-                          type="text"
+                          style="font-size: 30px; display: block; text-align: center;"
+                          type="tel"
                           class="form-control"
-                          [ngClass]="{ 'is-invalid': submitted && f.fullName.errors }"
-                          formControlName="fullName"
-                          id="fullName"
+                          [ngClass]="{ 'is-invalid': (submitted && c.smsCode.errors) || invalidSmsCode }"
+                          mask="000000"
+                          formControlName="smsCode"
+                          id="smsCode"
                         />
-                        <div *ngIf="submitted && f.fullName.errors" class="invalid-feedback">
-                          <div *ngIf="f.fullName.errors.required">Full Name is required</div>
+                        <div *ngIf="submitted && c.smsCode.errors" class="invalid-feedback">
+                          <div *ngIf="c.smsCode.errors.required">SMS code is required</div>
+                        </div>
+                        <div *ngIf="invalidSmsCode" class="invalid-feedback">
+                          <div>SMS code is not valid</div>
                         </div>
                       </div>
+                      <!-- <div class="col-12">
+                        <a style="color: #f54394;">Didn't receive the code!?</a>
+                      </div> -->
                     </div>
-                    <div class="form-group">
-                      <label>Phone Number</label>
-                      <input
-                        class="form-control"
-                        type="tel"
-                        mask="+00000000000000000"
-                        [ngClass]="{ 'is-invalid': submitted && f.phone.errors }"
-                        formControlName="phone"
-                        placeholder="Your phone number"
-                      />
-                      <div *ngIf="submitted && f.phone.errors" class="invalid-feedback">
-                        <div *ngIf="f.phone.errors.required">Phone Number is required</div>
-                      </div>
-                    </div>
+
                     <div class="text-right">
+                      <a (click)="skipSms()">
+                        Skip
+                      </a>
                       <button class="btn btn-primary">
-                        Next
+                        Confirm
                       </button>
                     </div>
                   </div>
@@ -167,7 +173,7 @@
               </form>
             </div>
             <div class="col-lg-3 col-sm-1"></div>
-          </div> -->
+          </div>
           <div *ngIf="personalInfo" class="row row-sm">
             <div class="col-lg-3 col-sm-1"></div>
             <div class="col-lg-6 col-sm-12">
@@ -346,6 +352,10 @@
                           >Privacy Policy and Terms of Service
                         </a>
                       </label>
+                    </div>
+
+                    <div *ngIf="invalidBusinessInfo" style="font-size: 15px; color: brown;">
+                      {{ invalidBusinessInfo }}
                     </div>
                     <div *ngIf="submitted && b.agreement.errors" style="font-size: 15px; color: brown;">
                       Accept Terms of Service is required
