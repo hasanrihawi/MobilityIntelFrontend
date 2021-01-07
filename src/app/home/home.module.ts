@@ -43,11 +43,15 @@ import { AvatarModule } from 'ngx-avatar';
 import { SnotifyModule, SnotifyService, ToastDefaults } from 'ng-snotify';
 import { PricingComponent } from './pricing/pricing.component';
 import { TourComponent } from './dashboard/tour/tour.component';
+import { MomentModule } from 'ngx-moment';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
+
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
 };
 @NgModule({
   imports: [
+    SweetAlert2Module.forRoot(),
     CommonModule,
     TranslateModule,
     CoreModule,
@@ -66,6 +70,11 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     ReactiveFormsModule,
     SnotifyModule,
     AvatarModule,
+    MomentModule.forRoot({
+      relativeTimeThresholdOptions: {
+        m: 59,
+      },
+    }),
   ],
   declarations: [
     HomeComponent,

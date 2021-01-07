@@ -43,7 +43,7 @@
   </div>
 </div>
 
-<app-post *ngIf="!loadingpost" [data]="postsToShow"></app-post>
+<app-post *ngIf="!loadingpost"   [data]="postsToShow"></app-post>
 <div *ngIf="!loadingpost" class="replyPost">
   <ul *ngIf="postsToShow.comments?.length > 0" class="timeline">
     <li *ngFor="let item of postsToShow.comments" class="timeline-inverted">

@@ -19,7 +19,7 @@ export class PostDetailsComponent implements OnInit {
     private networkingService: NetworkingService,
     private route: ActivatedRoute,
     private userService: UserService
-  ) {}
+  ) { }
   postId: string;
   ngOnInit(): void {
     this.replyForm = this.formBuilder.group({
@@ -36,6 +36,7 @@ export class PostDetailsComponent implements OnInit {
   get replyFormControles() {
     return this.replyForm.controls;
   }
+ 
 
   onSubmit() {
     this.submitted = true;
@@ -65,7 +66,7 @@ export class PostDetailsComponent implements OnInit {
           description: textToSend,
         })
         .subscribe(
-          (g) => {},
+          (g) => { },
           (error) => {
             this.postsToShow.comments.find((g) => g.referenceId == refId.toString()).isError = true;
           }

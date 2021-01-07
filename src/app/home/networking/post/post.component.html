@@ -9,12 +9,17 @@
         </span>
       </a>
       <div class="px-sm-4 my-3 my-sm-0 flex">
-        <h2 class="text-md">{{ data.user?.fullName }}</h2>
-        <small class="d-block text-fade">{{ data.user?.businessName }}</small>
-      </div>
-      <div style="float: right;" class="">
+        <h2 class="text-md">
+          {{ data.user?.fullName }} <small class="d-block">{{ data.user?.businessName }}</small>
+        </h2>
         <p class="text-xs text-muted">{{ data.createdDate }}</p>
       </div>
+      <button  *ngIf="showDeletePost" class="close" aria-label="Close">
+        <span [swal]="deleteSwal" aria-hidden="true">&times;</span>
+      </button>
+      <swal #deleteSwal title="This Post Will Be Deleted" text="you'll not be able undone" icon="question"
+        [showCancelButton]="true" [focusCancel]="true" (confirm)="removePost()">
+      </swal>
     </div>
   </div>
   <div class="card-body">
@@ -37,9 +42,8 @@
           <a [routerLink]="['../details', { id: data.referenceId }]"><i class="fas fa-reply"> </i> </a>
         </div>
         <div class="col-6 text-center">
-          <a [routerLink]="['../details', { id: data.referenceId }]"
-            ><i class="fas fa-comment-alt"> </i> {{ data.comments?.length }}</a
-          >
+          <a [routerLink]="['../details', { id: data.referenceId }]"><i class="fas fa-comment-alt"> </i>
+            {{ data.comments?.length }}</a>
         </div>
       </div>
     </div>
@@ -49,9 +53,8 @@
           <a [routerLink]="['../details', { id: data.referenceId }]"><i class="fas fa-reply-all"> </i> </a>
         </div>
         <div class="col-lg-6 col-sm-3 col-md-6">
-          <a [routerLink]="['../details', { id: data.referenceId }]"
-            ><i class="fas fa-comment-alt"> </i> {{ data.comments?.length }}</a
-          >
+          <a [routerLink]="['../details', { id: data.referenceId }]"><i class="fas fa-comment-alt"> </i>
+            {{ data.comments?.length }}</a>
         </div>
       </div>
     </div>

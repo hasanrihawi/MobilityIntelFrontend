@@ -34,6 +34,9 @@ export class GlobalPostsComponent implements OnInit {
     });
     this.getData();
   }
+  delete(post: IPost) {
+    this.postsToShow = this.postsToShow.filter(r=>r.referenceId != post.referenceId);
+  }
   globalSearchCriteria: ISearchCriteria = new ISearchCriteria();
   getData() {
     this.networkingService.filterPosts$(this.globalSearchCriteria).subscribe((g) => {

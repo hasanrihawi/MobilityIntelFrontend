@@ -31,10 +31,16 @@ export class NetworkingService {
   getPosts$(): Observable<IPostResponse> {
     return this.http.get<IPostResponse>(environment.serverUrl + route.post(), this.httpOptions).pipe(
       map((body: any) => body),
-      shareReplay(1),
-      catchError(() => of('Error, could not load data from api'))
+      shareReplay(1)
     );
   }
+
+  deletePost(postId: string): Observable<IPostResponse> {
+    return this.http
+      .delete<IPostResponse>(environment.serverUrl + route.post() + '/' + postId, this.httpOptions)
+      .pipe(map((body: any) => body));
+  }
+
   filterPosts$(context: ISearchCriteria): Observable<IPostResponse> {
     if (!context.orderByCriteria) {
       context.orderByCriteria = new IOrderByCriteria();
