@@ -11,7 +11,7 @@ export class PostComponent implements OnInit {
   @Input() data: IPost = new IPost();
   @Output() onDelete = new EventEmitter<IPost>();
 
-  constructor(private networkingService: NetworkingService) { }
+  constructor(private networkingService: NetworkingService) {}
   showDeletePost: boolean = false;
   ngOnInit(): void {
     var userJson = JSON.parse(localStorage.getItem('user'));
@@ -21,9 +21,9 @@ export class PostComponent implements OnInit {
   }
 
   removePost() {
-    this.networkingService.deletePost(this.data.referenceId).subscribe(r => {
+    this.networkingService.deletePost(this.data.referenceId).subscribe((r) => {
       this.onDelete.emit(this.data);
     });
   }
-  goToComments() { }
+  goToComments() {}
 }

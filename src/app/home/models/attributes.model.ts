@@ -5,6 +5,7 @@ export class IAttribute {
 }
 
 export class INamedAttribute {
+  referenceId: string;
   name: string;
   attributes: IAttributeValue[];
 }

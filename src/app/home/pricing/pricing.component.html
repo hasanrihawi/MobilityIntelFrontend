@@ -24,17 +24,49 @@
               <div>
                 <a class="nav-link text-center active" data-toggle="tab">
                   <span
+                    [ngClass]="{ 'active-bg-success': status >= 1 }"
                     class="w-40 d-inline-flex align-items-center justify-content-center circle bg-light active-bg-success"
                     >1</span
                   >
                 </a>
               </div>
               <div class="flex">
+                <a class="item-author text-color">Select a category:</a>
+                <div class="col-sm-4" style="padding-left: 0%; padding-top: 5px;">
+                  <select
+                    [(ngModel)]="selectedCategory"
+                    name="Category"
+                    (change)="onSelectCategory()"
+                    class="form-control form-control-sm"
+                    data-minimum-results-for-search="Infinity"
+                  >
+                    <option value="0" disabled selected>Select Category</option>
+                    <option class="selectOptions" *ngFor="let item of categories | async" [ngValue]="item.name">
+                      {{ item.name }}</option
+                    >
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div [ngsReveal]="{ reset: false }" class="list-item">
+              <div>
+                <a class="nav-link text-center active" data-toggle="tab">
+                  <span
+                    [ngClass]="{ 'active-bg-success': status >= 2 }"
+                    class="w-40 d-inline-flex align-items-center justify-content-center circle bg-light active-bg-success"
+                    >2</span
+                  >
+                </a>
+              </div>
+              <div class="flex" [ngClass]="{ 'text-muted': status < 2 }">
                 <a class="item-author text-color">Make sure it's valid file structure</a>
-                <div class="item-except text-muted text-sm h-1x">
+                <div *ngIf="status >= 2" class="item-except text-muted text-sm h-1x">
                   Please
-                  <a style="color: #f54394;" href="assets/PricingSampleFile.csv" download="PricingSampleFile.csv"
-                    >download the sample file</a
+                  <a
+                    style="color: #f54394;"
+                    href="assets/PricingSamples/PricingSampleFile_{{ selectedCategory }}.csv"
+                    download="PricingSampleFile_{{ selectedCategory }}.csv"
+                    >download the sample file: {{ selectedCategory }}</a
                   >
                   from here.
                 </div>
@@ -46,22 +78,26 @@
                   <span
                     [ngClass]="{ 'active-bg-success': file }"
                     class="w-40 d-inline-flex align-items-center justify-content-center circle bg-light"
-                    >2</span
+                    >3</span
                   >
                 </a>
               </div>
-              <div class="flex">
+              <div class="flex" [ngClass]="{ 'text-muted': status < 2 }">
                 <a class="item-author text-color">Upload your product lists</a>
                 <div *ngIf="!file; else fileName" class="item-except text-muted text-sm h-2x">
                   <input type="file" style="display: none;" #fileInput accept=".csv" (change)="onChangeFileInput()" />
-                  <button (click)="onClickFileInputButton()" class="btn btn-raised btn-wave w-sm mb-1 mt-1 purple">
+                  <button
+                    *ngIf="status >= 2"
+                    (click)="onClickFileInputButton()"
+                    class="btn btn-raised btn-wave w-sm mb-1 mt-1 purple"
+                  >
                     Select File
                   </button>
                 </div>
                 <ng-template #fileName>
                   <div class="item-except text-muted text-sm h-2x">You have selected the file {{ file?.name }}</div>
                 </ng-template>
-                <div *ngIf="status == 1" class="row row-sm">
+                <div *ngIf="status == 3" class="row row-sm">
                   <div class="col-1 text-center">
                     <div style="display: inline-block;" class="loading"></div>
                   </div>
@@ -73,14 +109,14 @@
               <div>
                 <a class="nav-link text-center active" data-toggle="tab">
                   <span
-                    [ngClass]="{ 'active-bg-success': status >= 2 }"
+                    [ngClass]="{ 'active-bg-success': status >= 4 }"
                     class="w-40 d-inline-flex align-items-center justify-content-center circle bg-light"
-                    >3</span
+                    >4</span
                   >
                 </a>
               </div>
               <div class="flex">
-                <a [ngClass]="{ 'text-muted': status < 2 }" class="item-author text-color"
+                <a [ngClass]="{ 'text-muted': status < 3 }" class="item-author text-color"
                   >Approving and analyzing products</a
                 >
                 <div *ngIf="errors && status == -1">
@@ -100,7 +136,7 @@
                     <button (click)="retry()" class="btn btn-raised btn-wave w-sm mb-1 mt-1 purple">Retry again</button>
                   </div>
                 </div>
-                <div *ngIf="status == 2" class="row row-sm">
+                <div *ngIf="status == 4" class="row row-sm">
                   <div class="col-1 text-center">
                     <div style="display: inline-block;" class="loading"></div>
                   </div>
@@ -112,21 +148,21 @@
               <div>
                 <a class="nav-link text-center active" data-toggle="tab">
                   <span
-                    [ngClass]="{ 'active-bg-success': status >= 3 }"
+                    [ngClass]="{ 'active-bg-success': status >= 5 }"
                     class="w-40 d-inline-flex align-items-center justify-content-center circle bg-light"
-                    >4</span
+                    >5</span
                   >
                 </a>
               </div>
               <div class="flex">
-                <a [ngClass]="{ 'text-muted': status < 3 }" class="item-author text-color">Review the results</a>
+                <a [ngClass]="{ 'text-muted': status < 4 }" class="item-author text-color">Review the results</a>
               </div>
             </div>
           </div>
         </div>
         <div class="col-3"></div>
       </div>
-      <div *ngIf="status == 3 && !progressPage" class="row row-sm">
+      <div *ngIf="status == 4 && !progressPage" class="row row-sm">
         <div class="col-12">
           <div class="table-responsive">
             <table class="table table-theme table-row v-middle">
