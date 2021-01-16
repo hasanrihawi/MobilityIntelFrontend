@@ -4,7 +4,8 @@
       <a data-pjax-state="">
         <span class="w-40 avatar gd-primary" data-toggle-class="loading">
           <span class="avatar-status on b-white avatar-right"></span>
-          <img [src]="data.user?.imageUrl" alt="." />
+          <img *ngIf="data.user?.imageUrl" src="{{ data.user?.imageUrl }}" alt="." />
+          <ngx-avatar *ngIf="!data.user?.imageUrl" name="{{ data.user?.fullName }}"></ngx-avatar>
         </span>
       </a>
       <div class="px-sm-4 my-3 my-sm-0 flex">

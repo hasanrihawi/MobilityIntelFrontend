@@ -1,5 +1,6 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
 import { IPost } from '../models/post.model';
+import { NetworkingService } from '../networking.service';
 
 @Component({
   selector: 'app-post',
@@ -8,9 +9,21 @@ import { IPost } from '../models/post.model';
 })
 export class PostComponent implements OnInit {
   @Input() data: IPost = new IPost();
-  constructor() {}
+  @Output() onDelete = new EventEmitter<IPost>();
 
-  ngOnInit(): void {}
+  constructor(private networkingService: NetworkingService) { }
+  showDeletePost: boolean = false;
+  ngOnInit(): void {
+    var userJson = JSON.parse(localStorage.getItem('user'));
+    if (this.data.user.email == userJson.email) {
+      this.showDeletePost = true;
+    }
+  }
 
-  goToComments() {}
+  removePost() {
+    this.networkingService.deletePost(this.data.referenceId).subscribe(r => {
+      this.onDelete.emit(this.data);
+    });
+  }
+  goToComments() { }
 }

@@ -12,13 +12,14 @@ import { NetworkingService } from '../networking.service';
 })
 export class PostDetailsComponent implements OnInit {
   postsToShow: IPost = new IPost();
+  loadingpost: boolean = true;
   replyForm: FormGroup;
   constructor(
     private formBuilder: FormBuilder,
     private networkingService: NetworkingService,
     private route: ActivatedRoute,
     private userService: UserService
-  ) {}
+  ) { }
   postId: string;
   ngOnInit(): void {
     this.replyForm = this.formBuilder.group({
@@ -27,6 +28,7 @@ export class PostDetailsComponent implements OnInit {
     this.postId = this.route.snapshot.paramMap.get('id');
     this.networkingService.getPostById$(this.postId).subscribe((g) => {
       this.postsToShow = g;
+      this.loadingpost = false;
     });
   }
 
@@ -34,6 +36,7 @@ export class PostDetailsComponent implements OnInit {
   get replyFormControles() {
     return this.replyForm.controls;
   }
+ 
 
   onSubmit() {
     this.submitted = true;
@@ -63,7 +66,7 @@ export class PostDetailsComponent implements OnInit {
           description: textToSend,
         })
         .subscribe(
-          (g) => {},
+          (g) => { },
           (error) => {
             this.postsToShow.comments.find((g) => g.referenceId == refId.toString()).isError = true;
           }

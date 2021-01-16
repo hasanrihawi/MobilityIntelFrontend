@@ -16,6 +16,7 @@ import { GlobalPostsComponent } from './networking/global-posts/global-posts.com
 import { PostDetailsComponent } from './networking/post-details/post-details.component';
 import { MyPostsComponent } from './networking/my-posts/my-posts.component';
 import { NewPostComponent } from './networking/new-post/new-post.component';
+import { PricingComponent } from './pricing/pricing.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -61,6 +62,10 @@ const routes: Routes = [
   Shell.childRoutes([
     { path: 'profile', component: ProfileComponent, data: { title: extract('Mobility Intel - Profile') } },
   ]),
+  Shell.childRoutes([
+    { path: 'pricing', component: PricingComponent, data: { title: extract('Mobility Intel - Pricing') } },
+  ]),
+
   Shell.childRoutes([{ path: 'faq', component: FaqComponent, data: { title: extract('Mobility Intel - FAQ') } }]),
   // Shell.childRoutes([
   //   { path: 'networking', component: NetworkingComponent, data: { title: extract('Mobility Intel - Networking') } },
