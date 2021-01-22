@@ -42,8 +42,19 @@ export class PriceRowComponent implements OnInit {
   ngOnInit() {}
 
   isSingleMatch() {
-    if (this.matchResult.confidence == 'Excellent' || this.matchResult.confidence == 'Approved') return true;
+    if (this.matchResult.confidence == 'Excellent' || this.matchResult.confidence == 'Approved')
+      if (this.matchResult.matchedEditions.length > 0) return true;
   }
+
+  isMultipleMatch() {
+    if (this.matchResult.confidence == 'Good' || this.matchResult.confidence == 'Bad')
+      if (this.matchResult.matchedEditions.length > 1) return true;
+  }
+
+  isNoMatch() {
+    if (this.matchResult.matchedEditions.length == 0) return true;
+  }
+
   onCorrectMatchSelected(index: number) {
     this.selectedIndex = index;
     this.matchResult.confidence = 'Approved';

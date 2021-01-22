@@ -30,23 +30,23 @@
 
 <td *ngIf="isSingleMatch()" style="max-width: 250px;">
   <div class="item-except text-sm">
-    <span class="big-font bold text-white"> ${{ matchResult.matchedEditions[selectedIndex].currentAverage }} </span>
+    <span class="big-font bold text-success"> ${{ matchResult.matchedEditions[selectedIndex].currentAverage }} </span>
   </div>
 </td>
 
-<td *ngIf="!isSingleMatch()" colspan="5" style="padding: 0%;">
-  <div class="item-except text-sm" style="padding-left: 12px; padding-top: 12px;">
-    <div class="item-except text-sm h-1x">
+<td *ngIf="isMultipleMatch()" colspan="5" style="padding: 0%;">
+  <div class="item-except text-sm p-3">
+    <div class="item-except h-2x">
       <span class="text-color bold"> Multiple results were matched with the provided product</span> :
-      <span class="category_color">{{ matchResult.providedName }}</span>
+      <span class="category_color bold" style="font-size: large;">{{ matchResult.providedName }}</span>
     </div>
     <div class="item-except text-sm h-1x">
       <span class="text-color"> Please click approve to keep only the correct match</span>
     </div>
   </div>
 
-  <div class="item-except text-sm">
-    <table class="table table-theme table-row v-middle">
+  <div class="item-except text-sm pt-3 pb-1" style="background-color: #161d33;">
+    <table class="table table-theme table-row v-middle" style="padding-left: 3%; padding-right: 3%;">
       <tbody>
         <tr
           *ngFor="let matchEdition of matchResult.matchedEditions; let i = index"
@@ -57,5 +57,17 @@
         ></tr>
       </tbody>
     </table>
+  </div>
+</td>
+
+<td *ngIf="isNoMatch()" colspan="5" style="padding: 0%;">
+  <div class="item-except text-sm p-3">
+    <div class="item-except h-2x">
+      <span class="text-color bold"> No results were matched with the provided product</span> :
+      <span class="category_color bold" style="font-size: large;">{{ matchResult.providedName }}</span>
+    </div>
+    <div class="item-except text-sm h-1x">
+      <span class="text-color"> Please try using different keywords</span>
+    </div>
   </div>
 </td>
