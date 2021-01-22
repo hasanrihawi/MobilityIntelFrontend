@@ -7,6 +7,7 @@ import { IAttribute, INamedAttribute } from '../models/attributes.model';
 import { ISearchResponse } from '../models/search.model';
 import { ISearchCriteria } from '../models/searchCriteria.model';
 import { WatchList } from '../models/watchList.model';
+import { IEditionSearchForReturn } from '../models/pricing.model';
 
 @Injectable({
   providedIn: 'root',
@@ -17,9 +18,15 @@ export class ProductsService {
   categoriesServiceRoute = '/Categories';
   editionsServiceRoute = '/Editions';
   watchListServiceRoute = '/WatchList';
+  pricingServiceRoute = '/Pricing';
   httpOptions = {
     headers: new HttpHeaders({
       'Content-Type': 'application/json',
+    }),
+  };
+  csvHttpOptions = {
+    headers: new HttpHeaders({
+      Accept: 'application/csv',
     }),
   };
   public selectedItems: Subject<string> = new Subject<string>();
@@ -64,6 +71,19 @@ export class ProductsService {
       )
       .pipe(
         map((body: any) => body.result[0].editions),
+        catchError(() => of('Error, could not load watchlist from api'))
+      );
+  }
+
+  postPricingRequest$(fileToUpload: FormData): Observable<IEditionSearchForReturn[]> {
+    return this.http
+      .post<IEditionSearchForReturn[]>(
+        environment.serverUrl + this.pricingServiceRoute,
+        fileToUpload,
+        this.csvHttpOptions
+      )
+      .pipe(
+        map((body: any) => body),
         catchError(() => of('Error, could not load watchlist from api'))
       );
   }

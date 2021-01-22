@@ -45,6 +45,8 @@ import { PricingComponent } from './pricing/pricing.component';
 import { TourComponent } from './dashboard/tour/tour.component';
 import { MomentModule } from 'ngx-moment';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
+import { PriceRowComponent } from './pricing/priceRow/priceRow.component';
+import { MultiMatchPriceRowComponent } from './pricing/multiMatchPriceRow/multiMatchPriceRow.component';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true,
@@ -82,6 +84,8 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
     AttributesListComponent,
     PriceBoxComponent,
     ProductRowComponent,
+    PriceRowComponent,
+    MultiMatchPriceRowComponent,
     FilterByPipe,
     WatchListComponent,
     WatchListItemComponent,

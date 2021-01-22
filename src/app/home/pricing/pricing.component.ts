@@ -1,9 +1,10 @@
 import { CompileShallowModuleMetadata } from '@angular/compiler';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Observable } from 'rxjs';
-import { timeout } from 'rxjs/operators';
+import { map, timeout } from 'rxjs/operators';
 import { INamedAttribute } from '../models/attributes.model';
 import { ICategory } from '../models/cartegory.model';
+import { IEditionSearchForReturn } from '../models/pricing.model';
 import { ProductsService } from '../products/products.service';
 
 @Component({
@@ -18,6 +19,7 @@ export class PricingComponent implements OnInit {
   status: number = 1;
   progressPage: boolean = true;
   errors: string[] = [];
+  resultEditions: IEditionSearchForReturn[];
   constructor(private productResources: ProductsService) {}
 
   categories: Observable<INamedAttribute[]>;
@@ -44,23 +46,22 @@ export class PricingComponent implements OnInit {
     setTimeout(() => {
       this.status = 3;
       this.onProgress();
-    }, 2000);
+    }, 50);
   }
-  // onProgress() {
-  //   setTimeout(() => {
-  //     this.status = 'error';
-  //   }, 3000);
-  // }
+
   onProgress() {
-    setTimeout(() => {
+    let formData = new FormData();
+    formData.append('file', this.file, this.file.name);
+    this.productResources.postPricingRequest$(formData).subscribe((g) => {
       this.status = 4;
+      this.resultEditions = g;
       this.showResults();
-    }, 2000);
+    });
   }
   showResults() {
     setTimeout(() => {
       this.progressPage = false;
-    }, 1000);
+    }, 50);
   }
   retry() {
     this.selectedCategory = '0';

@@ -1,0 +1,61 @@
+<td *ngIf="isSingleMatch()" style="max-width: 200px;">
+  <span class="item-title text-color h-1x bold">{{ matchResult.providedName }}</span>
+  <!-- <div class="item-except text-sm h-1x">
+    <span class="brand_color"> {{ matchResult.brandName }}</span> /
+    <span class="category_color">{{ matchResult.categoryName }}</span>
+  </div> -->
+</td>
+
+<td *ngIf="isSingleMatch()" style="max-width: 250px;">
+  <div class="item-except text-sm">
+    <span class="bold small-font text-white"> A </span>
+  </div>
+</td>
+
+<td *ngIf="isSingleMatch()" style="max-width: 250px;">
+  <div class="item-except text-sm">
+    <span class="item-title text-color h-1x bold">{{ matchResult.matchedEditions[selectedIndex].productName }}</span>
+    <div class="item-except text-sm h-1x">
+      <span class="brand_color"> {{ matchResult.matchedEditions[selectedIndex].brandName }}</span> /
+      <span class="category_color">{{ matchResult.matchedEditions[selectedIndex].categoryName }}</span>
+    </div>
+  </div>
+</td>
+
+<td *ngIf="isSingleMatch()" style="max-width: 250px;">
+  <div class="item-except text-sm">
+    <span class="bold small-font text-white"> {{ matchResult.matchedEditions[selectedIndex].name }} </span>
+  </div>
+</td>
+
+<td *ngIf="isSingleMatch()" style="max-width: 250px;">
+  <div class="item-except text-sm">
+    <span class="big-font bold text-white"> ${{ matchResult.matchedEditions[selectedIndex].currentAverage }} </span>
+  </div>
+</td>
+
+<td *ngIf="!isSingleMatch()" colspan="5" style="padding: 0%;">
+  <div class="item-except text-sm" style="padding-left: 12px; padding-top: 12px;">
+    <div class="item-except text-sm h-1x">
+      <span class="text-color bold"> Multiple results were matched with the provided product</span> :
+      <span class="category_color">{{ matchResult.providedName }}</span>
+    </div>
+    <div class="item-except text-sm h-1x">
+      <span class="text-color"> Please click approve to keep only the correct match</span>
+    </div>
+  </div>
+
+  <div class="item-except text-sm">
+    <table class="table table-theme table-row v-middle">
+      <tbody>
+        <tr
+          *ngFor="let matchEdition of matchResult.matchedEditions; let i = index"
+          multiMatchPriceRow-row
+          [matchEdition]="matchEdition"
+          [index]="i"
+          (onCorrectMatchSelected)="onCorrectMatchSelected($event)"
+        ></tr>
+      </tbody>
+    </table>
+  </div>
+</td>
