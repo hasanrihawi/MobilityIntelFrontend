@@ -179,6 +179,7 @@
                 <tr
                   *ngFor="let matchResult of resultEditions; let i = index"
                   price-row
+                  (onRemoveMatchResult)="onRemoveMatchResult($event)"
                   [matchResult]="matchResult"
                 ></tr>
               </tbody>

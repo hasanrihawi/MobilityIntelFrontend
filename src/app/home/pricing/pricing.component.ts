@@ -70,4 +70,10 @@ export class PricingComponent implements OnInit {
     this.file = null;
     this.progressPage = true;
   }
+  onRemoveMatchResult(matchResult: IEditionSearchForReturn) {
+    const index = this.resultEditions.indexOf(matchResult, 0);
+    if (index > -1) {
+      this.resultEditions.splice(index, 1);
+    }
+  }
 }

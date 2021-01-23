@@ -20,6 +20,7 @@ import { IEditionSearchForReturn } from '@app/home/models/pricing.model';
 })
 export class PriceRowComponent implements OnInit {
   @Input() matchResult: IEditionSearchForReturn;
+  @Output() onRemoveMatchResult = new EventEmitter<IEditionSearchForReturn>();
 
   constructor(revealConfig: NgsRevealConfig, private spinner: NgxSpinnerService) {
     revealConfig.duration = 5000;
@@ -31,11 +32,11 @@ export class PriceRowComponent implements OnInit {
   ngOnInit() {}
 
   isSingleMatch() {
-    if (this.matchResult.matchedEditions.length == 1 || this.matchResult.confidence == 'Approved') return true;
+    if (this.matchResult.confidence == 'Excellent' || this.matchResult.confidence == 'Approved')
+      if (this.matchResult.matchedEditions.length > 0) return true;
   }
-
   isMultipleMatch() {
-    if (this.matchResult.matchedEditions.length > 1 && this.matchResult.confidence != 'Approved') return true;
+    if (this.matchResult.confidence == 'Good' || this.matchResult.confidence == 'Bad') return true;
   }
 
   isNoMatch() {
@@ -45,5 +46,9 @@ export class PriceRowComponent implements OnInit {
   onCorrectMatchSelected(index: number) {
     this.selectedIndex = index;
     this.matchResult.confidence = 'Approved';
+  }
+
+  removeMatchResult() {
+    this.onRemoveMatchResult.emit(this.matchResult);
   }
 }
