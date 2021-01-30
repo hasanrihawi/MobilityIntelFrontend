@@ -48,7 +48,10 @@ export class PricingComponent implements OnInit {
       this.onProgress();
     }, 50);
   }
-
+  print() {
+    // do other stuff...
+    window.print();
+  }
   onProgress() {
     let formData = new FormData();
     formData.append('file', this.file, this.file.name);

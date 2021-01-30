@@ -489,10 +489,15 @@ ngx-skeleton-loader .loader {
 .bg-dark .modal-content {
   background-color: #1e2642;
 }
-
+.only-print{
+  display: none;
+}
 @media print {
   .no-print,
   .no-print * {
     display: none !important;
+  }
+  .only-print{
+    display: block;
   }
 }
