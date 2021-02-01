@@ -1,15 +1,25 @@
 <div>
   <div class="page-hero" id="page-hero">
     <div class="padding d-flex">
-      <div class="page-title">
+      <div class="page-title only-print">
+        <h2 class="text-md text-highlight">Mobility Intel</h2>
+        <small class="text-muted">This price evaluation report of seclected products names. </small>
+      </div>
+      <div class="page-title no-print">
         <h2 class="text-md text-highlight">Pricing</h2>
-        <small class="text-muted">Get full price evaluation report of seclected phone models</small>
+        <small class="text-muted">Get full price evaluation report of seclected products models</small>
       </div>
       <div class="flex"></div>
       <div *ngIf="!progressPage">
-        <a (click)="retry()" class="btn btn-md text-muted">
+        <a (click)="retry()" class="btn btn-md text-muted no-print">
           <i style="color: #f54394;" class="fas fa-redo"></i>
-          <span class="d-none d-sm-inline mx-1"> New File</span>
+          <span class="d-none d-sm-inline mx-1">New File</span>
+        </a>
+      </div>
+      <div *ngIf="!progressPage">
+        <a (click)="print()" class="btn btn-md text-muted no-print">
+          <i style="color: #f54394;" class="fas fa-print"></i>
+          <span class="d-none d-sm-inline mx-1">Print</span>
         </a>
       </div>
     </div>

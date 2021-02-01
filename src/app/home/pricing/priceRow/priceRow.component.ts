@@ -36,7 +36,9 @@ export class PriceRowComponent implements OnInit {
       if (this.matchResult.matchedEditions.length > 0) return true;
   }
   isMultipleMatch() {
-    if (this.matchResult.confidence == 'Good' || this.matchResult.confidence == 'Bad') return true;
+    if (this.matchResult.confidence == 'Good' || this.matchResult.confidence == 'Bad') 
+    if (this.matchResult.matchedEditions.length > 0) return true;
+    
   }
 
   isNoMatch() {
