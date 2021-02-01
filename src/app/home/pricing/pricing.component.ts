@@ -1,5 +1,6 @@
 import { CompileShallowModuleMetadata } from '@angular/compiler';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { SnotifyPosition, SnotifyService } from 'ng-snotify';
 import { Observable } from 'rxjs';
 import { map, timeout } from 'rxjs/operators';
 import { INamedAttribute } from '../models/attributes.model';
@@ -20,7 +21,7 @@ export class PricingComponent implements OnInit {
   progressPage: boolean = true;
   errors: string[] = [];
   resultEditions: IEditionSearchForReturn[];
-  constructor(private productResources: ProductsService) {}
+  constructor(private productResources: ProductsService, private snotifyService: SnotifyService) {}
 
   categories: Observable<INamedAttribute[]>;
   selectedCategory: string = '0';
@@ -52,11 +53,19 @@ export class PricingComponent implements OnInit {
   onProgress() {
     let formData = new FormData();
     formData.append('file', this.file, this.file.name);
-    this.productResources.postPricingRequest$(formData).subscribe((g) => {
-      this.status = 4;
-      this.resultEditions = g;
-      this.showResults();
-    });
+    this.productResources.postPricingRequest$(formData).subscribe(
+      (g) => {
+        this.status = 4;
+        this.resultEditions = g;
+        this.showResults();
+      },
+      (error) => {
+        this.status = -1;
+        this.errors.push(
+          'The uploaded CSV file not valid, please make sure the provided CSV file is in the write format, you can download sample file'
+        );
+      }
+    );
   }
   showResults() {
     setTimeout(() => {

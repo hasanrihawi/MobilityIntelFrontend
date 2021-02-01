@@ -76,15 +76,10 @@ export class ProductsService {
   }
 
   postPricingRequest$(fileToUpload: FormData): Observable<IEditionSearchForReturn[]> {
-    return this.http
-      .post<IEditionSearchForReturn[]>(
-        environment.serverUrl + this.pricingServiceRoute,
-        fileToUpload,
-        this.csvHttpOptions
-      )
-      .pipe(
-        map((body: any) => body),
-        catchError(() => of('Error, could not load watchlist from api'))
-      );
+    return this.http.post<IEditionSearchForReturn[]>(
+      environment.serverUrl + this.pricingServiceRoute,
+      fileToUpload,
+      this.csvHttpOptions
+    );
   }
 }
