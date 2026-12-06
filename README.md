@@ -1,30 +1,38 @@
-# Mobility Intel
+# Mobility Intel: Web UI
 
-This is the main UI for Mobility Intel (Experience UI)
+Main web application of the Mobility Intel platform (the "Experience UI"), built with **Angular 9 and TypeScript**. It consumes the [Mobility Intel Engine](https://github.com/hasanrihawi/MobilityIntelEngine) REST API.
 
-## Environment
+> Imported from Azure DevOps with its **full commit history**.
 
-Prod environment link: [https://web.mobilityintel.com/](https://web.mobilityintel.com/)
+## Highlights
 
-Dev environment link: [https://devweb.mobilityintel.com/](https://devweb.mobilityintel.com/)
+- Angular single-page app with lazy-loaded modules, routing and authentication
+- Progressive Web App (service worker via `ngsw-config.json`)
+- Internationalisation with `ngx-translate`
+- Bootstrap based UI (`ng-bootstrap`), SCSS styling
+- Unit tests with Jest, end-to-end tests, linting (TSLint, Stylelint, HTMLHint) and Prettier
 
-## Installation
-
-Use the package manager [npm](https://www.npmjs.com/) to install packages.
+## Getting started
 
 ```bash
 npm install
+npm start          # dev server with proxy to the API, served over HTTPS
 ```
 
-You might need to install some of the dev packages manually if you got error with the previous step
+Useful scripts:
 
-```bash
-npm install react-scripts --save
-npm install --save-dev --save-exact prettier
-```
+| Script | What it does |
+|---|---|
+| `npm run build` | Production build |
+| `npm run build-dev` | Dev-configuration build |
+| `npm test` / `npm run test:ci` | Unit tests (and lint in CI) |
+| `npm run e2e` | End-to-end tests |
+| `npm run lint` | TypeScript, SCSS and HTML linting |
+| `npm run translations:extract` | Extract translation keys |
+| `npm run docs` | Browse the developer docs in `docs/` |
 
-## Usage
+The dev server proxies API calls according to `proxy.conf.js`.
 
-```python
-npm start
-```
+## Related repositories
+
+[Engine (API)](https://github.com/hasanrihawi/MobilityIntelEngine) · [Control panel](https://github.com/hasanrihawi/MobilityIntelControlPanel) · [Mobile app](https://github.com/hasanrihawi/MobilityIntelMobileApp)
